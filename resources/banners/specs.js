@@ -77,7 +77,7 @@ window.HAIRLINE_SPECS = {
   },
   // The logistic curve, from 0 to 1.
   "2024-05-20-history-of-logit": {
-    dir: "blog", key: "ochre", layout: "scene", words: "se", inset: [70, 66],
+    dir: "blog", key: "ochre", layout: "scene", words: "se", inset: [30, 66],
     lead: "The History of", title: ["Logit"],
     items: [
       { id: "curve", k: "fig", fig: "scurve", at: [0, 0], span: [6, 3], key: true }
@@ -146,11 +146,11 @@ window.HAIRLINE_SPECS = {
     dir: "blog", key: "slate", layout: "scene", words: "nw",
     lead: "From Bootcamp to", title: ["Better Code"], lang: "python", tag: "URSSI 2025",
     items: [
-      { id: "stairs", k: "fig", fig: "stairs", tile: 176, at: [0.9, 0.5], span: [5.1, 2.5], z: 0 },
-      { id: "code", k: "fig", fig: "sheet", at: [1.158, 1.76], span: [0.875, 1.183], label: "Code", depth: 0.6 },
-      { id: "test", k: "fig", fig: "notebook", at: [2.394, 1.417], span: [0.875, 1.183], label: "Test", depth: 0.6 },
-      { id: "git", k: "fig", fig: "branch", at: [3.631, 1.074], span: [0.875, 1.183], label: "Git", depth: 0.6 },
-      { id: "ship", k: "fig", fig: "cloud", at: [4.72, 0.731], span: [1.17, 1.183], label: "Ship", key: true, depth: 0.6 }
+      { id: "stairs", k: "fig", fig: "stairs", tile: 176, at: [0.9, 0.6], span: [5.1, 2.5], z: 0 },
+      { id: "code", k: "fig", fig: "sheet", at: [1.158, 1.86], span: [0.875, 1.183], label: "Code", depth: 0.6 },
+      { id: "test", k: "fig", fig: "notebook", at: [2.394, 1.517], span: [0.875, 1.183], label: "Test", depth: 0.6 },
+      { id: "git", k: "fig", fig: "branch", at: [3.631, 1.174], span: [0.875, 1.183], label: "Git", depth: 0.6 },
+      { id: "ship", k: "fig", fig: "cloud", at: [4.72, 0.831], span: [1.17, 1.183], label: "Ship", key: true, depth: 0.6 }
     ]
   },
   // An agent, unlike an assistant, works in the project: it reads and
@@ -243,8 +243,8 @@ window.HAIRLINE_SPECS = {
     dir: "research", key: "ochre", layout: "scene", words: "nw",
     lead: "Advances in", title: ["Solar &", "Wind"],
     items: [
-      { id: "rise", k: "fig", fig: "trend", sun: true, at: [2.3, 0.1], span: [3.7, 2.3], key: true, depth: 0.25, z: 0 },
-      { id: "far", k: "fig", fig: "turbine", at: [1.95, 1.3], span: [1.05, 1.5], depth: 0.45 },
+      { id: "rise", k: "fig", fig: "trend", sun: true, at: [2.45, 0.1], span: [3.55, 2.3], key: true, depth: 0.25, z: 0 },
+      { id: "far", k: "fig", fig: "turbine", at: [2.1, 1.3], span: [1.05, 1.5], depth: 0.45 },
       { id: "wind", k: "fig", fig: "turbine", at: [2.9, 0.05], span: [1.9, 2.75] },
       { id: "sun", k: "fig", fig: "solar", at: [4.4, 1.35], span: [1.6, 1.45] },
       { id: "land", k: "fig", fig: "ground", at: [0, 2.6], span: [6, 0.2] }
@@ -259,7 +259,7 @@ window.HAIRLINE_SPECS = {
       { id: "land", k: "fig", fig: "ground", at: [0, 2.6], span: [6, 0.2] },
       { id: "car", k: "fig", fig: "car", at: [2.3, 1.75], span: [2.7, 1.05] },
       { id: "post", k: "fig", fig: "charger", at: [5.2, 1.5], span: [0.8, 1.3] },
-      { id: "ask", k: "win", at: [2.85, 0], span: [3.15, 1.3], body: "conjoint", a: "$5", b: "$20", key: true, depth: 0.8 }
+      { id: "ask", k: "win", at: [3, 0], span: [3, 1.3], body: "conjoint", a: "$5", b: "$20", key: true, depth: 0.8 }
     ],
     links: [["car", "post", "cable"], ["ask", "car", "dots"]]
   },
