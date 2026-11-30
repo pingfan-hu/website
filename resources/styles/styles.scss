@@ -3462,10 +3462,8 @@ $footer-h: 2.25rem;
 
 body { padding-bottom: $footer-h; }
 
-// Quarto's script gives the page a floor of the window's height less the
-// navbar's, which forgets this footer's room below it, so a short page
-// scrolled by the footer's height. The floor leaves room for both bars.
-.quarto-container { min-height: calc(100vh - #{$navbar-h} - #{$footer-h}) !important; }
+// Quarto holds the page at least a window tall to push an in-flow footer to the foot (quarto-nav.js writes the height inline); this footer is fixed, so the page needs no floor, and one taken from 100vh would still scroll a short page on a phone, where 100vh is the window with the browser's bar hidden.
+.quarto-container { min-height: 0 !important; }
 
 .nav-footer {
   position: fixed;
