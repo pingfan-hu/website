@@ -38,19 +38,19 @@ page-layout: full
   <div class="masthead-pair">
    <div class="masthead-item">
     <span class="masthead-kind">Research</span>
-    <a class="masthead-title" href="research/2024-sc-adoption/index.html">EV smart charging</a>
+    <a class="masthead-title" href="research/2024-sc-adoption/">EV smart charging</a>
     <span class="masthead-desc">Driver choices and grid impact of managed charging.</span>
    </div>
-   <a class="masthead-pub" href="https://doi.org/10.1088/1748-9326/ae2597" target="_blank" rel="noopener" title="Environmental Research Letters, 2025"><span class="masthead-pub-text">Environmental Research Letters, 2025</span></a>
+   <a class="masthead-pub" href="https://doi.org/10.1088/1748-9326/ae2597" target="_blank" rel="noopener" title="Environmental Research Letters, 2025"><span class="masthead-pub-mark" aria-hidden="true"><img src="resources/images/logo-iop.png" alt=""></span><span class="masthead-pub-text">Environmental Research Letters, 2025</span></a>
   </div>
   <div class="masthead-pair">
    <div class="masthead-item">
     <img class="masthead-logo" src="resources/images/logo-surveydown.png" alt="">
     <span class="masthead-kind"><span class="glyph glyph-r" role="img" aria-label="R"></span> package</span>
-    <a class="masthead-title" href="research/2024-surveydown/index.html">surveydown</a>
+    <a class="masthead-title" href="https://surveydown.org" target="_blank" rel="noopener">surveydown</a>
     <span class="masthead-desc">Markdown-based, reproducible surveys in <span class="glyph glyph-r" role="img" aria-label="R"></span>.</span>
    </div>
-   <a class="masthead-pub" href="https://doi.org/10.1371/journal.pone.0331002" target="_blank" rel="noopener" title="PLOS ONE, 2025"><span class="masthead-pub-text">PLOS ONE, 2025</span></a>
+   <a class="masthead-pub" href="https://doi.org/10.1371/journal.pone.0331002" target="_blank" rel="noopener" title="PLOS ONE, 2025"><span class="masthead-pub-mark" aria-hidden="true"><img src="resources/images/logo-plos.png" alt=""></span><span class="masthead-pub-text">PLOS ONE, 2025</span></a>
   </div>
   <div class="masthead-pair">
    <div class="masthead-item">
@@ -59,7 +59,7 @@ page-layout: full
     <a class="masthead-title" href="https://emaki.lol" target="_blank" rel="noopener">Emaki</a>
     <span class="masthead-desc">An agentic development environment, built in Rust with GPUI.</span>
    </div>
-   <a class="masthead-pub" href="https://github.com/alkaline-software" target="_blank" rel="noopener" title="Alkaline Software"><span class="masthead-pub-text">Alkaline Software</span></a>
+   <a class="masthead-pub" href="https://github.com/alkaline-software" target="_blank" rel="noopener" title="Alkaline Software"><span class="masthead-pub-mark" aria-hidden="true"><img src="resources/images/logo-alkaline.png" alt=""></span><span class="masthead-pub-text">Alkaline Software</span></a>
   </div>
  </div>
 </div>

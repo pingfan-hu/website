@@ -2903,6 +2903,9 @@ $glyphs: (
   "point": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0'/></svg>",
   "file-text": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14 3v4a1 1 0 0 0 1 1h4'/><path d='M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z'/><path d='M9 9l1 0'/><path d='M9 13l6 0'/><path d='M9 17l6 0'/></svg>",
   "file-cv": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14 3v4a1 1 0 0 0 1 1h4'/><path d='M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z'/><path d='M11 12.5a1.5 1.5 0 0 0 -3 0v3a1.5 1.5 0 0 0 3 0'/><path d='M13 11l1.5 6l1.5 -6'/></svg>",
+  "iop": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 6v12'/><path d='M6.5 9a3.5 3.5 0 0 1 7 0v6a3.5 3.5 0 0 1 -7 0z'/><path d='M16.5 18v-12h1.5a3 3 0 0 1 0 6h-1.5'/></svg>",
+  "plos": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 5q9 .5 14.5 5.5'/><path d='M9 3q6 5 8.5 16.5'/><path d='M21 8q-2.5 8 -11 14'/><path d='M3 18q8 1 18 -3.5'/><path d='M6 2.5v.01'/><path d='M17 4.5v.01'/><path d='M5 21.5v.01'/></svg>",
+  "alkaline": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 19c3 0 4.5 -14 8 -14s5 14 8 14h2'/><path d='M3 16c5 0 7 -2 10 -5s4 -4 8 -4'/></svg>",
   "r-color": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 11a9 6 0 1 0 18 0a9 6 0 1 0 -18 0' stroke='rgb(160,164,172)'/><g stroke='rgb(39,109,195)'><path d='M10.5 19.25v-9.75h5a2.25 2.25 0 0 1 0 4.5h-5'/><path d='M14.75 14l3.5 5.25'/></g></svg>",
   "python-color": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><g stroke='rgb(55,118,171)'><path d='M12 9h-7a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h3'/><path d='M8 9v-4a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v5a2 2 0 0 1 -2 2h-2'/><path d='M11 6l0 .01'/></g><g stroke='rgb(232,184,36)'><path d='M12 15h7a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-3'/><path d='M12 12h-2a2 2 0 0 0 -2 2v5a2 2 0 0 0 2 2h4a2 2 0 0 0 2 -2v-4'/><path d='M13 18l0 .01'/></g></svg>",
   "quarto-color": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12.9 3.045A9 9 0 0 1 20.955 11.1H12.9ZM20.955 12.9A9 9 0 0 1 12.9 20.955V12.9ZM11.1 20.955A9 9 0 0 1 3.045 12.9H11.1ZM3.045 11.1A9 9 0 0 1 11.1 3.045V11.1Z' fill='rgb(117,170,219)' stroke='none'/></svg>",
@@ -3909,7 +3912,10 @@ $masthead-h: 720;
 }
 
 .masthead-pub {
-  display: block;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4em;
   margin-top: -$border-radius-lg;
   padding: calc(#{$border-radius-lg} + #{u(12)}) u(24) u(13);
   background: var(--panel-2);
@@ -3917,17 +3923,40 @@ $masthead-h: 720;
   border-top: 0;
   border-radius: 0 0 $border-radius-lg $border-radius-lg;
   color: var(--muted);
-  text-align: center;
   text-decoration: none;
   transition: background 160ms var(--ease), color 160ms var(--ease);
 
-  // Venue and year on one line, centered: the type shrinks with a narrow
-  // card (container units on the pair; the longest venue, ERL's, sets
-  // 16.5 em wide inside 48 px of padding), and only past 13 px is it cut
-  // short.
+  // Its mark, then the venue and year on one line, centered: the type
+  // shrinks with a narrow card (container units on the pair; the longest
+  // venue, ERL's, sets 16.5 em wide, and its mark and gap 1.8 em, inside
+  // 48 px of padding), and only past 13 px is it cut short.
+  font-size: clamp(#{u(13)}, calc((100cqi - #{u(52)}) / 18.4), #{u(16)});
+
+  // The venue's or the studio's own icon, as a tile: a hairline round it
+  // and a soft shade under it, so a pale icon stands off the drawer. The
+  // images are the house's 128 px squares, the tile 104 px at a 12 px
+  // margin and 22 px round; the box is the tile, and the image is set past
+  // it by the margin and clipped.
+  .masthead-pub-mark {
+    flex: none;
+    width: 1.35em;
+    height: 1.35em;
+    border-radius: 21%;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px var(--border-2),
+      0 1px 3px color-mix(in srgb, var(--ink) 16%, transparent);
+    img {
+      display: block;
+      width: calc(100% * 128 / 104);
+      max-width: none;
+      height: auto;
+      margin: calc(-100% * 12 / 104);
+    }
+  }
+
   .masthead-pub-text {
-    display: block;
-    font-size: clamp(#{u(13)}, calc((100cqi - #{u(52)}) / 16.6), #{u(16)});
+    min-width: 0;
     font-style: italic;
     white-space: nowrap;
     overflow: hidden;
