@@ -80,7 +80,7 @@ To launch Claude Code in a project directory, say I wanna launch it under my web
 
 ```bash
 # Change to the project directory
-cd /Users/pingfan/Documents/GitHub/website
+cd /Users/pingfan/Documents/website
 
 # Launch Claude Code
 claude

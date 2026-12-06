@@ -130,9 +130,9 @@ Secondly, we need an **Automator** application:
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
 # Change this path to the root folder of your GitHub repos
-cd "$HOME/Documents/GitHub" || exit 1
+cd "$HOME/Documents" || exit 1
 
-"$HOME/Documents/GitHub/pull-all-repos.sh"
+"$HOME/Documents/pull-all-repos.sh"
 ```
 
 5. Save it as an application and move it into your "Application" folder. Mine has the name being "Pull All Repos".
@@ -175,7 +175,7 @@ zsh:2: permission denied: ./pull-all-repos.sh
 You need to run this code in your Terminal:
 
 ```{bash}
-cd ~/Documents/GitHub # Change to your root dir of GitHub repo
+cd ~/Documents # Change to your root dir of GitHub repo
 sudo chmod +x pull-all-repos.sh
 ```
 
