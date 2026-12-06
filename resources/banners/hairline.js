@@ -1120,6 +1120,13 @@
     var z = Math.round(b.w * 0.47);
     return rect(0, 0, b.w, b.w, Math.round(b.w * 0.2), p.key ? "pane" : "sil") + icon(p.icon, (b.w - z) / 2, (b.w - z) / 2, z, p.key ? "hi" : "ic");
   }
+  // `sparkle`: three stars at a window's top right corner, for the new one
+  // in a before and after; they twinkle under the pointer.
+  function stars(b) {
+    var s = "";
+    [[b.w + 4, -34, 28, 0], [b.w + 46, 10, 17, 0.3], [b.w - 46, -58, 14, 0.6]].forEach(function (v) { s += '<path class="hi wash tw" style="animation-delay:-' + v[3] + 's" d="' + star4(v[0], v[1], v[2]) + '"/>'; });
+    return s;
+  }
   // A window: three dots, then its name, or its address in a pill.
   function drawWindow(p, b) {
     var s = rect(0, 0, b.w, b.h, 18, p.key ? "pane" : "sil"), f = BODY[p.body];
@@ -1129,10 +1136,10 @@
     if (p.file) {
       var k = 40;
       return '<path class="' + (p.key ? "pane" : "sil") + '" d="M14 0H' + (b.w - k) + "L" + b.w + " " + k + "V" + (b.h - 14) + "A14 14 0 0 1 " + (b.w - 14) + " " + b.h + "H14A14 14 0 0 1 0 " + (b.h - 14) + 'V14A14 14 0 0 1 14 0Z"/><path class="' + (p.key ? "hi" : "ic") + '" d="M' + (b.w - k) + " 0V" + (k - 8) + "A8 8 0 0 0 " + (b.w - k + 8) + " " + k + "H" + b.w + '"/>' +
-        f({ x: 28, y: 50, w: b.w - 56, h: b.h - 76 }, p, tone(p));
+        f({ x: 28, y: 50, w: b.w - 56, h: b.h - 76 }, p, tone(p)) + (p.sparkle ? stars(b) : "");
     }
     // A bare window is a plain sheet: no title bar.
-    if (p.bare) return s + f({ x: 28, y: 28, w: b.w - 56, h: b.h - 56 }, p, tone(p));
+    if (p.bare) return s + f({ x: 28, y: 28, w: b.w - 56, h: b.h - 56 }, p, tone(p)) + (p.sparkle ? stars(b) : "");
     s += line(0, BAR, b.w, BAR, p.key ? "hi" : "mid", 2);
     for (var i = 0; i < 3; i++) s += '<circle class="' + (p.key ? "hi" : "ic") + '" cx="' + (24 + i * 17) + '" cy="' + (BAR / 2) + '" r="4.5" stroke-width="2"/>';
     if (p.url) {
@@ -1140,9 +1147,7 @@
       s += rect(b.w / 2 - uw / 2, 8, uw, 28, 14, p.key ? "hi" : "mid").replace("/>", ' stroke-width="2"/>') + txt(b.w / 2, 29, p.url, "t-name" + (p.key ? " t-k" : ""), "middle");
     } else if (p.name) s += txt(84, 29, p.name, "t-name" + (p.key ? " t-k" : ""), null, fit(p.name, b.w - 100, 21));
     s += f({ x: 26, y: BAR + 24, w: b.w - 52, h: b.h - BAR - 48 }, p, tone(p));
-    // `sparkle`: three stars at the window's top right corner, for the new
-    // one in a before and after; they twinkle under the pointer.
-    if (p.sparkle) [[b.w + 4, -34, 28, 0], [b.w + 46, 10, 17, 0.3], [b.w - 46, -58, 14, 0.6]].forEach(function (v) { s += '<path class="hi wash tw" style="animation-delay:-' + v[3] + 's" d="' + star4(v[0], v[1], v[2]) + '"/>'; });
+    if (p.sparkle) s += stars(b);
     // A badge: a tick at the window's corner, for what has been checked.
     if (p.badge) s += dot(b.w - 8, 8, 20, p.key ? "pane" : "sil") + tick(b.w - 16, 8, p.key ? "hi" : "ic");
     return s;
@@ -2069,13 +2074,28 @@
   }
 
   // Every image in the page whose file name is a spec's id is drawn live in
-  // its place.
+  // its place, and so is one that comes into the page later: a paged
+  // listing (Quarto's, with `page-size`) puts the next page's cards in only
+  // when it is turned to.
+  var watching = false;
   function liveAll(specs) {
     specs = specs || window.HAIRLINE_SPECS || {};
-    [].forEach.call(document.querySelectorAll("img[src]"), function (img) {
-      var m = img.getAttribute("src").match(/([^/?#]+)\.png(?:[?#].*)?$/);
+    var one = function (img) {
+      var m = (img.getAttribute("src") || "").match(/([^/?#]+)\.png(?:[?#].*)?$/);
       if (m && specs[m[1]]) live(img, specs[m[1]]);
-    });
+    };
+    var scan = function (root) { [].forEach.call(root.querySelectorAll("img[src]"), one); };
+    scan(document);
+    if (watching) return;
+    watching = true;
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        [].forEach.call(m.addedNodes, function (n) {
+          if (n.nodeType !== 1) return;
+          if (n.tagName === "IMG") one(n); else scan(n);
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
   }
 
   window.Hairline = { render: render, live: live, liveAll: liveAll };

@@ -5,7 +5,7 @@ image: "/blog/banners/2026-12-06-surveydown-version-1-4.png"
 # Quarto adds a post's own list to it, so only the co-author is named here.
 author:
   - name: John Paul Helveston
-description: "Redesigned look and optimized loading and DB mechanism."
+description: "A redesigned look with question cards and phone-friendly matrices, faster pages, and database setup from a single URL."
 date: '2026-12-06'
 categories: [Software, Survey]
 execute:
