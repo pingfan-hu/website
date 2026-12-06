@@ -130,6 +130,20 @@ window.HAIRLINE_SPECS = {
     ],
     links: [["qmd", "survey", "flow"]]
   },
+  // The redesign release: the package's mark, name, R and version in a
+  // line over the same survey page before and after: the old one small,
+  // faded, tinted, boxed and gray; a round badge with an arrow; the new one
+  // larger and forward, a sheet of cards in the theme's color, with stars
+  // at its corner.
+  "2026-12-06-surveydown-version-1-4": {
+    dir: "blog", key: "sage", layout: "top",
+    mark: { fig: "hex" }, title: ["surveydown"], lang: "r", tag: "v1.4.0",
+    items: [
+      { id: "old", k: "win", body: "sdpage", old: true, dim: true, at: [0, 0.3], span: [2.25, 2.1], depth: 0.4 },
+      { id: "go", k: "fig", fig: "advance", at: [2.35, 0.975], span: [0.6, 0.6], depth: 0.7 },
+      { id: "new", k: "win", body: "sdpage", sparkle: true, at: [3.05, 0], span: [2.95, 2.4], key: true }
+    ]
+  },
   // Messy survey data, tidied, then drawn.
   "2025-12-16-tidyviz": {
     dir: "blog", key: "sage", layout: "top",

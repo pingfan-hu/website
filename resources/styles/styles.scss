@@ -50,6 +50,16 @@ $border-radius-sm: 5px !default;
   --wash: rgb(80 97 179 / 0.09);       // the accent as a plate
   --wash-edge: rgb(80 97 179 / 0.24);
 
+  // The banners' keys, as the hairline engine draws them
+  // (resources/banners/hairline.js): a listing card takes its banner's key
+  // on its edge under the pointer. Keep these with the engine's values.
+  --key-accent: #5061B3;
+  --key-ochre: #9E793D;
+  --key-sage: #578F63;
+  --key-mauve: #986EA2;
+  --key-slate: #4489AE;
+  --key-rose: #AF6974;
+
   // The colors of Emaki's parts, for the figures in the Emaki post: three
   // of its site's own set, hues at one lightness and chroma (OKLCH L 0.60,
   // C 0.09 here; L 0.80, C 0.08 in the dark), and its two agents' colors. Git's
@@ -109,6 +119,13 @@ body.quarto-dark {
   --link-hover: #A0B3FB;
   --wash: rgb(148 167 237 / 0.14);
   --wash-edge: rgb(148 167 237 / 0.3);
+
+  --key-accent: #AAB9F3;
+  --key-ochre: #E2C38E;
+  --key-sage: #A6D5AF;
+  --key-mauve: #DDB8E5;
+  --key-slate: #95CDEE;
+  --key-rose: #EFB3BB;
 
   --sk-ochre: #DAB883;
   --sk-sage: #99CDA3;
@@ -1998,8 +2015,16 @@ html.rt-scrubbing * {
 
 // ---- Blog Listing Cards ----
 // A card that is a link: the panel's ground, a hairline, radius 12. Under
-// the pointer the edge takes the accent; a press is a small scale. No
-// shadow at rest, and none under the pointer.
+// the pointer the edge takes the accent, or, on a blog or research card
+// whose banner the engine draws, the banner's own key (`--card-key`, set
+// below); a press is a small scale. No shadow at rest, and none under the
+// pointer.
+
+.quarto-post, .quarto-grid-item {
+  @each $k in accent, ochre, sage, mauve, slate, rose {
+    &:has(.hl.k-#{$k}) { --card-key: var(--key-#{$k}); }
+  }
+}
 
 .quarto-post {
   position: relative;
@@ -2010,8 +2035,8 @@ html.rt-scrubbing * {
   background: var(--panel);
   transition: border-color 160ms var(--ease), transform 120ms var(--ease);
 
-  &:hover { border-color: var(--accent) !important; }
-  &:active { border-color: var(--accent-active) !important; transform: scale(0.992); }
+  &:hover { border-color: var(--card-key, var(--accent)) !important; }
+  &:active { border-color: var(--card-key, var(--accent-active)) !important; transform: scale(0.992); }
 
   .listing-title { font-size: 1.125rem; font-weight: 600; }
   .listing-title a { color: var(--ink); text-decoration: none; }
@@ -2139,6 +2164,7 @@ $dark-banners: (
   "blog/banners/2026-05-15-agentic-workflows",
   "blog/banners/2026-06-24-agentic-skills",
   "blog/banners/2026-11-16-emaki",
+  "blog/banners/2026-12-06-surveydown-version-1-4",
   "research/banners/2023-network-science",
   "research/banners/2023-solar-wind",
   "research/banners/2024-sc-adoption",
@@ -2246,8 +2272,8 @@ body.quarto-dark .emaki-banner {
 .quarto-grid-item {
   transition: border-color 160ms var(--ease), transform 120ms var(--ease);
 
-  &:hover { border-color: var(--accent) !important; }
-  &:active { border-color: var(--accent-active) !important; transform: scale(0.992); }
+  &:hover { border-color: var(--card-key, var(--accent)) !important; }
+  &:active { border-color: var(--card-key, var(--accent-active)) !important; transform: scale(0.992); }
 
   // The body's padding alone sets the title off the banner; the heading's
   // own top margin would double it.
@@ -4898,6 +4924,172 @@ body.quarto-dark .emk-type img[src$="latex.svg"] { filter: invert(0.85); }
   .emk-state { grid-template-columns: 4.75rem minmax(0, 1fr); row-gap: 0.5rem; padding: 0.7rem 0.85rem 0.75rem 0.7rem; }
   .emk-sess { grid-column: 1 / -1; }
   .emk-state-word { padding-left: 0.15rem; }
+}
+
+// ---- surveydown v1.4.0 Post ----
+// A before and after (`.sdr-cmp`): one hairline frame holding the two
+// screenshots at one size, each under its version, and between them a
+// hairline with a round mark pointing from the old to the new; the new
+// version's tag in the accent. Below 600px the pair stacks, old over new,
+// each under its tag, the mark between them on a level hairline and turned
+// to point down. `.sdr-three` holds three screenshots under their names,
+// with no mark, and keeps its row at every width, since the three are
+// compared by their color. A link card (`.sdr-link`, the Positron survey
+// and the templates page) is its page's screenshot over its address and the external mark, framed in the
+// accent's wash. The news that opens the post (`.sdr-news`) is one frame
+// and nothing nested: an even plate of the accent, the headline, a line of
+// text and the survey's address, then the survey's screenshot rising from
+// the frame's foot, cut off by it, with no frame of its own (a first version
+// put a card in a card in a glowing frame under a sparkles badge, and read
+// as machine-made).
+
+.sdr-cmp {
+  margin: 1.5rem 0;
+  container-type: inline-size;
+  &.sdr-phones .sdr-frame { max-width: 36rem; margin-inline: auto; }
+}
+
+.sdr-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.75rem minmax(0, 1fr);
+  row-gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  img { display: block; width: 100%; border: 1px solid var(--border); border-radius: 6px; }
+  > :nth-child(1) { grid-area: 1 / 1; }
+  > :nth-child(2) { grid-area: 1 / 3; }
+  > :nth-child(3) { grid-area: 2 / 1; }
+  > :nth-child(4) { grid-area: 2 / 2; }
+  > :nth-child(5) { grid-area: 2 / 3; }
+}
+
+.sdr-ver {
+  justify-self: center;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--border-2);
+  border-radius: 5px;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
+  &.sdr-new { color: var(--accent); background: var(--wash); border-color: var(--wash-edge); }
+}
+
+.sdr-mid {
+  position: relative;
+  &::before { content: ""; position: absolute; inset: 0 auto 0 50%; border-left: 1px solid var(--border); }
+  .glyph {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1.9rem;
+    height: 1.9rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-2);
+    border-radius: 50%;
+    background: var(--panel);
+    color: var(--accent);
+    font-size: 1rem;
+  }
+}
+
+.sdr-three .sdr-frame {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 0.75rem;
+  > :nth-child(n) { grid-area: auto; }
+  > .sdr-ver { grid-row: 1; }
+  > img { grid-row: 2; }
+}
+
+.sdr-link {
+  display: block;
+  margin: 1.5rem 0;
+  container-type: inline-size;
+  border: 1px solid var(--wash-edge);
+  border-radius: 10px;
+  background: var(--wash);
+  color: var(--ink);
+  text-decoration: none;
+  overflow: hidden;
+  transition: border-color 160ms var(--ease);
+  img { display: block; width: calc(100% - 2rem); margin: 1rem 1rem 0; border: 1px solid var(--border); border-radius: 6px; }
+  &:hover { border-color: var(--accent); color: var(--ink); }
+}
+
+.sdr-link-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  padding: 0.7rem 1rem;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+.sdr-news {
+  margin: 0.25rem 0 1.75rem;
+  padding: 1.4rem 1.5rem 0;
+  border: 1px solid var(--wash-edge);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 6%, var(--panel));
+  overflow: hidden;
+}
+
+.sdr-news-title {
+  margin: 0;
+  font-family: var(--font-words);
+  font-size: 1.2rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.sdr-news-text {
+  margin: 0.6rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
+}
+
+.sdr-news-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 0.8rem;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: var(--accent);
+  text-decoration: none;
+  &:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+}
+
+.sdr-news-shot {
+  display: block;
+  margin-top: 1.25rem;
+  img { display: block; width: 100%; border: 1px solid var(--wash-edge); border-bottom: 0; border-radius: 8px 8px 0 0; }
+}
+
+@container (width < 600px) {
+  .sdr-frame {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.75rem;
+    row-gap: 0.5rem;
+    > :nth-child(1) { grid-area: 1 / 1; }
+    > :nth-child(2) { grid-area: 4 / 1; }
+    > :nth-child(3) { grid-area: 2 / 1; }
+    > :nth-child(4) { grid-area: 3 / 1; }
+    > :nth-child(5) { grid-area: 5 / 1; }
+  }
+  .sdr-mid {
+    height: 2.5rem;
+    &::before { inset: 50% 0 auto 0; border-left: 0; border-top: 1px solid var(--border); }
+    .glyph { transform: translate(-50%, -50%) rotate(90deg); }
+  }
+  .sdr-three .sdr-frame { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 0.4rem; padding: 0.6rem; }
+  .sdr-ver { font-size: 0.6875rem; padding: 0.05rem 0.35rem; }
 }
 
 // ---- Scroll Animations ----

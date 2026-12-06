@@ -1,0 +1,159 @@
+---
+title: "surveydown v1.4.0: A New Look"
+image: "/blog/banners/2026-12-06-surveydown-version-1-4.png"
+# blog/_metadata.yml already gives every post the author Pingfan Hu, and
+# Quarto adds a post's own list to it, so only the co-author is named here.
+author:
+  - name: John Paul Helveston
+description: "Redesigned look and optimized loading and DB mechanism."
+date: '2026-12-06'
+categories: [Software, Survey]
+execute:
+  echo: true
+  eval: false
+---
+
+```{=html}
+<section class="sdr-news">
+ <p class="sdr-news-title">Before we start, here's some good news: the Posit team chose surveydown as the engine for their recent Positron survey!</p>
+ <p class="sdr-news-text">It asks Positron users how the IDE is working for them. The survey is made with surveydown, Quarto, and Shiny, and it's hosted on Posit Connect Cloud. If you use Positron, feel free to take it and share your thoughts.</p>
+ <a class="sdr-news-link" href="https://survey.positron.posit.co" target="_blank" rel="noopener">survey.positron.posit.co<span class="glyph glyph-external-link" aria-hidden="true"></span></a>
+ <a class="sdr-news-shot" href="https://survey.positron.posit.co" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/positron-survey.png" alt="" /></a>
+</section>
+```
+
+```{=html}
+<div class="intro-links">
+ <a href="https://surveydown.org" class="intro-btn" target="_blank"><span class="glyph glyph-browser" aria-hidden="true"></span>Website</a>
+ <a href="https://github.com/surveydown-dev/surveydown" class="intro-btn" target="_blank"><span class="glyph glyph-github" aria-hidden="true"></span>GitHub</a>
+ <a href="https://github.com/surveydown-dev/surveydown/releases/tag/v1.4.0" class="intro-btn" target="_blank"><span class="glyph glyph-file-text" aria-hidden="true"></span>Release Notes</a>
+</div>
+```
+
+We are thrilled to announce the v1.4.0 release of surveydown, now on CRAN! This release is mostly about how your survey looks. We redesigned the default style from the page background down to the buttons, and every color in it now comes from your Quarto theme. Surveys also load faster, and connecting a database takes one line.
+
+## Installation
+
+Upgrade from CRAN:
+
+```{r}
+install.packages("surveydown")
+```
+
+Your existing surveys don't need any changes. Run them again and they pick up the new look.
+
+All of our survey templates already run on v1.4.0, so the quickest way to see the new look is to start a survey from one with `sd_create_survey()`:
+
+```{=html}
+<a class="sdr-link" href="https://surveydown.org/templates" target="_blank" rel="noopener">
+ <img src="images/survey-templates.png" loading="lazy" alt="The surveydown Templates page: a sidebar of template categories and cards for the Default Template, Question Types, Questions Defined with YAML, and Conditional Showing templates." />
+ <span class="sdr-link-foot">surveydown.org/templates<span class="glyph glyph-external-link" aria-hidden="true"></span></span>
+</a>
+```
+
+Now, let's check out what's new!
+
+## A New Look
+
+The old style put a lot of color on the page: a tinted background, a box around every question, and solid buttons everywhere. In v1.4.0 the page is a plain white sheet, and the theme color is saved for what the respondent does: the option they chose, the field they're typing in, the progress bar, and the Next button.
+
+```{=html}
+<figure class="sdr-cmp">
+ <div class="sdr-frame">
+  <span class="sdr-ver">v1.3.0</span>
+  <span class="sdr-ver sdr-new">v1.4.0</span>
+  <img src="images/desktop-v1-3-0.png" loading="lazy" alt="A survey page in surveydown v1.3.0: a pale blue page, question boxes, solid blue buttons, and a matrix with a box around each row." />
+  <span class="sdr-mid" aria-hidden="true"><span class="glyph glyph-chevron-right"></span></span>
+  <img src="images/desktop-v1-4-0.png" loading="lazy" alt="The same page in surveydown v1.4.0: a white page, questions as cards with a hairline border, the chosen option tinted and outlined in blue, and a matrix that reaches the card's edges." />
+ </div>
+</figure>
+```
+
+**Questions are cards.** Each question now sits in a card with a hairline border. A question that hasn't been answered yet is lightly tinted, and the tint clears once it's answered. Required and invalid questions are tinted red.
+
+**Options are rows.** In `mc` and `mc_multiple` questions, each option fills the card's width, and you can click anywhere on the row to select it. Radio buttons and check boxes now look the same in every browser. Button questions got the same care: `mc_buttons` options form one joined block, while `mc_multiple_buttons` options stay separate, so you can tell single choice from multiple choice at a glance. When the buttons take more than one line, they're spread evenly across the lines.
+
+**Matrices work on phones.** In v1.3.0, a matrix on a phone squeezed every column beside the row labels, and the circles got small. Now each row reads on its own: the label sits above its options, and every option shows its name under it. If a matrix has more columns than the screen can fit, it scrolls sideways while the row labels stay in place.
+
+```{=html}
+<figure class="sdr-cmp sdr-phones">
+ <div class="sdr-frame">
+  <span class="sdr-ver">v1.3.0</span>
+  <span class="sdr-ver sdr-new">v1.4.0</span>
+  <img src="images/phone-v1-3-0.png" loading="lazy" alt="On a phone in v1.3.0: the buttons stack one per line, and the matrix squeezes four columns of small circles beside the row labels." />
+  <span class="sdr-mid" aria-hidden="true"><span class="glyph glyph-chevron-right"></span></span>
+  <img src="images/phone-v1-4-0.png" loading="lazy" alt="On a phone in v1.4.0: the buttons share even lines, and each matrix row has its label above its options, each option named under its circle." />
+ </div>
+</figure>
+```
+
+**One color drives it all.** Every color in the survey is now derived from three theme colors: the page color, the text color, and the primary color. That means all 25 Bootswatch themes restyle the whole survey, dark ones included. Links and code take two shades of the primary color, so when you change the theme color, all three change together.
+
+```{=html}
+<figure class="sdr-cmp sdr-three">
+ <div class="sdr-frame">
+  <span class="sdr-ver">default</span>
+  <span class="sdr-ver">minty</span>
+  <span class="sdr-ver">darkly</span>
+  <img src="images/theme-default.png" loading="lazy" alt="The survey in the default theme, with its choices in blue." />
+  <img src="images/theme-minty.png" loading="lazy" alt="The survey in the minty theme, with its choices in mint green." />
+  <img src="images/theme-darkly.png" loading="lazy" alt="The survey in the dark darkly theme, with dark cards and its choices outlined in blue." />
+ </div>
+</figure>
+```
+
+To try one, set the theme in the YAML header of `survey.qmd`:
+
+```yaml
+---
+theme-settings:
+  theme: minty
+---
+```
+
+**Other changes.** The Next button is solid and the Previous button is outlined, so the main action stands out. On a phone, if the button labels don't fit on one line, Previous and Restart shrink to square icon buttons. The progress bar is thinner. The footer has its own shade and wraps long text instead of cutting it off. The exit and warning dialogs now match the rest of the survey. New pages fade in, and all motion is off for respondents who set their system to reduce motion.
+
+**Custom CSS.** If you styled your survey with your own CSS, three things changed:
+
+- The question card is now the `.question-container` element. It used to be the `.form-group` inside it.
+- The content column is 720px wide, down from 800px, for a more readable line length. Set `--sd-content-width` to change it.
+- The page background follows the theme's `--bs-body-bg`. Set `--body-background-color` to override it.
+
+## Faster Pages
+
+Surveys also load faster and do less work in the respondent's browser. Fonts are no longer embedded in every page. They now live as files in `_survey/fonts` and are fetched only when used. We also removed Font Awesome's extra script (the icons still show), and answering a question now restyles far less of the page. On your side, rendering a survey starts {{< var rnolink >}} once instead of once per file.
+
+## Database From URL
+
+If you use Supabase, or most other PostgreSQL hosts, you get a connection URL. Now you can pass it to `sd_db_config()` as it is:
+
+```{r}
+sd_db_config(url = "postgresql://user:[YOUR-PASSWORD]@host:6543/postgres")
+```
+
+surveydown reads the host, port, database name, and user from the URL. If the password is still the `[YOUR-PASSWORD]` placeholder, you'll be asked for it, along with the table name (`responses` unless you give another one). Any argument you pass yourself still wins over the URL.
+
+## Safer Restart
+
+The Restart button from `sd_close(show_restart = TRUE)` now asks for confirmation before it restarts the survey, just like the Exit button. You can change its wording with two new keys under `system-messages`:
+
+```yaml
+---
+system-messages:
+  confirm-restart: Confirm Restart
+  sure-restart: Are you sure you want to restart the survey?
+---
+```
+
+## Bug Fixes
+
+- A survey with a `date` question no longer stops with `missing value where TRUE/FALSE needed` when the respondent comes back to that page.
+- The rating label in the exit dialog no longer shows two colons.
+
+For the full list, check out the [release notes](https://github.com/surveydown-dev/surveydown/releases/tag/v1.4.0). And in case you missed v1.3.0, it added image choices (`mc_image` and `mc_multiple_image`), where each option is a picture, and `matrix_multiple`, a matrix that takes several answers in a row.
+
+## Feedback
+
+As always, if you run into a problem or have an idea, feel free to [open an issue](https://github.com/surveydown-dev/surveydown/issues), [start a discussion](https://github.com/orgs/surveydown-dev/discussions), or send a pull request.
+
+Happy surveying!
