@@ -687,6 +687,48 @@
       s += line(end, ty - 16, end, ty + 16, "ic caret", 4);
       return s + rect(b.x + b.w - nw, by, nw, bh, 14, c.hi + c.wash) + '<path class="' + c.hi + '" d="M' + n1(b.x + b.w - nw / 2 - 4) + " " + n1(by + bh / 2 - 8) + 'l8 8 -8 8"/>';
     },
+    // RStudio's window, its four panes: the editor (code) over the console
+    // (a prompt) at the left, the environment (rows) over the files (rows,
+    // each led by a small sheet) at the right; each pane's tab a short bar,
+    // the editor's the open file's name where `doc` gives it.
+    ide: function (b, p, c) {
+      var s = "", g = 18, lw = Math.round((b.w - g) * 0.58), rx = b.x + lw + g, rw = b.w - lw - g, eh = Math.round((b.h - g) * 0.6), lh = Math.round((b.h - g) * 0.45);
+      var pane = function (x, y, w, h, t) { var hh = t ? FS + 26 : 40; return rect(x, y, w, h, 10, "mid") + (t ? txt(x + 18, y + hh / 2 + FS * 0.35, t, "t-code") : line(x + 16, y + 20, x + 16 + Math.min(90, w * 0.3), y + 20, "ic", 5)) + line(x, y + hh, x + w, y + hh, "lo", 2); };
+      s += pane(b.x, b.y, lw, eh, p.doc);
+      var ey = p.doc ? FS + 52 : 66;
+      [0.5, 0.72, 0.38, 0.62, 0.46].forEach(function (k, i) { var y = b.y + ey + i * 30; if (y < b.y + eh - 14) s += line(b.x + 20 + (i % 3 === 1 ? 28 : 0), y, b.x + 20 + (lw - 60) * k, y, "mid", 5); });
+      var cy = b.y + eh + g;
+      s += pane(b.x, cy, lw, b.h - eh - g) + '<path class="ic" d="M' + (b.x + 20) + " " + (cy + 62) + 'l9 8 -9 8" stroke-width="3"/>' + line(b.x + 44, cy + 70, b.x + 44 + (lw - 80) * 0.4, cy + 70, "mid", 5);
+      s += pane(rx, b.y, rw, lh);
+      [0.7, 0.5, 0.62].forEach(function (k, i) { var y = b.y + 66 + i * 30; if (y < b.y + lh - 14) s += line(rx + 20, y, rx + 20 + (rw - 40) * k, y, "mid", 5); });
+      var fy = b.y + lh + g;
+      s += pane(rx, fy, rw, b.h - lh - g);
+      [0.56, 0.42, 0.64, 0.5].forEach(function (k, i) { var y = fy + 66 + i * 30; if (y < b.y + b.h - 14) s += rect(rx + 18, y - 9, 14, 18, 3, "ic") + line(rx + 44, y, rx + 44 + (rw - 64) * k, y, "mid", 5); });
+      return s;
+    },
+    // A Shiny gadget as RStudio opens it (miniUI): a toolbar with Cancel at
+    // the left, the gadget's title in the middle and Done at the right; under
+    // it a field's label, the field with the caret in it, a line of help and
+    // the button that does the work. Each of `cancel`, `title`, `done`,
+    // `value` (what is typed in the field) and `button` is a word where it is
+    // given and a bar where it is not, so a banner names only a few. Under
+    // the pointer the caret blinks.
+    gadget: function (b, p, c) {
+      var s = "", x = b.x, w = b.w, big = FLOOR === MIN, bh = big ? FS + 22 : 48, th = bh + 18, y = b.y;
+      var bw = function (t, min) { return t ? Math.round(t.length * FS * MONO + 44) : min; };
+      var btn = function (bx, by, wd, on, t) { return rect(bx, by, wd, bh, 10, on ? c.hi + c.wash : "ic") + (t ? txt(bx + wd / 2, by + bh / 2 + FS * 0.35, t, "t-btn" + (on ? c.tk : ""), "middle") : line(bx + wd * 0.28, by + bh / 2, bx + wd * 0.72, by + bh / 2, on ? c.hi : "ic", 5)); };
+      var cw = bw(p.cancel, Math.round(w * 0.2)), dw = bw(p.done, Math.round(w * 0.2)), mid = x + cw + (w - cw - dw) / 2;
+      s += btn(x, y + (th - bh) / 2, cw, false, p.cancel) + btn(x + w - dw, y + (th - bh) / 2, dw, true, p.done);
+      s += p.title ? txt(mid, y + th / 2 + FS * 0.35, p.title, "t-btn", "middle") : line(mid - w * 0.17, y + th / 2, mid + w * 0.17, y + th / 2, "ic", 8);
+      s += line(b.x - 26, y + th + 14, b.x + w + 26, y + th + 14, "mid", 2);
+      var fh = big ? FS + 26 : 64, room = b.y + b.h - (y + th + 14), gap = (room - 12 - fh - 8 - bh) / 4, ly = y + th + 14 + gap + 6;
+      s += line(x, ly, x + w * 0.24, ly, "ic", 7);
+      var fy = ly + 6 + gap, tx = x + 22, ty = fy + fh / 2, end = p.value ? tx + p.value.length * FS * MONO + 10 : tx + w * 0.5 + 16;
+      s += rect(x, fy, w, fh, 12, c.hi) + (p.value ? txt(tx, ty + FS * 0.35, p.value, "t-code") : line(tx, ty, tx + w * 0.5, ty, "mid", 5)) + line(end, ty - 18, end, ty + 18, "ic caret", 4);
+      var hy = fy + fh + gap + 4;
+      s += line(x, hy, x + w * 0.66, hy, "mid", 4);
+      return s + btn(x, b.y + b.h - bh, bw(p.button, Math.round(w * 0.34)), true, p.button);
+    },
     // A YAML file as it is written: nothing but typed text, in one
     // fixed-width face. Its first line is real (`head`: a question's name
     // and its colon); under it the question's fields, each a name, a colon
@@ -1225,6 +1267,18 @@
     advance: function (b) {
       var r = Math.min(b.w, b.h) / 2 - 3, x = b.w / 2, y = b.h / 2;
       return dot(x, y, r, "hi wash") + '<g class="nd"><path class="hi" stroke-width="6" d="M' + n1(x - r * 0.4) + " " + n1(y) + "H" + n1(x + r * 0.36) + "M" + n1(x + r * 0.04) + " " + n1(y - r * 0.34) + "L" + n1(x + r * 0.38) + " " + n1(y) + "L" + n1(x + r * 0.04) + " " + n1(y + r * 0.34) + '"/></g>';
+    },
+    // The signs of a sum, between the parts it adds up: `of: "plus"` or
+    // "equals", in the muted ink, as large as the box.
+    op: function (b, p) {
+      var r = Math.min(b.w, b.h) / 2 - 6, x = b.w / 2, y = b.h / 2, e = r * 0.32;
+      return '<path class="ic" stroke-width="8" d="' + (p.of === "equals" ? "M" + n1(x - r) + " " + n1(y - e) + "H" + n1(x + r) + "M" + n1(x - r) + " " + n1(y + e) + "H" + n1(x + r) : "M" + n1(x - r) + " " + n1(y) + "H" + n1(x + r) + "M" + n1(x) + " " + n1(y - r) + "V" + n1(y + r)) + '"/>';
+    },
+    // RStudio's mark: the letter R in a round badge, always in the image's
+    // color, as the language marks are.
+    rstudio: function (b) {
+      var f = fitBox(b, 24, 24);
+      return scaled(f, '<circle class="hi wash" cx="12" cy="12" r="10.5"/><path class="hi" stroke-width="' + (12 / f.s).toFixed(3) + '" d="M9 17.2V6.8h4.4a2.9 2.9 0 0 1 0 5.8H9M13 12.6l3.6 4.6"/>');
     },
     // An electric car from the side, its nose to the left, its charging port
     // at the rear.
@@ -1884,7 +1938,7 @@
   // "se"), `inset` in from it, and reads from the right in an east corner.
   var TOP_SIZES = [112, 96, 84], SCENE_SIZES = [136, 120, 108, 96];
   // A title with small words (a lead over it, a sub after it) is set at 0.9 of its sizes, and the lead at 0.66 of its size and the sub at 0.7, so the two sizes read as one name without a jump between them.
-  var PAIR = 0.9, LEAD = 0.66, SUB = 0.7;
+  var PAIR = 0.9, LEAD = 0.66, SUB = 0.7, LANG = 88, LANG_Y = 28;
   function words(spec, g, G) {
     var top = G.words === "top", scene = G.words === "scene", corner = scene ? spec.words || "nw" : "", east = corner.charAt(1) === "e", inset = spec.inset || [0, 0];
     var s = "", lines = top ? [spec.title.join(" ")] : spec.title, mark = spec.mark, end = east ? ' text-anchor="end"' : "";
@@ -1901,14 +1955,19 @@
     if (spec.lead) s += '<text class="t-lead"' + end + ">" + esc(spec.lead) + "</text>";
     lines.forEach(function (t) { s += '<text class="t-title"' + end + ">" + esc(t) + "</text>"; });
     if (spec.sub) s += '<text class="t-sub"' + end + ">" + esc(spec.sub) + "</text>";
-    var TH = TAG + 24, TP = TAG > 28 ? 28 : 20, LG = Math.round(TH * 1.2);
+    var TH = TAG + 24, TP = TAG > 28 ? 28 : 20;
     if (spec.tag) s += '<rect class="tag" height="' + TH + '" rx="' + Math.round(TH * 0.27) + '"/><text class="t-tag">' + esc(spec.tag) + "</text>";
     if (spec.what) s += '<text class="t-what">' + esc(spec.what) + "</text>";
     // The language a package is written in (`lang`: "r" or "python"): its
+    // mark in a tile of its own at the canvas's top right corner (the top
+    // left where the words stand in the north-east), apart from the words,
+    // so it reads as a sign of what the thing is and not as a word of its
+    // name: set after the title, "Conjoint Surveys R" read as one name.
     // mark, as high as the chip, before the chip.
     if (spec.lang) {
       if (!FIG[spec.lang]) throw new Error("hairline: no language mark " + spec.lang);
-      s += '<g class="t-lang">' + FIG[spec.lang]({ w: LG, h: LG }, { key: true }, tone({ key: true }), {}) + "</g>";
+      var LX = corner === "ne" ? LANG_Y : G.W - LANG_Y - LANG;
+      s += '<g class="t-lang" transform="translate(' + LX + " " + LANG_Y + ')">' + rect(0, 0, LANG, LANG, 22, "mid paper") + '<g transform="translate(10 10)">' + FIG[spec.lang]({ w: LANG - 20, h: LANG - 20 }, { key: true }, tone({ key: true }), {}) + "</g></g>";
     }
     g.innerHTML = s;
     var titles = g.querySelectorAll(".t-title"), sizes = top ? TOP_SIZES : scene ? SCENE_SIZES : SIZES;
@@ -1920,7 +1979,8 @@
     var tag0 = g.querySelector(".t-tag");
     if (top && tag0 && TAG > 28) room -= tag0.getComputedTextLength() + 2 * TP + 36;
     var lang = g.querySelector(".t-lang");
-    if (top && lang) room -= LG + (tag0 ? 20 : 36);
+    // and the chip ends 40 short of the language's tile.
+    if (top && lang) room = Math.min(room, LX - 40 - tx - (tag0 && TAG > 28 ? tag0.getComputedTextLength() + 2 * TP + 36 : 0));
     // `sub`: the words after the title, at 0.6 of its size: on top they
     // follow it in its line, and the title's size allows for them.
     var sub = g.querySelector(".t-sub");
@@ -1956,7 +2016,6 @@
         sub.setAttribute("x", tx + titles[0].getComputedTextLength() + Math.round(size * 0.22)); sub.setAttribute("y", base);
       }
       var cx = tx + titles[0].getComputedTextLength() + (TAG > 28 ? 36 : 30), cy = base - Math.round(size * 0.3);
-      if (lang) { lang.setAttribute("transform", "translate(" + cx + " " + (cy - LG / 2) + ")"); cx += LG + 20; }
       if (tt) {
         r.setAttribute("x", cx); r.setAttribute("y", cy - TH / 2); r.setAttribute("width", tw + 2 * TP);
         tt.setAttribute("x", cx + TP); tt.setAttribute("y", cy + Math.round(TAG * 0.36));
@@ -1972,7 +2031,7 @@
       sub.setAttribute("x", tx);
     }
     var subH = sub ? Math.round(ss * 1.4) : 0;
-    var meta = tt || w || lang, leadH = lead ? Math.round(ls * 1.35) : 0, step = Math.round(size * 1.0), metaH = meta ? TH : 0, gap = meta ? 34 : 0;
+    var meta = tt || w, leadH = lead ? Math.round(ls * 1.35) : 0, step = Math.round(size * 1.0), metaH = meta ? TH : 0, gap = meta ? 34 : 0;
     var total = leadH + titles.length * step + subH + gap + metaH - (meta ? 0 : Math.round(size * 0.2)) + (MH ? MH + 26 : 0);
     var y = !scene ? Math.round(G.H / 2 - total / 2) : corner.charAt(0) === "s" ? G.H - 72 - inset[1] - total : 72 + inset[1];
     if (MH) { g.querySelector(".t-mark").setAttribute("transform", "translate(" + (east ? tx - MW + 14 : tx - 14) + " " + y + ")"); y += MH + 26; }
@@ -1982,7 +2041,6 @@
     if (!meta) return;
     y += gap;
     var mid = y + metaH / 2, x = tx + (east ? 0 : 2);
-    if (lang) { lang.setAttribute("transform", "translate(" + (east ? x - LG : x) + " " + n1(mid - LG / 2) + ")"); x += (east ? -1 : 1) * (LG + 20); }
     if (tt) {
       r.setAttribute("x", east ? x - tw - 2 * TP : x); r.setAttribute("y", y); r.setAttribute("width", tw + 2 * TP);
       tt.setAttribute("x", (east ? x - tw - 2 * TP : x) + TP); tt.setAttribute("y", mid + Math.round(TAG * 0.36));

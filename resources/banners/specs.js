@@ -125,8 +125,8 @@ window.HAIRLINE_SPECS = {
     dir: "blog", key: "slate", layout: "scene", words: "nw", inset: [0, 46], room: 490,
     mark: { fig: "hex", size: 300 }, title: ["surveydown"], lang: "r", tag: "v1.0.0",
     items: [
-      { id: "qmd", k: "win", file: true, at: [2.558, 0.4615], span: [1.404, 2.385], body: "qmd", head: "# Hello", label: "survey.qmd" },
-      { id: "survey", k: "win", at: [4.106, 0.173], span: [1.933, 2.654], body: "survey", title: "Hello", progress: 0.4, key: true }
+      { id: "qmd", k: "win", file: true, at: [2.558, 0.5885], span: [1.404, 2.385], body: "qmd", head: "# Hello", label: "survey.qmd" },
+      { id: "survey", k: "win", at: [4.106, 0.3], span: [1.933, 2.654], body: "survey", title: "Hello", progress: 0.4, key: true }
     ],
     links: [["qmd", "survey", "flow"]]
   },
