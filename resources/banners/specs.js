@@ -86,7 +86,7 @@ window.HAIRLINE_SPECS = {
   // One key runs `git pull` in every repo on the machine.
   "2025-03-07-pull-repos": {
     dir: "blog", key: "sage", layout: "top",
-    lead: "Shortcut to", title: ["Pull", "Repos"],
+    lead: "Shortcut to", title: ["Pull", "Repos"], badge: "shell",
     items: [
       { id: "key", k: "fig", fig: "keycap", at: [0, 0.75], span: [1.3, 1.3], key: true },
       { id: "run", k: "win", at: [1.572, 0.85], span: [1.95, 1.1], body: "prompt", cmd: "git pull" },
@@ -97,7 +97,7 @@ window.HAIRLINE_SPECS = {
   // A push; GitHub builds the site by the workflow file; Netlify hosts it.
   "2025-04-12-github-action": {
     dir: "blog", key: "ochre", layout: "top",
-    title: ["GitHub", "Action"],
+    title: ["GitHub", "Action"], badge: "github",
     items: [
       { id: "push", k: "win", at: [0, 0.5], span: [1.95, 1.1], body: "prompt", cmd: "git push" },
       { id: "build", k: "fig", fig: "gear", at: [2.226, 0.2], span: [1.5, 2.0], icon: "bolt", label: "build.yml", key: true },
@@ -109,7 +109,7 @@ window.HAIRLINE_SPECS = {
   // the survey checks; the survey sends them back on an ending link.
   "2025-07-07-dynata-tutorial": {
     dir: "blog", key: "rose", layout: "top",
-    lead: "Embedding", title: ["Dynata", "Links"],
+    lead: "Embedding", title: ["Dynata", "Links"], lang: "r",
     items: [
       { id: "panel", k: "fig", fig: "people", at: [0.25, 0.35], span: [1.2, 2.05], label: "Dynata" },
       { id: "start", k: "fig", fig: "url", parts: ["psid", "_k", "_s"], ok: true, at: [1.69, 0.4], span: [2.46, 0.7], key: true, depth: 0.6 },
@@ -147,7 +147,7 @@ window.HAIRLINE_SPECS = {
   // Messy survey data, tidied, then drawn.
   "2025-12-16-tidyviz": {
     dir: "blog", key: "sage", layout: "top",
-    mark: { fig: "python" }, title: ["tidyviz"],
+    title: ["The tidyviz Python Package"], lang: "python",
     items: [
       { id: "csv", k: "win", at: [0.15, 0], span: [1.8, 2.4], body: "table", messy: true, label: "survey.csv" },
       { id: "tidy", k: "win", at: [2.1, 0], span: [1.8, 2.4], body: "table", badge: true, label: "tv.tidy" },
@@ -171,7 +171,7 @@ window.HAIRLINE_SPECS = {
   // writes what is there, CLAUDE.md first.
   "2026-03-26-agentic-engineering-1": {
     dir: "blog", key: "accent", layout: "top",
-    title: ["Agentic", "Engineering"], tag: "Part 1",
+    title: ["Agentic", "Engineering"], tag: "Part 1", badge: "claude",
     items: [
       { id: "agent", k: "win", at: [0.115, 0.12], span: [2.9, 2.28], body: "session", cmd: "claude", key: true },
       { id: "project", k: "fig", fig: "folder", sheet: "CLAUDE.md", name: "project", at: [3.39, 0.12], span: [2.45, 2.28] }
@@ -181,7 +181,7 @@ window.HAIRLINE_SPECS = {
   // The agent holds the rest: what it knows, what it can do, how it works.
   "2026-04-06-agentic-engineering-2": {
     dir: "blog", key: "ochre", layout: "top",
-    title: ["Agentic", "Engineering"], tag: "Part 2",
+    title: ["Agentic", "Engineering"], tag: "Part 2", badge: "claude",
     items: [
       { id: "agent", k: "win", at: [0, 0.1], span: [6, 2.3], body: "host", title: "Agent", key: true, depth: 0.4 },
       { id: "context", k: "fig", fig: "module", of: "sheet", name: "Context", at: [0.125, 0.827], span: [1.942, 1.413], depth: 0.85 },
@@ -193,7 +193,7 @@ window.HAIRLINE_SPECS = {
   // kinds of extension, with a place left for the next.
   "2026-04-09-agentic-engineering-3": {
     dir: "blog", key: "sage", layout: "top",
-    title: ["Agentic", "Engineering"], tag: "Part 3",
+    title: ["Agentic", "Engineering"], tag: "Part 3", badge: "claude",
     items: [
       { id: "wall", k: "fig", fig: "pegboard", rows: ["Software", "Extensions"], at: [0, 0.12], span: [6, 2.28], depth: 0.3 },
       { id: "notes", k: "fig", fig: "notebook", peg: true, at: [1.75, 0.358], span: [0.875, 0.875], depth: 0.3 },
@@ -210,7 +210,7 @@ window.HAIRLINE_SPECS = {
   // work, and a hook makes the page again by itself.
   "2026-05-15-agentic-workflows": {
     dir: "blog", key: "slate", layout: "scene", words: "nw", room: 545,
-    title: ["Agentic", "Workflows"],
+    title: ["Agentic", "Workflows"], badge: "claude",
     items: [
       { id: "desk", k: "fig", fig: "ground", plain: true, at: [0, 2.8], span: [6, 0.2] },
       { id: "mic", k: "fig", fig: "mic", at: [0.25, 1.5], span: [1.1, 1.5] },
@@ -225,7 +225,7 @@ window.HAIRLINE_SPECS = {
   // templates, and what comes out is of one make each time.
   "2026-06-24-agentic-skills": {
     dir: "blog", key: "mauve", layout: "top",
-    title: ["Agentic", "Skills"],
+    title: ["Agentic", "Skills"], badge: "claude",
     items: [
       { id: "call", k: "win", at: [0, 0.65], span: [2.05, 1.1], body: "prompt", cmd: "/ph-image", hot: true },
       { id: "skill", k: "fig", fig: "folder", sheet: "SKILL.md", name: "ph-image", icon: "wand", at: [2.159, 0], span: [2.3, 2.4], key: true },
@@ -314,5 +314,55 @@ window.HAIRLINE_SPECS = {
       { id: "post", k: "fig", fig: "charger", at: [2.33, 1.72], span: [0.67, 1.2] }
     ],
     links: [["car", "post", "cable"]]
+  },
+  // The top-level pages' banners (resources/banners/), each the page's
+  // picture in link previews, after the old painted cards' ideas.
+  // Blog: an open book, a line being written.
+  "page-blog": {
+    dir: "resources", key: "accent",
+    lead: "Pingfan's", title: ["Blog"],
+    items: [
+      { id: "book", k: "fig", fig: "book", at: [0, 0.25], span: [3, 2.5], key: true }
+    ]
+  },
+  // Research: the choice model over the car at its charger: what owners
+  // choose, and what it means for the grid.
+  "page-research": {
+    dir: "resources", key: "sage",
+    lead: "Pingfan's", title: ["Research"],
+    items: [
+      { id: "model", k: "fig", fig: "scurve", at: [0.55, 0], span: [1.9, 1.6], key: true },
+      { id: "land", k: "fig", fig: "ground", at: [0, 2.72], span: [3, 0.2] },
+      { id: "car", k: "fig", fig: "car", at: [0.15, 1.75], span: [2.05, 1.17] },
+      { id: "post", k: "fig", fig: "charger", at: [2.3, 1.55], span: [0.7, 1.37] }
+    ],
+    links: [["car", "post", "cable"]]
+  },
+  // Works: the talks' slides in front of a paper and a poster.
+  "page-works": {
+    dir: "resources", key: "mauve",
+    lead: "Pingfan's", title: ["Works"],
+    items: [
+      { id: "poster", k: "win", bare: true, at: [1.35, 0], span: [1.65, 2.2], body: "scatter", depth: 0.3 },
+      { id: "paper", k: "win", file: true, body: "lines", at: [0.35, 0.35], span: [1.4, 2.05], depth: 0.5 },
+      { id: "slides", k: "win", at: [0, 1.3], span: [2.3, 1.6], body: "bars", key: true }
+    ]
+  },
+  // Recipes: a bowl of food, chopsticks across it, steam rising.
+  "page-recipes": {
+    dir: "resources", key: "ochre",
+    lead: "Pingfan's", title: ["Recipes"],
+    items: [
+      { id: "bowl", k: "fig", fig: "bowl", at: [0, 0.3], span: [3, 2.5], key: true }
+    ]
+  },
+  // Cocktails: a coupe with its citrus wheel, and the shaker.
+  "page-cocktails": {
+    dir: "resources", key: "rose",
+    lead: "Pingfan's", title: ["Cocktails"],
+    items: [
+      { id: "glass", k: "fig", fig: "coupe", at: [0, 0.35], span: [1.95, 2.5], key: true },
+      { id: "shaker", k: "fig", fig: "shaker", at: [2, 0.38], span: [1, 2.3] }
+    ]
   }
 };

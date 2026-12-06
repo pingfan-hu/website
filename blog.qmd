@@ -2,7 +2,7 @@
 title: "Blog"
 description: "Blog posts and tutorials by Pingfan Hu"
 open-graph:
-  image: resources/images/card-blog.png
+  image: resources/banners/page-blog.png
 listing:
   contents: blog
   sort: "date desc"

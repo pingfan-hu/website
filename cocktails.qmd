@@ -2,7 +2,7 @@
 title: "鸡尾酒"
 description: "胡平凡的鸡尾酒手记"
 open-graph:
-  image: resources/images/card-cocktails.png
+  image: resources/banners/page-cocktails.png
 toc: false
 listing:
   contents:

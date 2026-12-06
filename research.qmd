@@ -2,7 +2,7 @@
 title: "Research"
 description: "Research by Pingfan Hu"
 open-graph:
-  image: resources/images/card-research.png
+  image: resources/banners/page-research.png
 toc: false
 listing:
   contents: research
