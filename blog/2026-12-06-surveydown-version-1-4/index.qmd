@@ -125,13 +125,17 @@ Surveys also load faster and do less work in the respondent's browser. Fonts are
 
 ## Database From URL
 
-If you use Supabase, or most other PostgreSQL hosts, you get a connection URL. Now you can pass it to `sd_db_config()` as it is:
+If you use Supabase, or most other PostgreSQL hosts, you get a connection URL. Now you can pass it to `sd_db_config()` as it is, in the R console:
 
 ```{r}
 sd_db_config(url = "postgresql://user:[YOUR-PASSWORD]@host:6543/postgres")
 ```
 
-surveydown reads the host, port, database name, and user from the URL. If the password is still the `[YOUR-PASSWORD]` placeholder, you'll be asked for it, along with the table name (`responses` unless you give another one). Any argument you pass yourself still wins over the URL.
+surveydown reads the host, port, database name, and user from the URL, then asks for the password and the table name (`responses` unless you give another one). It saves them in a `.env` file and adds that file to `.gitignore`. Any argument you pass yourself still wins over the URL.
+
+::: {.callout-warning appearance="simple"}
+Keep `[YOUR-PASSWORD]` in the URL and type the password when asked. Never write your password in `app.R`, where it can end up on GitHub.
+:::
 
 ## Safer Restart
 
