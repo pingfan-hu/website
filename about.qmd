@@ -1,6 +1,8 @@
 ---
 title: "About"
 description: "Pingfan Hu, research data scientist with a Ph.D. in Systems Engineering: research in choice modeling and EV smart charging, open-source R tools, degrees, and skills."
+open-graph:
+  image: resources/banners/page-about.png
 body-classes: about-page
 toc: false
 ---

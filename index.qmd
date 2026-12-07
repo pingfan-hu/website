@@ -1,8 +1,8 @@
 ---
 description: "Pingfan Hu, research data scientist with a Ph.D. in Systems Engineering. Builds choice models that predict customer preferences in energy, from electric vehicles to the power grid. Writes open-source survey tools in R. Co-founder of Alkaline Software, maker of Emaki."
-image: resources/images/homepage.png
+image: resources/images/pingfanhu.png
 open-graph:
-  image: resources/images/card.png
+  image: resources/banners/page-home.png
 toc: false
 page-layout: full
 ---
@@ -29,7 +29,7 @@ page-layout: full
    <a class="masthead-icon" href="https://scholar.google.com/citations?hl=en&amp;user=cHRn7ysAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><span class="glyph glyph-scholar-square"></span></a>
   </div>
  </div>
- <img class="masthead-photo" src="resources/images/homepage.png" alt="Pingfan Hu on a canal bridge in Amsterdam">
+ <img class="masthead-photo" src="resources/images/pingfanhu.png" alt="Pingfan Hu on a canal bridge in Amsterdam">
  <div class="masthead-work">
   <!-- A card with a paper or a studio is a pair: the card, its title link
        stretched over it, and behind its foot the paper or the studio as a

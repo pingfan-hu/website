@@ -40,6 +40,13 @@
 // resources/banners/hairline.js draws them (a verbatim copy of the ph-image
 // skill's hairline engine); make-banners.sh shoots the PNGs.
 
+// Pingfan's photo for the Home and About banners (a 480 px crop of
+// resources/images/pingfanhu.png) and the homepage's logos, found from
+// this file wherever it is loaded, the site or the shooter.
+var PF_HERE = document.currentScript.src;
+var PF_PHOTO = new URL("pingfanhu.jpg", PF_HERE).href;
+function PF_IMG(f) { return new URL("../images/" + f, PF_HERE).href; }
+
 window.HAIRLINE_SPECS = {
   // The site is text in a Quarto project, pushed to a repo on GitHub,
   // which Netlify deploys as the site.
@@ -317,6 +324,27 @@ window.HAIRLINE_SPECS = {
   },
   // The top-level pages' banners (resources/banners/), each the page's
   // picture in link previews, after the old painted cards' ideas.
+  // Home: the name, and the role under it; the homepage itself, the name
+  // and facts beside his photo, the three work cards under them.
+  "page-home": {
+    dir: "resources", key: "accent",
+    title: ["Pingfan Hu"], sub: "Research Data Scientist", room: 600,
+    items: [
+      { id: "home", k: "win", body: "home", at: [0.15, 0.05], span: [2.85, 2.9], key: true, photo: PF_PHOTO,
+        facts: [["map-pin", "Melbourne"], ["certificate", "Ph.D. GWU"]],
+        works: [["charging-pile", "EV smart charging"], [PF_IMG("logo-surveydown.png"), "surveydown"], [PF_IMG("logo-emaki.png"), "Emaki"]] }
+    ]
+  },
+  // About: who he is, as a badge on its strap: the photo, the name, three
+  // facts (where, what, the degree).
+  "page-about": {
+    dir: "resources", key: "slate",
+    lead: "About", title: ["Pingfan"],
+    items: [
+      { id: "card", k: "fig", fig: "idcard", at: [0.05, 0.55], span: [2.95, 2.1], peg: true, key: true, photo: PF_PHOTO,
+        who: "Pingfan Hu", facts: [["map-pin", "Melbourne"], ["briefcase", "Data Scientist"], ["certificate", "Ph.D. GWU"]] }
+    ]
+  },
   // Blog: an open book, a line being written.
   "page-blog": {
     dir: "resources", key: "accent",
