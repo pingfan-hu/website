@@ -15,7 +15,7 @@ execute:
 #set page(
   paper: "a4",
   fill: rgb("#F8F7F0"),
-  margin: (top: 0.9in, bottom: 0.5in, left: 1in, right: 1in),
+  margin: (top: 0.75in, bottom: 0.5in, left: 1in, right: 1in),
   footer: context {
     set text(size: 8pt, fill: rgb("#666"), style: "italic")
     let updated = datetime.today().display(
