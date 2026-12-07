@@ -5,6 +5,7 @@ project:
     - "!**/resources/*.qmd"
     - "!**/html/*.qmd"
   resources:
+    - favicon.ico
     - resources/files/
     - works/
     - resources/images/
@@ -20,9 +21,6 @@ language:
 website:
   title: Pingfan Hu
   image: resources/images/card.png
-  # A plain ICO (16, 32, 48) at the root, where link previews (Slack) look for
-  # it, with the touch icon below for previews that take a larger one.
-  favicon: favicon.ico
   description: Pingfan Hu - Systems Engineering Ph.D. in data science, transportation systems, open-source software, and agentic AI workflows.
   site-url: https://pingfan.org
   repo-url: https://github.com/pingfan-hu/website
@@ -133,9 +131,13 @@ format:
     link-external-newwindow: true
     link-external-icon: false
     link-external-filter: '^(?:http:|https:)\/\/(?:www\.)?(?:pingfan\.org|pingfanhu\.com)(?:\/|$)'
+    # The site's icons, at absolute addresses and a small PNG first: link
+    # previews (Slack) take the first icon a page names, and showed a broken
+    # image for an ICO. favicon.ico stays at the root for browsers that ask.
     include-in-header:
       text: |
-        <link rel="apple-touch-icon" href="/resources/images/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="https://pingfan.org/resources/images/favicon-32.png">
+        <link rel="apple-touch-icon" href="https://pingfan.org/resources/images/apple-touch-icon.png">
     include-after-body:
       text: |
         <script src="/resources/styles/styles.js"></script>

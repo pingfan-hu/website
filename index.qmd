@@ -1,5 +1,4 @@
 ---
-pagetitle: "Pingfan Hu - Research Data Scientist"
 description: "Pingfan Hu, research data scientist with a Ph.D. in Systems Engineering. Builds choice models that predict customer preferences in energy, from electric vehicles to the power grid. Writes open-source survey tools in R. Co-founder of Alkaline Software, maker of Emaki."
 image: resources/images/homepage.png
 open-graph:
