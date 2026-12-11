@@ -180,7 +180,7 @@ cat(skills_typst("inline"))
 
 #entry[*#link("https://surveydown.org")[surveydown]* - _Open-Source Survey Platform of the Helveston Lab at GWU_][2024 - 2026]
 
-- Lead developer of an open-source R package for programmable, reproducible surveys. Built on Quarto, Shiny, and PostgreSQL; 180+ GitHub stars and 11,000+ CRAN downloads.
+- Lead developer of an open-source R package for programmable, reproducible surveys. Built on Quarto, Shiny, and PostgreSQL; 190+ GitHub stars and 12,000+ CRAN downloads.
 - Built sdstudio, its Shiny GUI (2,500+ CRAN downloads). Also wrote TidyViz, a Python package for survey data.
 - First-author paper in _PLOS ONE_; 2nd prize at the GW Open Source Awards; profiled by GW Engineering.
 - Communicated the platform in talks at posit::conf, US-RSE, and GW OSCON 2025 and 2026.

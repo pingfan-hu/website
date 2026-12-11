@@ -199,7 +199,7 @@ Doctoral Committee: _John Paul Helveston (Advisor), Caitlin Grady, Johan René v
 
 #section[Software & Data]
 
-+ Helveston, J. P., *Hu, P.*, & Bunea, B. (2024). "surveydown: Markdown-Based Surveys Using Quarto Shiny Documents." R package; 180+ GitHub stars, 11,000+ CRAN downloads. #link("https://surveydown.org")[surveydown.org].
++ Helveston, J. P., *Hu, P.*, & Bunea, B. (2024). "surveydown: Markdown-Based Surveys Using Quarto Shiny Documents." R package; 190+ GitHub stars, 12,000+ CRAN downloads. #link("https://surveydown.org")[surveydown.org].
 + *Hu, P.*, Helveston, J. P., & Bunea, B. (2025). "sdstudio: Companion Application for the surveydown Survey Platform." R package; 2,500+ CRAN downloads. #link("https://CRAN.R-project.org/package=sdstudio")[CRAN.R-project.org/package=sdstudio].
 + *Hu, P.*, & Helveston, J. P. (2026). "Emaki: An Agentic Development Environment that keeps, searches, and continues Claude Code and Codex sessions." Desktop application for macOS, Windows, and Linux, built in Rust with GPUI. Alkaline Software. #link("https://emaki.lol")[emaki.lol].
 + *Hu, P.* (2025). "TidyViz: A Python package for tidying and visualizing survey data." Python package.
