@@ -7,10 +7,6 @@ categories: [汤炖, 猪肉, 湖北菜]
 description: "湖北家家户户的煨汤代表，藕粉肉烂、汤色清亮微红。做法极简，火候到位就好喝。"
 ---
 
-```{=html}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.2.5/index.min.css">
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-```
 
 {{< include html/hero.qmd >}}
 
@@ -38,8 +34,4 @@ description: "湖北家家户户的煨汤代表，藕粉肉烂、汤色清亮微
 
 {{< include html/faq.qmd >}}
 
-```{=html}
-<script>
-  if (typeof lucide !== 'undefined') lucide.createIcons();
-</script>
-```
+

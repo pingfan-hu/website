@@ -5,8 +5,8 @@
 Hu, P., Bunea, B., & Helveston, J. P. (2025). *surveydown: An open-source, markdown-based platform for programmable and reproducible surveys*. PLOS ONE, 20(8), e0331002. https://doi.org/10.1371/journal.pone.0331002
 
 ::: {.d-flex .justify-content-end}
-[<i class="bi bi-journal-bookmark-fill"></i> PLOS One Webpage](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0331002){.btn .btn-outline-primary .mx-1}
-[<i class="bi bi-file-earmark-pdf"></i> PDF](/resources/files/2025-plosone-surveydown.pdf){.btn .btn-outline-primary .mx-1}
+[<span class="glyph glyph-notebook"></span> PLOS One Webpage](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0331002){.btn .btn-outline-primary .mx-1}
+[<span class="glyph glyph-file-type-pdf"></span> PDF](/resources/files/2025-plosone-surveydown.pdf){.btn .btn-outline-primary .mx-1}
 :::
 :::
 ::::

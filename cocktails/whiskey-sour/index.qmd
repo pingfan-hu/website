@@ -7,10 +7,6 @@ categories: [威士忌, 酸甜]
 description: "波本、鲜柠檬汁与糖浆的经典酸酒，干摇蛋清打出绵密泡沫。酸甜平衡、入口顺滑，是最适合入门的威士忌鸡尾酒。"
 ---
 
-```{=html}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.2.5/index.min.css">
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-```
 
 {{< include html/hero.qmd >}}
 
@@ -38,8 +34,4 @@ description: "波本、鲜柠檬汁与糖浆的经典酸酒，干摇蛋清打出
 
 {{< include html/faq.qmd >}}
 
-```{=html}
-<script>
-  if (typeof lucide !== 'undefined') lucide.createIcons();
-</script>
-```
+

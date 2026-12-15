@@ -1272,8 +1272,14 @@
     [[b.w + 4, -34, 28, 0], [b.w + 46, 10, 17, 0.3], [b.w - 46, -58, 14, 0.6]].forEach(function (v) { s += '<path class="hi wash tw" style="animation-delay:-' + v[3] + 's" d="' + star4(v[0], v[1], v[2]) + '"/>'; });
     return s;
   }
+  // What twinkles on a key part stands outside its shadow (`q.over`, drawn after the `.forward` group, in the same place): inside it, each twinkle painted the shadow again, and Chrome lifted the part into layers under the pointer.
+  function aside(p, q, s) {
+    if (!p.key || !q) return s;
+    q.over = (q.over || "") + s;
+    return "";
+  }
   // A window: three dots, then its name, or its address in a pill.
-  function drawWindow(p, b) {
+  function drawWindow(p, b, q) {
     var s = rect(0, 0, b.w, b.h, 18, p.key ? "pane" : "sil"), f = BODY[p.body];
     if (!f) throw new Error("hairline: no window content " + p.body);
     if ((p.name || p.url) && FLOOR === MIN) throw new Error("hairline: a banner's window takes no name or address (its letters would be under the floor)");
@@ -1281,10 +1287,10 @@
     if (p.file) {
       var k = 40;
       return '<path class="' + (p.key ? "pane" : "sil") + '" d="M14 0H' + (b.w - k) + "L" + b.w + " " + k + "V" + (b.h - 14) + "A14 14 0 0 1 " + (b.w - 14) + " " + b.h + "H14A14 14 0 0 1 0 " + (b.h - 14) + 'V14A14 14 0 0 1 14 0Z"/><path class="' + (p.key ? "hi" : "ic") + '" d="M' + (b.w - k) + " 0V" + (k - 8) + "A8 8 0 0 0 " + (b.w - k + 8) + " " + k + "H" + b.w + '"/>' +
-        f({ x: 28, y: 50, w: b.w - 56, h: b.h - 76 }, p, tone(p)) + (p.sparkle ? stars(b) : "");
+        f({ x: 28, y: 50, w: b.w - 56, h: b.h - 76 }, p, tone(p)) + (p.sparkle ? aside(p, q, stars(b)) : "");
     }
     // A bare window is a plain sheet: no title bar.
-    if (p.bare) return s + f({ x: 28, y: 28, w: b.w - 56, h: b.h - 56 }, p, tone(p)) + (p.sparkle ? stars(b) : "");
+    if (p.bare) return s + f({ x: 28, y: 28, w: b.w - 56, h: b.h - 56 }, p, tone(p)) + (p.sparkle ? aside(p, q, stars(b)) : "");
     s += line(0, BAR, b.w, BAR, p.key ? "hi" : "mid", 2);
     for (var i = 0; i < 3; i++) s += '<circle class="' + (p.key ? "hi" : "ic") + '" cx="' + (24 + i * 17) + '" cy="' + (BAR / 2) + '" r="4.5" stroke-width="2"/>';
     if (p.url) {
@@ -1292,7 +1298,7 @@
       s += rect(b.w / 2 - uw / 2, 8, uw, 28, 14, p.key ? "hi" : "mid").replace("/>", ' stroke-width="2"/>') + txt(b.w / 2, 29, p.url, "t-name" + (p.key ? " t-k" : ""), "middle");
     } else if (p.name) s += txt(84, 29, p.name, "t-name" + (p.key ? " t-k" : ""), null, fit(p.name, b.w - 100, 21));
     s += f({ x: 26, y: BAR + 24, w: b.w - 52, h: b.h - BAR - 48 }, p, tone(p));
-    if (p.sparkle) s += stars(b);
+    if (p.sparkle) s += aside(p, q, stars(b));
     // A badge: a tick at the window's corner, for what has been checked.
     if (p.badge) s += dot(b.w - 8, 8, 20, p.key ? "pane" : "sil") + tick(b.w - 16, 8, p.key ? "hi" : "ic");
     return s;
@@ -2020,7 +2026,7 @@
       var p = q.p, f = DRAW[p.k];
       if (!f) throw new Error("hairline: no part " + p.k);
       var body = f(p, q.b, q), cap = p.k === "tile" || p.k === "win" || p.k === "fig" ? caption(p, q.b) : "";
-      svg += '<g class="hl-part" data-id="' + (p.id || "") + '" transform="translate(' + q.b.x + " " + q.b.y + ')">' + (p.peg ? line(q.b.w / 2, -22, q.b.w / 2, (p.drop || 0) * q.b.h - 2, "ic") + dot(q.b.w / 2, -26, 6, "fill-mu") : "") + (p.key ? '<g class="forward">' + body + "</g>" : p.dim ? '<g class="dim">' + body + "</g>" : body) + cap + "</g>";
+      svg += '<g class="hl-part" data-id="' + (p.id || "") + '" transform="translate(' + q.b.x + " " + q.b.y + ')">' + (p.peg ? line(q.b.w / 2, -22, q.b.w / 2, (p.drop || 0) * q.b.h - 2, "ic") + dot(q.b.w / 2, -26, 6, "fill-mu") : "") + (p.key ? '<g class="forward">' + body + "</g>" + (q.over || "") : p.dim ? '<g class="dim">' + body + "</g>" : body) + cap + "</g>";
     });
     root.innerHTML = svg + "</svg>";
     host.appendChild(root);

@@ -1,7 +1,7 @@
 ```{=html}
 <div class="ing-outer">
  <div class="ing-header">
-  <div class="ing-header-icon"><i data-lucide="martini"></i></div>
+  <div class="ing-header-icon"><span class="glyph glyph-glass-cocktail"></span></div>
   <span class="ing-header-text">基酒</span>
  </div>
  <div class="ing-grid">
@@ -14,7 +14,7 @@
 
 <div class="ing-outer">
  <div class="ing-header">
-  <div class="ing-header-icon"><i data-lucide="droplet"></i></div>
+  <div class="ing-header-icon"><span class="glyph glyph-droplet"></span></div>
   <span class="ing-header-text">调味</span>
  </div>
  <div class="ing-grid">
@@ -35,7 +35,7 @@
 
 <div class="ing-outer">
  <div class="ing-header">
-  <div class="ing-header-icon"><i data-lucide="citrus"></i></div>
+  <div class="ing-header-icon"><span class="glyph glyph-lemon-2"></span></div>
   <span class="ing-header-text">装饰</span>
  </div>
  <div class="ing-grid">

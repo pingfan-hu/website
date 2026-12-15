@@ -16,9 +16,9 @@ description: A companion {{< var rnolink >}} package as GUI support for surveydo
 <a href='https://sdstudio.surveydown.org'><img src='images/sdstudio.png' align="right" style="height:139px;"/></a>
 
 <div class="intro-links">
-  <a href="https://sdstudio.surveydown.org" class="intro-btn" target="_blank"><i class="bi bi-browser-safari"></i> Website</a>
-  <a href="https://github.com/surveydown-dev/sdstudio" class="intro-btn" target="_blank"><i class="bi bi-github"></i> GitHub</a>
-  <a href="https://cran.r-project.org/web/packages/sdstudio/" class="intro-btn" target="_blank"><i class="bi bi-r-circle-fill"></i> CRAN</a>
+  <a href="https://sdstudio.surveydown.org" class="intro-btn" target="_blank"><span class="glyph glyph-browser"></span> Website</a>
+  <a href="https://github.com/surveydown-dev/sdstudio" class="intro-btn" target="_blank"><span class="glyph glyph-github"></span> GitHub</a>
+  <a href="https://cran.r-project.org/web/packages/sdstudio/" class="intro-btn" target="_blank"><span class="glyph glyph-r"></span> CRAN</a>
   <a href="https://surveydown-dev.r-universe.dev/sdstudio" class="intro-btn" target="_blank"><span class="glyph glyph-r" role="img" aria-label="R"></span> R-univ</a>
 </div>
 
@@ -26,11 +26,11 @@ description: A companion {{< var rnolink >}} package as GUI support for surveydo
 
 Presentation of `sdstudio` in [GW OSCON 2026](https://ospo.gwu.edu/open-source-conference-gw-oscon):
 
-<iframe src="https://pingfan-hu.github.io/2026-gwoscon-sdstudio" width="100%" height="500px" style="border:2px solid #5654A2;"></iframe>
+<iframe src="https://pingfan-hu.github.io/2026-gwoscon-sdstudio" width="100%" height="500px" class="pc-frame"></iframe>
 
 ## Video
 
-::: {style="width:100%; text-align:center; border:2px solid #5654A2;"}
+::: {.pc-frame}
 {{< video https://www.youtube.com/watch?v=p00ivfg1B1M >}}
 :::
 
@@ -88,7 +88,7 @@ We currently have 16 templates to choose from. The ***default*** template contai
 
 <br>
 <center>
-<img src="images/build_tab_1.png" style="width: 100%; max-width: 1000px; border: 1px solid #ddd;">
+<img src="images/build_tab_1.png" class="pc-img" style="max-width: 1000px">
 <p style="color: gray; font-weight: bold;"><em>Start from a Template in the Build Tab</em></p>
 </center>
 <br>
@@ -99,7 +99,7 @@ After you've selected your template, or if you already have an existing survey, 
 
 <br>
 <center>
-<img src="images/build_tab_2.png" style="width: 100%; max-width: 1000px; border: 1px solid #ddd;">
+<img src="images/build_tab_2.png" class="pc-img" style="max-width: 1000px">
 <p style="color: gray; font-weight: bold;"><em>Dual Panel of the Build Tab</em></p>
 </center>
 <br>
@@ -115,7 +115,7 @@ The *question* content shows question ID, question type, and question label. You
 
 <br>
 <center>
-<img src="images/build_tab_3.png" style="width: 100%; max-width: 1000px; border: 1px solid #ddd;">
+<img src="images/build_tab_3.png" class="pc-img" style="max-width: 1000px">
 <p style="color: gray; font-weight: bold;"><em>Click on the +T/+Q button to add a text/question</em></p>
 </center>
 <br>
@@ -124,7 +124,7 @@ All elements support drag-n-drop operations. After each operation, the structure
 
 <br>
 <center>
-<img src="images/build_tab_4.gif" style="width: 100%; max-width: 1000px; border: 1px solid #ddd;">
+<img src="images/build_tab_4.gif" class="pc-img" style="max-width: 1000px">
 <p style="color: gray; font-weight: bold;"><em>Dragging two texts together will merge them</em></p>
 </center>
 <br>
@@ -148,7 +148,7 @@ Every time you make changes in the Build tab, the survey is live-rendered and re
 
 <br>
 <center>
-<img src="images/preview_tab_1.gif" style="width: 100%; max-width: 1000px; border: 1px solid #ddd;">
+<img src="images/preview_tab_1.gif" class="pc-img" style="max-width: 1000px">
 <p style="color: gray; font-weight: bold;"><em>The survey preview is live and interactive</em></p>
 </center>
 <br>
@@ -159,7 +159,7 @@ You can toggle between "Desktop View" and "Mobile View" using the pair of button
 
 <br>
 <center>
-<img src="images/preview_tab_2.gif" style="width: 100%; max-width: 1000px; border: 1px solid #ddd;">
+<img src="images/preview_tab_2.gif" class="pc-img" style="max-width: 1000px">
 <p style="color: gray; font-weight: bold;"><em>Toggling between desktop and mobile views</em></p>
 </center>
 <br>
@@ -170,7 +170,7 @@ You might have noticed there is a green refresh button on the top right as well.
 
 <br>
 <center>
-<img src="images/preview_tab_3.gif" style="width: 100%; max-width: 1000px; border: 1px solid #ddd;">
+<img src="images/preview_tab_3.gif" class="pc-img" style="max-width: 1000px">
 <p style="color: gray; font-weight: bold;"><em>Restart a new session using the refresh button</em></p>
 </center>
 <br>
@@ -194,7 +194,7 @@ Below is a brief walkthrough of the process:
 
 <br>
 <center>
-<img src="images/responses_tab_1.gif" style="width: 100%; max-width: 1000px; border: 1px solid #ddd;">
+<img src="images/responses_tab_1.gif" class="pc-img" style="max-width: 1000px">
 <p style="color: gray; font-weight: bold;"><em>Build, Preview, and Responses in Sequence</em></p>
 </center>
 <br>
@@ -213,7 +213,7 @@ In order to have a clean start, we recommend you to name a new table in the "Tab
 
 <br>
 <center>
-<img src="images/responses_tab_2.png" style="width: 100%; max-width: 1000px; border: 1px solid #ddd;">
+<img src="images/responses_tab_2.png" class="pc-img" style="max-width: 1000px">
 <p style="color: gray; font-weight: bold;"><em>Input your credentials and create a new table</em></p>
 </center>
 <br>
@@ -228,7 +228,7 @@ It is important to note that you can use the "Responses" tab to view all tables 
 
 <br>
 <center>
-<img src="images/responses_tab_3.png" style="width: 100%; max-width: 1000px; border: 1px solid #ddd;">
+<img src="images/responses_tab_3.png" class="pc-img" style="max-width: 1000px">
 <p style="color: gray; font-weight: bold;"><em>Input your database credentials</em></p>
 </center>
 <br>
@@ -237,7 +237,7 @@ If the connection is successful, you will see a "Connected" status message in gr
 
 <br>
 <center>
-<img src="images/responses_tab_4.gif" style="width: 100%; max-width: 1000px; border: 1px solid #ddd;">
+<img src="images/responses_tab_4.gif" class="pc-img" style="max-width: 1000px">
 <p style="color: gray; font-weight: bold;"><em>Fill in your database credentials and click on the "Test Connection" button</em></p>
 </center>
 <br>

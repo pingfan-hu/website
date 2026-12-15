@@ -1,22 +1,9 @@
 ```{=html}
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-
-<div class="wsl-outer">
-  <div class="wsl-header">
-    <div class="wsl-header-cell">My Workshop Slides as an Example of the Output</div>
-  </div>
-  <div class="wsl-row">
-    <div class="wsl-card-cell">
-      <a class="wsl-card" href="https://pingfan-hu.github.io/2026-agentic-workshop/" target="_blank" rel="noopener">
-        <div class="wsl-card-icon"><i data-lucide="presentation"></i></div>
-        <div class="wsl-label">Visit Site</div>
-      </a>
-    </div>
-    <div class="wsl-desc"><div>My 2026 Summer Workshop on Agentic Workflows with Claude Code. All three slide decks were built with the <code>/ph-slide</code> skill.</div></div>
-  </div>
+<div class="pc">
+ <div class="pc-head">My Workshop Slides as an Example of the Output</div>
+ <div class="pc-row">
+  <div><a class="pc-card" href="https://pingfan-hu.github.io/2026-agentic-workshop/" target="_blank" rel="noopener"><span class="pc-mark"><span class="glyph glyph-presentation"></span></span><div class="pc-name">Visit Site</div></a></div>
+  <div class="pc-text">My 2026 Summer Workshop on Agentic Workflows with Claude Code. All three slide decks were built with the <code>/ph-slide</code> skill.</div>
+ </div>
 </div>
-
-<script>
-  if (typeof lucide !== 'undefined') lucide.createIcons();
-</script>
 ```

@@ -7,10 +7,6 @@ categories: [汤炖, 鸡肉, 养生]
 description: "顺德爆红的祛湿养生药膳鸡煲，五指毛桃慢炖汤底，鲜鸡浸熟，嫩滑回甘"
 ---
 
-```{=html}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.2.5/index.min.css">
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-```
 
 {{< include html/hero.qmd >}}
 
@@ -38,8 +34,4 @@ description: "顺德爆红的祛湿养生药膳鸡煲，五指毛桃慢炖汤底
 
 {{< include html/faq.qmd >}}
 
-```{=html}
-<script>
-  if (typeof lucide !== 'undefined') lucide.createIcons();
-</script>
-```
+

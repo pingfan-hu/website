@@ -33,9 +33,9 @@ In my previous blog post of [Agentic Engineering - Part 1](/blog/2026-03-26-agen
 
 When you have a skill installed on your computer, whether you developed it or downloaded it online, you need to invoke the skill using the forward slash (`/`) command. For example, I have a `ph-image` skill that generates images with a consistent style for my blog posts, and I invoke it by typing `/ph-image` in the chat interface (there will be color effect on the command text). The agent then recognizes the command and executes the workflow defined in the skill.
 
-<figure style="margin: 1rem 0;">
- <img src="resources/invoke-a-skill.png" style="width: 100%; border: 1.5px solid #5654A2; border-radius: 14px;" />
- <figcaption style="text-align: center; color: #6c757d; font-size: 0.875em; margin-top: 0.5rem;">Invoking the <code>/ph-image</code> skill in Claude Code with a single short request.</figcaption>
+<figure class="pc-shot">
+ <img src="resources/invoke-a-skill.png" />
+ <figcaption>Invoking the <code>/ph-image</code> skill in Claude Code with a single short request.</figcaption>
 </figure>
 
 Internally, in the skill, what happens is that there is a master `SKILL.md` file that regulates the basic work setup: the general taste of the output, the available APIs, and the conversion of my simple prompt into a more sophisticated prompt that feeds into the image generation model via the selected API. The skill encapsulates script files and templates to support the workflow.

@@ -3,8 +3,8 @@
 <div class="emk-head">
  <div class="emk-actions">
   <div class="dl"><a class="dl-main no-external" href="https://github.com/alkaline-software/emaki/releases/latest" target="_blank" rel="noopener"><span class="glyph glyph-download"></span><span class="dl-word">Download</span></a></div>
-  <a href="https://emaki.lol" class="intro-btn" target="_blank" rel="noopener"><i class="bi bi-browser-safari"></i> Website</a>
-  <a href="https://github.com/alkaline-software/emaki" class="intro-btn" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+  <a href="https://emaki.lol" class="intro-btn" target="_blank" rel="noopener"><span class="glyph glyph-browser"></span> Website</a>
+  <a href="https://github.com/alkaline-software/emaki" class="intro-btn" target="_blank" rel="noopener"><span class="glyph glyph-github"></span> GitHub</a>
  </div>
 </div>
 <script>

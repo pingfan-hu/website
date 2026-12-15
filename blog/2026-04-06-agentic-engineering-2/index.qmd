@@ -514,7 +514,7 @@ Combining the rigorous structure of Swiss International Style with the visual im
 Here is one example of an information card showcasing my own profile.
 
 <div class="intro-links">
-  <a href="resources/pingfan-profile.pdf" class="intro-btn" target="_blank"><i class="bi bi-file-earmark-person"></i> Pingfan's Profile</a>
+  <a href="resources/pingfan-profile.pdf" class="intro-btn" target="_blank"><span class="glyph glyph-file-cv"></span> Pingfan's Profile</a>
 </div>
 
 ### Bash Commands

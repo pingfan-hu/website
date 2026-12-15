@@ -7,10 +7,6 @@ categories: [朗姆, 清爽]
 description: "薄荷、青柠与白朗姆的古巴长饮，碎冰镇得透凉、苏打水带起气泡。清爽解腻，是夏天最不会出错的那一杯。"
 ---
 
-```{=html}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.2.5/index.min.css">
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-```
 
 {{< include html/hero.qmd >}}
 
@@ -38,8 +34,4 @@ description: "薄荷、青柠与白朗姆的古巴长饮，碎冰镇得透凉、
 
 {{< include html/faq.qmd >}}
 
-```{=html}
-<script>
-  if (typeof lucide !== 'undefined') lucide.createIcons();
-</script>
-```
+

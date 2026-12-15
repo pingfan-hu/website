@@ -16,8 +16,8 @@ execute:
 <a href='https://surveydown.org'><img src='images/surveydown.png' align="right" style="height:139px;"/></a>
 
 <div class="intro-links">
-  <a href="https://surveydown.org" class="intro-btn" target="_blank"><i class="bi bi-browser-safari"></i> Website</a>
-  <a href="https://github.com/surveydown-dev/surveydown" class="intro-btn" target="_blank"><i class="bi bi-github"></i> GitHub</a>
+  <a href="https://surveydown.org" class="intro-btn" target="_blank"><span class="glyph glyph-browser"></span> Website</a>
+  <a href="https://github.com/surveydown-dev/surveydown" class="intro-btn" target="_blank"><span class="glyph glyph-github"></span> GitHub</a>
 </div>
 
 We are thrilled to announce the `v1.0.0` release of `surveydown`, a stable release with improvements to YAML settings, page navigation, question creation, and a smoother overall developer experience.
@@ -153,13 +153,13 @@ sd_nav(show_previous = FALSE)
 Here are examples of previous button being enabled and disabled:
 
 <center>
-<img src="images/previous_off.png" style="max-width: 700px; width: 100%; border: 1px solid #5654A2;">
+<img src="images/previous_off.png" class="pc-img" style="max-width: 700px">
 <p><em>Previous button disabled</em></p>
 </center>
 <br>
 
 <center>
-<img src="images/previous_on.png" style="max-width: 700px; width: 100%; border: 1px solid #5654A2;">
+<img src="images/previous_on.png" class="pc-img" style="max-width: 700px">
 <p><em>Previous button enabled</em></p>
 </center>
 

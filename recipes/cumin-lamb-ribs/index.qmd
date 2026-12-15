@@ -7,10 +7,6 @@ categories: [炖煮, 羊肉]
 description: "羊排码进平底锅，加孜然粒同煨入味，出锅再撒一把孜然粉。汁浓肉香，孜然的焦香裹着羊排，是西北人最馋的那口。"
 ---
 
-```{=html}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.2.5/index.min.css">
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-```
 
 {{< include html/hero.qmd >}}
 
@@ -38,8 +34,4 @@ description: "羊排码进平底锅，加孜然粒同煨入味，出锅再撒一
 
 {{< include html/faq.qmd >}}
 
-```{=html}
-<script>
-  if (typeof lucide !== 'undefined') lucide.createIcons();
-</script>
-```
+

@@ -29,7 +29,7 @@ This tutorial is based on my previous experience of cooperating with Dynata, in 
 
 Say you have an original survey link, how about the Google official website: [https://www.google.com](https://www.google.com). Say we have 3 IDs and let's call them `id_a=xxx`, `id_b=xxx`, and `id_c=xxx`. Then let's assign them as parameters in the URL, like this:
 
-<div style="background:#E9F7EF;border:1.5px solid #A9DFBF;border-radius:10px;padding:10px 16px;text-align:center;font-family:'Maple Mono',monospace;font-size:0.88em;margin:1em 0;word-break:break-all;"><a href="https://www.google.com/?id_a=xxx&id_b=xxx&id_c=xxx">https://www.google.com/?id_a=xxx&amp;id_b=xxx&amp;id_c=xxx</a></div>
+<div class="pc pc-line k-sage"><a href="https://www.google.com/?id_a=xxx&id_b=xxx&id_c=xxx">https://www.google.com/?id_a=xxx&amp;id_b=xxx&amp;id_c=xxx</a></div>
 
 Let's break down the link:
 

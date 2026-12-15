@@ -508,33 +508,6 @@ body.quarto-dark pre > code.sourceCode > span::before {
   background-image: linear-gradient(#e6e5e1, #e6e5e1);
 }
 
-// ---- Skill Tree ----
-// File/directory tree component used in blog posts to diagram a skill's layout.
-// Markup lives in resources/*.qmd includes; only Maple Mono + Lucide are loaded there.
-.tree-outer { width: 100%; container-type: inline-size; margin: 1em 0; border: 1.5px solid var(--accent); border-radius: 14px; overflow: hidden; }
-.tree-header { display: flex; align-items: center; gap: 12px; background: var(--accent); padding: 10px 16px; }
-.tree-header-icon { width: 28px; height: 28px; border-radius: 6px; background: rgba(248,247,240,0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.tree-header-icon svg { width: 14px; height: 14px; color: var(--page); stroke-width: 1.8; }
-.tree-header-text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-width: 0; }
-.tree-header-name { font-family: 'Maple Mono', monospace; font-size: 0.9em; font-weight: bold; color: var(--page); letter-spacing: 0.02em; white-space: nowrap; }
-.tree-header-desc { font-family: 'Maple Mono', monospace; font-size: 0.78em; color: rgba(248,247,240,0.7); }
-.tree-body { background: var(--page); padding: 16px 18px; border-top: 1px solid var(--wash-edge); }
-.tree-row { display: flex; align-items: center; gap: 8px; font-family: 'Maple Mono', monospace; font-size: 0.9em; line-height: 2; }
-.tree-row svg { width: 16px; height: 16px; stroke-width: 1.8; flex-shrink: 0; }
-.tree-folder svg { color: var(--accent); }
-.tree-file svg { color: var(--muted); }
-.tree-name { color: var(--ink); }
-.tree-folder .tree-name { color: var(--accent); font-weight: bold; }
-.tree-branch { color: var(--muted); white-space: pre; }
-
-@container (width < 600px) {
-  .tree-header { padding: 10px 14px; gap: 10px; }
-  .tree-header-text { flex-direction: column; gap: 1px; }
-  .tree-header-name { font-size: 0.82em; }
-  .tree-header-desc { font-size: 0.7em; }
-  .tree-body { padding: 14px; }
-  .tree-row { font-size: 0.82em; gap: 6px; }
-}
 
 // ---- Tables ----
 // Hairline rows, the head in the muted ink, no vertical lines, no zebra.
@@ -1007,57 +980,47 @@ body.quarto-dark {
 .ing-outer {
   width: 100%;
   margin: 1em 0;
-  border: 1.5px solid var(--accent);
-  border-radius: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
   overflow: hidden;
+  background: var(--panel);
 }
 
 .ing-header {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background: var(--accent);
-  padding: 10px 16px;
+  gap: 0.65rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .ing-header-icon {
-  width: 28px;
-  height: 28px;
+  width: 1.75rem;
+  height: 1.75rem;
   border-radius: 6px;
-  background: rgba(248, 247, 240, 0.2);
+  background: color-mix(in oklab, var(--key-accent) 12%, var(--panel));
+  color: var(--key-accent);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 
-  svg {
-    width: 14px;
-    height: 14px;
-    color: var(--page);
-    stroke-width: 1.8;
-  }
+  .glyph { font-size: 1rem; }
 }
 
 .ing-header-text {
-  font-family: 'Maple Mono', monospace;
-  font-size: 0.85em;
-  font-weight: bold;
-  color: var(--page);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--ink);
 }
 
 .ing-section-bar {
-  padding: 7px 16px;
-  background: var(--wash);
-  border-top: 1px solid var(--wash-edge);
-  font-family: 'Maple Mono', monospace;
-  font-size: 0.75em;
-  font-weight: bold;
-  color: var(--muted);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  padding: 0.6rem 1rem 0;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: color-mix(in oklab, var(--ink) 80%, var(--page));
 }
 
 .ing-grid {
@@ -1066,8 +1029,6 @@ body.quarto-dark {
   justify-content: center;
   gap: 10px;
   padding: 14px;
-  background: var(--page);
-  border-top: 1px solid var(--wash-edge);
 }
 
 .ing-card {
@@ -1080,12 +1041,9 @@ body.quarto-dark {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 10px;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: border-color 160ms var(--ease);
 
-  &:hover {
-    background: var(--wash);
-    border-color: var(--wash-edge);
-  }
+  &:hover { border-color: var(--border-2); }
 }
 
 .ing-img {
@@ -1107,8 +1065,7 @@ body.quarto-dark {
 
 .ing-note {
   padding: 13px 18px;
-  background: var(--page);
-  border-top: 1px solid var(--wash-edge);
+  border-top: 1px solid var(--border);
   font-size: 0.9em;
   color: var(--ink);
   line-height: 1.6;
@@ -1261,10 +1218,10 @@ body.quarto-dark {
 .timeline-outer {
   width: 100%;
   margin: 1em 0;
-  border: 1.5px solid var(--accent);
-  border-radius: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
   overflow: hidden;
-  background: var(--page);
+  background: var(--panel);
 }
 
 .timeline-header {
@@ -1272,9 +1229,9 @@ body.quarto-dark {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  background: var(--accent);
-  padding: 10px 16px;
-  color: var(--page);
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
 }
 
 .timeline-header-left {
@@ -1284,36 +1241,30 @@ body.quarto-dark {
 }
 
 .timeline-header-icon {
-  width: 28px;
-  height: 28px;
+  width: 1.75rem;
+  height: 1.75rem;
   border-radius: 6px;
-  background: rgba(248, 247, 240, 0.2);
+  background: color-mix(in oklab, var(--key-accent) 12%, var(--panel));
+  color: var(--key-accent);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 
-  svg {
-    width: 14px;
-    height: 14px;
-    color: var(--page);
-    stroke-width: 1.8;
-  }
+  .glyph { font-size: 1rem; }
 }
 
 .timeline-header-text {
-  font-family: 'Maple Mono', monospace;
-  font-size: 0.85em;
-  font-weight: bold;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--ink);
 }
 
 .timeline-total {
-  font-family: 'Maple Mono', monospace;
-  font-size: 0.78em;
-  letter-spacing: 0.04em;
-  opacity: 0.92;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: color-mix(in oklab, var(--ink) 80%, var(--page));
 }
 
 .timeline-stepper {
@@ -1346,8 +1297,8 @@ body.quarto-dark {
   top: 17px;
   left: 0;
   right: 50%;
-  height: 2px;
-  background: var(--wash-edge);
+  height: 1px;
+  background: var(--border-2);
   margin-right: 20px;
 }
 
@@ -1357,12 +1308,11 @@ body.quarto-dark {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: var(--wash);
-  border: 2px solid var(--wash-edge);
+  background: var(--panel);
+  border: 1px solid var(--border-2);
   color: var(--accent);
-  font-family: 'Maple Mono', monospace;
-  font-size: 0.82em;
-  font-weight: bold;
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1427,7 +1377,7 @@ body.quarto-dark {
     left: 17px;
     right: auto;
     bottom: 50%;
-    width: 2px;
+    width: 1px;
     height: auto;
     margin-right: 0;
   }
@@ -1453,7 +1403,7 @@ body.quarto-dark {
   gap: 0;
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 10px;
   overflow: hidden;
   scroll-margin-top: 80px;
 
@@ -1529,11 +1479,7 @@ body.quarto-dark {
   font-size: 0.9em;
   white-space: nowrap;
 
-  svg {
-    width: 14px;
-    height: 14px;
-    stroke-width: 2;
-  }
+  .glyph { font-size: 14px; }
 }
 
 .step-list {
@@ -1558,27 +1504,17 @@ body.quarto-dark {
   font-size: 0.93em;
   line-height: 1.5;
 
-  svg {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-    margin-top: 2px;
-    stroke-width: 2;
-  }
+  .glyph { flex: none; font-size: 16px; margin-top: 2px; color: var(--k); }
 }
 
-.step-tip {
-  background: #E9F7EF;
-  border: 1px solid #C9E8D6;
-  color: #1E6F3F;
-  svg { color: #1E8449; }
-}
-
+// A tip in sage and a warning in ochre, each a wash of its key with the words in the key darkened toward the ink, so the dark appearance follows the tokens.
+.step-tip { --k: var(--key-sage); }
+.step-warn { --k: var(--key-ochre); }
+.step-tip,
 .step-warn {
-  background: #FEF1EA;
-  border: 1px solid #F5CBA7;
-  color: #A8521E;
-  svg { color: #CA6F1E; }
+  background: color-mix(in oklab, var(--k) 9%, var(--panel));
+  border: 1px solid color-mix(in oklab, var(--k) 26%, var(--border));
+  color: color-mix(in oklab, var(--k) 62%, var(--ink));
 }
 
 @media (max-width: 600px) {
@@ -1743,7 +1679,7 @@ body.quarto-dark {
   &:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
   &:active { background: var(--accent-active); border-color: var(--accent-active); }
 
-  svg { width: 22px; height: 22px; }
+  .glyph { font-size: 22px; }
 }
 .recipe-timer-jump.is-visible {
   --fade: 1;
@@ -1823,7 +1759,7 @@ body.quarto-dark {
 
   &:hover { background: var(--wash); border-color: var(--accent); color: var(--accent); }
 
-  svg { width: 18px; height: 18px; }
+  .glyph { font-size: 18px; }
 }
 
 .recipe-timer-btn.rt-toggle {
@@ -1925,13 +1861,10 @@ html.rt-scrubbing * {
   padding: 14px 12px;
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  border-radius: 8px;
+  transition: border-color 160ms var(--ease);
 
-  &:hover {
-    background: var(--wash);
-    border-color: var(--wash-edge);
-  }
+  &:hover { border-color: var(--border-2); }
 }
 
 .pairing-icon {
@@ -1945,12 +1878,9 @@ html.rt-scrubbing * {
   margin-bottom: 8px;
   flex-shrink: 0;
 
-  svg {
-    width: 20px;
-    height: 20px;
-    color: var(--accent);
-    stroke-width: 1.8;
-  }
+  color: var(--accent);
+
+  .glyph { font-size: 20px; }
 }
 
 .pairing-label {
@@ -2598,22 +2528,25 @@ $pres-filter-gap: 0px;
 //   --pa    accent (text / icon / button fill)
 //   --pa-bg soft tint (chip & button background)
 //   --pa-bd light border
-//   --pa-gl hover glow
 .pres-section {
   margin: 2.4rem 0;
   scroll-margin-top: 5.5rem; // clears the fixed navbar for anchor jumps
   --pa: var(--accent);
   --pa-bg: var(--wash);
   --pa-bd: var(--wash-edge);
-  --pa-gl: rgba(86, 84, 162, 0.22);
 }
 .pres-section:first-child { margin-top: 1.2rem; }
 
 .pres-violet { --pa: var(--accent); --pa-bg: var(--wash); --pa-bd: var(--wash-edge); }
-.pres-teal   { --pa: #3D8B7A; --pa-bg: #E6F1EE; --pa-bd: #C4E0D9; --pa-gl: rgba(61, 139, 122, 0.22); }
-.pres-rose   { --pa: #BC5A79; --pa-bg: #F9EBEF; --pa-bd: #EFCDD8; --pa-gl: rgba(188, 90, 121, 0.24); }
-.pres-blue   { --pa: #3F72AF; --pa-bg: #E9F0F9; --pa-bd: #C7DBEF; --pa-gl: rgba(63, 114, 175, 0.22); }
-.pres-amber  { --pa: #BE7A4E; --pa-bg: #F7EDE2; --pa-bd: #EACFB6; --pa-gl: rgba(190, 122, 78, 0.24); }
+// The other sections take the site's keys, and their tint and edge from the key, so the dark appearance follows the tokens.
+.pres-teal   { --pa: var(--key-sage); }
+.pres-rose   { --pa: var(--key-rose); }
+.pres-blue   { --pa: var(--key-slate); }
+.pres-amber  { --pa: var(--key-ochre); }
+.pres-teal, .pres-rose, .pres-blue, .pres-amber {
+  --pa-bg: color-mix(in oklab, var(--pa) 10%, var(--panel));
+  --pa-bd: color-mix(in oklab, var(--pa) 30%, var(--border));
+}
 
 .pres-section-head {
   display: flex;
@@ -2995,6 +2928,78 @@ $glyphs: (
   "history": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 8l0 4l2 2'/><path d='M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5'/></svg>",
   "copy": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666'/><path d='M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1'/></svg>",
   "layout-dashboard": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1'/><path d='M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1'/><path d='M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1'/><path d='M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1'/></svg>",
+  "activity": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12h4l3 8l4 -16l3 8h4'/></svg>",
+  "alert-triangle": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 9v4'/> <path d='M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z'/> <path d='M12 16h.01'/></svg>",
+  "apple": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 11.319c0 3.102 .444 5.319 2.222 7.978c1.351 1.797 3.156 2.247 5.08 .988c.426 -.268 .97 -.268 1.397 0c1.923 1.26 3.728 .809 5.079 -.988c1.778 -2.66 2.222 -4.876 2.222 -7.977c0 -2.661 -1.99 -5.32 -4.444 -5.32c-1.267 0 -2.41 .693 -3.22 1.44a.5 .5 0 0 1 -.672 0c-.809 -.746 -1.953 -1.44 -3.22 -1.44c-2.454 0 -4.444 2.66 -4.444 5.319'/> <path d='M7 12c0 -1.47 .454 -2.34 1.5 -3'/> <path d='M12 7c0 -1.2 .867 -4 3 -4'/></svg>",
+  "arrows-shuffle": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M18 4l3 3l-3 3'/> <path d='M18 20l3 -3l-3 -3'/> <path d='M3 7h3a5 5 0 0 1 5 5a5 5 0 0 0 5 5h5'/> <path d='M21 7h-5a4.978 4.978 0 0 0 -3 1m-4 8a4.984 4.984 0 0 1 -3 1h-3'/></svg>",
+  "binary-tree": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 20a2 2 0 1 0 -4 0a2 2 0 0 0 4 0z'/> <path d='M16 4a2 2 0 1 0 -4 0a2 2 0 0 0 4 0z'/> <path d='M16 20a2 2 0 1 0 -4 0a2 2 0 0 0 4 0z'/> <path d='M11 12a2 2 0 1 0 -4 0a2 2 0 0 0 4 0z'/> <path d='M21 12a2 2 0 1 0 -4 0a2 2 0 0 0 4 0z'/> <path d='M5.058 18.306l2.88 -4.606'/> <path d='M10.061 10.303l2.877 -4.604'/> <path d='M10.065 13.705l2.876 4.6'/> <path d='M15.063 5.7l2.881 4.61'/></svg>",
+  "bolt": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11'/></svg>",
+  "book": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0'/> <path d='M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0'/> <path d='M3 6l0 13'/> <path d='M12 6l0 13'/> <path d='M21 6l0 13'/></svg>",
+  "box-multiple": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 3m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z'/> <path d='M17 17v2a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2'/></svg>",
+  "bread": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M18 4a3 3 0 0 1 2 5.235v8.765a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-8.764a3 3 0 0 1 1.824 -5.231h12.176v-.005z'/></svg>",
+  "bulb": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7'/> <path d='M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3'/> <path d='M9.7 17l4.6 0'/></svg>",
+  "circle-x": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0'/> <path d='M10 10l4 4m0 -4l-4 4'/></svg>",
+  "clock": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0'/> <path d='M12 7v5l3 3'/></svg>",
+  "cloud-off": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9.58 5.548c.24 -.11 .492 -.207 .752 -.286c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 .957 -.383 1.824 -1.003 2.454m-2.997 1.033h-11.343c-2.572 -.004 -4.657 -2.011 -4.657 -4.487c0 -2.475 2.085 -4.482 4.657 -4.482c.13 -.582 .37 -1.128 .7 -1.62'/> <path d='M3 3l18 18'/></svg>",
+  "cloud-upload": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 18a4.6 4.4 0 0 1 0 -9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7h-1'/> <path d='M9 15l3 -3l3 3'/> <path d='M12 12l0 9'/></svg>",
+  "code": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 8l-4 4l4 4'/> <path d='M17 8l4 4l-4 4'/> <path d='M14 4l-4 16'/></svg>",
+  "confetti": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 5h2'/> <path d='M5 4v2'/> <path d='M11.5 4l-.5 2'/> <path d='M18 5h2'/> <path d='M19 4v2'/> <path d='M15 9l-1 1'/> <path d='M18 13l2 -.5'/> <path d='M18 19h2'/> <path d='M19 18v2'/> <path d='M14 16.518l-6.518 -6.518l-4.39 9.58a1 1 0 0 0 1.329 1.329l9.579 -4.39z'/></svg>",
+  "cooker": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 7h.01'/> <path d='M15 7h.01'/> <path d='M9 7h.01'/> <path d='M5 3m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z'/> <path d='M9 15h6'/> <path d='M5 11h14'/></svg>",
+  "cookie": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path stroke='none' d='M0 0h24v24H0z'/> <path d='M8 13v.01'/> <path d='M12 17v.01'/> <path d='M12 12v.01'/> <path d='M16 14v.01'/> <path d='M11 8v.01'/> <path d='M13.148 3.476l2.667 1.104a4 4 0 0 0 4.656 6.14l.053 .132a3 3 0 0 1 0 2.296q -.745 1.18 -1.024 1.852q -.283 .684 -.66 2.216a3 3 0 0 1 -1.624 1.623q -1.572 .394 -2.216 .661q -.712 .295 -1.852 1.024a3 3 0 0 1 -2.296 0q -1.203 -.754 -1.852 -1.024q -.707 -.292 -2.216 -.66a3 3 0 0 1 -1.623 -1.624q -.397 -1.577 -.661 -2.216q -.298 -.718 -1.024 -1.852a3 3 0 0 1 0 -2.296q .719 -1.116 1.024 -1.852q .257 -.62 .66 -2.216a3 3 0 0 1 1.624 -1.623q 1.547 -.384 2.216 -.661q .687 -.285 1.852 -1.024a3 3 0 0 1 2.296 0'/></svg>",
+  "device-desktop": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10z'/> <path d='M7 20h10'/> <path d='M9 16v4'/> <path d='M15 16v4'/></svg>",
+  "droplet": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546z'/></svg>",
+  "edit": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1'/> <path d='M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z'/> <path d='M16 5l3 3'/></svg>",
+  "egg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M19 14.083c0 4.154 -2.966 6.74 -7 6.917c-4.2 0 -7 -2.763 -7 -6.917c0 -5.538 3.5 -11.09 7 -11.083c3.5 .007 7 5.545 7 11.083z'/></svg>",
+  "eye-off": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M10.585 10.587a2 2 0 0 0 2.829 2.828'/> <path d='M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87'/> <path d='M3 3l18 18'/></svg>",
+  "file-export": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14 3v4a1 1 0 0 0 1 1h4'/> <path d='M11.5 21h-4.5a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v5m-5 6h7m-3 -3l3 3l-3 3'/></svg>",
+  "file-pencil": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14 3v4a1 1 0 0 0 1 1h4'/> <path d='M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z'/> <path d='M10 18l5 -5a1.414 1.414 0 0 0 -2 -2l-5 5v2h2z'/></svg>",
+  "fish": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M16.69 7.44a6.973 6.973 0 0 0 -1.69 4.56c0 1.747 .64 3.345 1.699 4.571'/> <path d='M2 9.504c7.715 8.647 14.75 10.265 20 2.498c-5.25 -7.761 -12.285 -6.142 -20 2.504'/> <path d='M18 11v.01'/> <path d='M11.5 10.5c-.667 1 -.667 2 0 3'/></svg>",
+  "flame": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.621 -2.333 5.588c0 3.704 3.134 6.706 7 6.706s7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235'/></svg>",
+  "flask": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 3l6 0'/> <path d='M10 9l4 0'/> <path d='M10 3v6l-4 11a.7 .7 0 0 0 .5 1h11a.7 .7 0 0 0 .5 -1l-4 -11v-6'/></svg>",
+  "folder-open": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 19l2.757 -7.351a1 1 0 0 1 .936 -.649h12.307a1 1 0 0 1 .986 1.164l-.996 5.211a2 2 0 0 1 -1.964 1.625h-14.026a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2h4l3 3h7a2 2 0 0 1 2 2v2'/></svg>",
+  "git-compare": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/> <path d='M18 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/> <path d='M11 6h5a2 2 0 0 1 2 2v8'/> <path d='M14 9l-3 -3l3 -3'/> <path d='M13 18h-5a2 2 0 0 1 -2 -2v-8'/> <path d='M10 15l3 3l-3 3'/></svg>",
+  "git-pull-request": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/> <path d='M6 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/> <path d='M18 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/> <path d='M6 8l0 8'/> <path d='M11 6h5a2 2 0 0 1 2 2v8'/> <path d='M14 9l-3 -3l3 -3'/></svg>",
+  "glass-cocktail": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 21h8'/> <path d='M12 15v6'/> <path d='M12 5m-7 0a7 2 0 1 0 14 0a7 2 0 1 0 -14 0'/> <path d='M5 5v.388c0 .432 .126 .853 .362 1.206l5 7.509c.633 .951 1.88 1.183 2.785 .517c.191 -.141 .358 -.316 .491 -.517l5 -7.509c.236 -.353 .362 -.774 .362 -1.206v-.388'/></svg>",
+  "home": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l-2 0l9 -9l9 9l-2 0'/> <path d='M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7'/> <path d='M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6'/></svg>",
+  "layout-grid": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z'/> <path d='M14 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z'/> <path d='M4 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z'/> <path d='M14 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z'/></svg>",
+  "leaf": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 21c.5 -4.5 2.5 -8 7 -10'/> <path d='M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3z'/></svg>",
+  "lemon-2": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M18 4a2 2 0 0 1 1.185 3.611c1.55 2.94 .873 6.917 -1.892 9.682c-2.765 2.765 -6.743 3.442 -9.682 1.892a2 2 0 1 1 -2.796 -2.796c-1.55 -2.94 -.873 -6.917 1.892 -9.682c2.765 -2.765 6.743 -3.442 9.682 -1.892a2 2 0 0 1 1.611 -.815z'/></svg>",
+  "link": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 15l6 -6'/> <path d='M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464'/> <path d='M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463'/></svg>",
+  "list-numbers": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 6h9'/> <path d='M11 12h9'/> <path d='M12 18h8'/> <path d='M4 16a2 2 0 1 1 4 0c0 .591 -.5 1 -1 1.5l-3 2.5h4'/> <path d='M6 10v-6l-2 2'/></svg>",
+  "lock": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z'/> <path d='M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0'/> <path d='M8 11v-4a4 4 0 1 1 8 0v4'/></svg>",
+  "meat": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M13.62 8.382l1.966 -1.967a2 2 0 1 1 3.414 -1.415a2 2 0 1 1 -1.413 3.414l-1.82 1.821'/> <path d='M5.904 18.596c2.733 2.734 5.9 4 7.07 2.829c1.172 -1.172 -.094 -4.338 -2.828 -7.071c-2.733 -2.734 -5.9 -4 -7.07 -2.829c-1.172 1.172 .094 4.338 2.828 7.071z'/> <path d='M7.5 16l1 1'/> <path d='M12.975 21.425c3.905 -3.906 4.855 -9.288 2.121 -12.021c-2.733 -2.734 -8.115 -1.784 -12.02 2.121'/></svg>",
+  "message": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 9h8'/> <path d='M8 13h6'/> <path d='M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12z'/></svg>",
+  "message-circle": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1'/></svg>",
+  "news": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M16 6h3a1 1 0 0 1 1 1v11a2 2 0 0 1 -4 0v-13a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1v12a3 3 0 0 0 3 3h11'/> <path d='M8 8l4 0'/> <path d='M8 12l4 0'/> <path d='M8 16l4 0'/></svg>",
+  "note": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M13 20l7 -7'/> <path d='M13 20v-6a1 1 0 0 1 1 -1h6v-7a2 2 0 0 0 -2 -2h-12a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7'/></svg>",
+  "nut": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M19 6.84a2.007 2.007 0 0 1 1 1.754v6.555c0 .728 -.394 1.4 -1.03 1.753l-6 3.844a1.995 1.995 0 0 1 -1.94 0l-6 -3.844a2.006 2.006 0 0 1 -1.03 -1.752v-6.557c0 -.728 .394 -1.399 1.03 -1.753l6 -3.582a2.049 2.049 0 0 1 2 0l6 3.582h-.03z'/> <path d='M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0'/></svg>",
+  "pencil": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4'/> <path d='M13.5 6.5l4 4'/></svg>",
+  "photo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M15 8h.01'/> <path d='M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12z'/> <path d='M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5'/> <path d='M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3'/></svg>",
+  "presentation": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 4l18 0'/> <path d='M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10'/> <path d='M12 16l0 4'/> <path d='M9 20l6 0'/> <path d='M8 12l3 -3l2 2l3 -3'/></svg>",
+  "puzzle": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h3a1 1 0 0 0 1 -1v-1a2 2 0 0 1 4 0v1a1 1 0 0 0 1 1h3a1 1 0 0 1 1 1v3a1 1 0 0 0 1 1h1a2 2 0 0 1 0 4h-1a1 1 0 0 0 -1 1v3a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-1a2 2 0 0 0 -4 0v1a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h1a2 2 0 0 0 0 -4h-1a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1'/></svg>",
+  "repeat": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12v-3a3 3 0 0 1 3 -3h13m-3 -3l3 3l-3 3'/> <path d='M20 12v3a3 3 0 0 1 -3 3h-13m3 3l-3 -3l3 -3'/></svg>",
+  "salad": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 11h16a1 1 0 0 1 1 1v.5c0 1.5 -2.517 5.573 -4 6.5v1a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-1c-1.687 -1.054 -4 -5 -4 -6.5v-.5a1 1 0 0 1 1 -1z'/> <path d='M18.5 11c.351 -1.017 .426 -2.236 .5 -3.714v-1.286h-2.256c-2.83 0 -4.616 .804 -5.64 2.076'/> <path d='M5.255 11.008a12.204 12.204 0 0 1 -.255 -2.008v-1h1.755c.98 0 1.801 .124 2.479 .35'/> <path d='M8 8l1 -4l4 2.5'/> <path d='M13 11v-.5a2.5 2.5 0 1 0 -5 0v.5'/></svg>",
+  "server": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 4m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z'/> <path d='M3 12m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z'/> <path d='M7 8l0 .01'/> <path d='M7 16l0 .01'/></svg>",
+  "shield-check": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06'/> <path d='M15 19l2 2l4 -4'/></svg>",
+  "soup": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 11h16a1 1 0 0 1 1 1v.5c0 1.5 -2.517 5.573 -4 6.5v1a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-1c-1.687 -1.054 -4 -5 -4 -6.5v-.5a1 1 0 0 1 1 -1z'/> <path d='M12 4a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2'/> <path d='M16 4a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2'/> <path d='M8 4a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2'/></svg>",
+  "stack-2": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 4l-8 4l8 4l8 -4l-8 -4'/> <path d='M4 12l8 4l8 -4'/> <path d='M4 16l8 4l8 -4'/></svg>",
+  "sunset": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 17h1m16 0h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7m-9.7 5.7a4 4 0 0 1 8 0'/> <path d='M3 21l18 0'/> <path d='M12 3v6l3 -3m-6 0l3 3'/></svg>",
+  "tool": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 10h3v-3l-3.5 -3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1 -3 3l-6 -6a6 6 0 0 1 -8 -8l3.5 3.5'/></svg>",
+  "tools-kitchen-2": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M19 3v12h-5c-.023 -3.681 .184 -7.406 5 -12zm0 12v6h-1v-3m-10 -14v17m-3 -17v3a3 3 0 1 0 6 0v-3'/></svg>",
+  "trending-up": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 17l6 -6l4 4l8 -8'/> <path d='M14 7l7 0l0 7'/></svg>",
+  "vector-bezier": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 14m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z'/> <path d='M17 14m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z'/> <path d='M10 6m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z'/> <path d='M10 8.5a6 6 0 0 0 -5 5.5'/> <path d='M14 8.5a6 6 0 0 1 5 5.5'/> <path d='M10 8l-6 0'/> <path d='M20 8l-6 0'/> <path d='M3 8m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0'/> <path d='M21 8m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0'/></svg>",
+  "video": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M15 10l4.553 -2.276a1 1 0 0 1 1.447 .894v6.764a1 1 0 0 1 -1.447 .894l-4.553 -2.276v-4z'/> <path d='M3 6m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z'/></svg>",
+  "wheat": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12.014 21.514v-3.75'/> <path d='M5.93 9.504l-.43 1.604c-.712 2.659 .866 5.391 3.524 6.105c.997 .268 1.993 .535 2.99 .801v-3.44c-.164 -2.105 -1.637 -3.879 -3.676 -4.426l-2.408 -.644z'/> <path d='M13.744 11.164c.454 -.454 .815 -.994 1.061 -1.587c.246 -.594 .372 -1.23 .372 -1.873c0 -.643 -.126 -1.279 -.372 -1.872c-.246 -.594 -.606 -1.133 -1.061 -1.588l-1.73 -1.73l-1.73 1.73c-.454 .454 -.815 .994 -1.06 1.588c-.246 .594 -.372 1.23 -.373 1.872c0 .643 .127 1.279 .373 1.873c.246 .594 .606 1.133 1.06 1.587'/> <path d='M18.099 9.504l.43 1.604c.712 2.659 -.866 5.391 -3.525 6.105c-.997 .268 -1.994 .535 -2.99 .801v-3.44c.164 -2.105 1.637 -3.879 3.677 -4.426l2.408 -.644z'/></svg>",
+  "bowl": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 8h16a1 1 0 0 1 1 1v.5c0 1.5 -2.517 5.573 -4 6.5v1a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-1c-1.687 -1.054 -4 -5 -4 -6.5v-.5a1 1 0 0 1 1 -1z'/></svg>",
+  "player-play": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 4v16l13 -8z'/></svg>",
+  "player-pause": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z'/> <path d='M14 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z'/></svg>",
+  "refresh": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4'/> <path d='M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4'/></svg>",
+  "stopwatch": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 13a7 7 0 1 0 14 0a7 7 0 0 0 -14 0z'/> <path d='M14.5 10.5l-2.5 2.5'/> <path d='M17 8l1 -1'/> <path d='M14 3h-4'/></svg>",
+  "notebook": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-11a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1m3 0v18'/> <path d='M13 8l2 0'/> <path d='M13 12l2 0'/></svg>",
+  "file-type-pdf": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14 3v4a1 1 0 0 0 1 1h4'/> <path d='M5 12v-7a2 2 0 0 1 2 -2h7l5 5v4'/> <path d='M5 18h1.5a1.5 1.5 0 0 0 0 -3h-1.5v6'/> <path d='M17 18h2'/> <path d='M20 15h-3v6'/> <path d='M11 15v6h1a2 2 0 0 0 2 -2v-2a2 2 0 0 0 -2 -2h-1z'/></svg>",
+  "calculator": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 3m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z'/> <path d='M8 7m0 1a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1z'/> <path d='M8 14l0 .01'/> <path d='M12 14l0 .01'/> <path d='M16 14l0 .01'/> <path d='M8 17l0 .01'/> <path d='M12 17l0 .01'/> <path d='M16 17l0 .01'/></svg>",
+  "award": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 9m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0'/> <path d='M12 15l3.4 5.89l1.598 -3.233l3.598 .232l-3.4 -5.889'/> <path d='M6.802 12l-3.4 5.89l3.598 -.233l1.598 3.232l3.4 -5.889'/></svg>",
+  "quote": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M10 11h-4a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h3a1 1 0 0 1 1 1v6c0 2.667 -1.333 4.333 -4 5'/> <path d='M19 11h-4a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h3a1 1 0 0 1 1 1v6c0 2.667 -1.333 4.333 -4 5'/></svg>",
 );
 
 @function glyph-url($name) {
@@ -5145,160 +5150,6 @@ body.quarto-dark .emk-type img[src$="latex.svg"] { filter: invert(0.85); }
   .sdr-ver { font-size: 0.6875rem; padding: 0.05rem 0.35rem; }
 }
 
-// ---- Agentic Skills Post ----
-// The two link cards of blog/2026-06-24-agentic-skills: the site's pages (`bnp-`) and the workshop slides (`wsl-`). A card's hover is its ground, edge and glow; its press is a ground a step darker.
-
-.bnp-outer,
-.wsl-outer {
-  width: 100%;
-  container-type: inline-size;
-  margin: 1em 0;
-  border: 1.5px solid #5654A2;
-  border-radius: 14px;
-  overflow: hidden;
-}
-
-.bnp-header,
-.wsl-header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #5654A2;
-  padding: 10px 16px;
-}
-.bnp-header { gap: 10px; }
-
-.bnp-header-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  background: rgba(248, 247, 240, 0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-
-  svg { width: 14px; height: 14px; color: #F8F7F0; stroke-width: 1.8; }
-}
-
-.bnp-header-text,
-.wsl-header-cell {
-  font-family: 'Maple Mono', monospace;
-  font-size: 0.85em;
-  font-weight: bold;
-  color: #F8F7F0;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.wsl-header-cell { text-align: center; }
-
-.bnp-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  padding: 12px;
-  background: #F8F7F0;
-  border-top: 1px solid #D4D3EE;
-}
-
-.wsl-row {
-  display: grid;
-  grid-template-columns: 40% 1fr;
-  align-items: stretch;
-  border-top: 1px solid #D4D3EE;
-  background: #F8F7F0;
-}
-
-.wsl-card-cell {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 14px;
-  border-right: 1px solid #D4D3EE;
-  background: #EEEDF8;
-}
-
-.bnp-card,
-.wsl-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 18px 14px;
-  text-align: center;
-  background: #FBFAF6;
-  border: 1px solid #E5E4DC;
-  border-radius: 10px;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-
-  &:hover {
-    background: #F0EFF8;
-    border-color: #C4C3E8;
-    box-shadow: 0 2px 12px rgba(86, 84, 162, 0.16);
-    text-decoration: none;
-  }
-  &:active {
-    background: #E6E5F4;
-    box-shadow: 0 1px 5px rgba(86, 84, 162, 0.14);
-  }
-  &:focus-visible { outline: 2px solid #5654A2; outline-offset: 2px; }
-}
-.wsl-card { width: 100%; padding: 16px 14px; }
-
-.bnp-card-icon,
-.wsl-card-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: #EEEDF8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 10px;
-  flex-shrink: 0;
-  transition: background 0.15s ease;
-
-  svg { width: 20px; height: 20px; color: #5654A2; stroke-width: 1.8; }
-}
-.bnp-card:hover .bnp-card-icon,
-.wsl-card:hover .wsl-card-icon { background: #F8F7F0; }
-
-.bnp-label,
-.wsl-label {
-  font-family: 'Maple Mono', monospace;
-  font-size: 0.85em;
-  font-weight: bold;
-  color: #5654A2;
-  line-height: 1.4;
-}
-.wsl-label { text-align: center; }
-
-.bnp-foot {
-  padding: 11px 16px;
-  border-top: 1px solid #D4D3EE;
-  background: #F8F7F0;
-  text-align: center;
-  font-size: 0.8em;
-  color: #6c757d;
-  line-height: 1.5;
-}
-
-.wsl-desc {
-  display: flex;
-  align-items: center;
-  padding: 14px 20px;
-
-  > div { font-size: 0.95em; color: #564232; line-height: 1.55; }
-  code { white-space: nowrap; }
-}
-
-@container (width < 600px) {
-  .bnp-grid { grid-template-columns: 1fr; }
-  .wsl-row { grid-template-columns: 1fr; }
-  .wsl-card-cell { border-right: none; border-bottom: 1px solid #D4D3EE; }
-  .wsl-desc { padding: 12px 16px; }
-}
 
 // ---- Scroll Animations ----
 // A card rises 12px and fades as it comes into view, once, cards in a grid a
@@ -5329,28 +5180,455 @@ body.quarto-dark .emk-type img[src$="latex.svg"] { filter: invert(0.85); }
 // ---- Dark Mode ----
 // Nearly everything follows the tokens, which `body.quarto-dark` resets at
 // the top of the sheet. What remains here is what differs by meaning in the
-// dark appearance: the tinted callouts and tips, and the works sections'
-// accent sets, which lighten their text and thin their tints.
+// dark appearance: the tinted callouts. The recipes' tips, the works sections and the post components follow their keys' tokens.
 
 body.quarto-dark {
   .callout.callout-style-default {
     background-color: #192b19 !important;
     .callout-header { background-color: #1f3b1f !important; }
   }
+}
 
-  .pres-teal   { --pa: #7fcbb9; --pa-bg: rgba(76, 160, 142, 0.15);  --pa-bd: rgba(76, 160, 142, 0.42); }
-  .pres-rose   { --pa: #e39db1; --pa-bg: rgba(188, 90, 121, 0.16);  --pa-bd: rgba(188, 90, 121, 0.44); }
-  .pres-blue   { --pa: #8fb6e6; --pa-bg: rgba(74, 130, 190, 0.15);  --pa-bd: rgba(74, 130, 190, 0.42); }
-  .pres-amber  { --pa: #e0aa7d; --pa-bg: rgba(198, 133, 84, 0.15);  --pa-bd: rgba(198, 133, 84, 0.44); }
+// ---- Post Components ----
+// The components of the posts written before the Emaki post (tables of layers and commands, grids of cards), on one set of classes in that post's manner: a frame is one hairline on the panel, a head is a line of words over a hairline and never a band of the accent, words are a little smaller than the body's and in the full ink, the second voice at 80% of it, and color is spent whole in a mark's small tile. Each post once carried its own copy of these in a `<style>` block, in the older manner (an accent border and header, uppercase monospace labels, colors written out), which Pingfan found too loud (November 2026).
+//
+//   .pc                    the frame; `.pc-head` its title line (a `.pc-mark`, the words, a `.pc-note` at the right)
+//   .pc-cols / .pc-row     a table: the column names, then rows; `--pc-cols` sets the columns
+//   .pc-grid / .pc-card    cards in a grid; `.pc-section` a label line over a group
+//   .pc-mark               an icon in a small tile in its key's color (`k-ochre`, `k-sage`, `k-mauve`, `k-slate`, `k-rose`; the accent by default)
+//   .pc-name / .pc-sub / .pc-text   a thing's name, a gray line under it, its words
+//   .pc-tag                a small tag, in its key's color
+//   .pc-flow               cards in a line with arrows between (`.pc-arrow`)
 
-  .pres-filter {
-    --pa: var(--accent);
-    --pa-bg: rgba(176, 168, 230, 0.14);
-    --pa-bd: rgba(176, 168, 230, 0.4);
+.pc {
+  --k: var(--key-accent);
+  --pc-soft: color-mix(in oklab, var(--ink) 80%, var(--page));
+  container-type: inline-size;
+  margin: 1.5rem 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.k-ochre { --k: var(--key-ochre); }
+.k-sage { --k: var(--key-sage); }
+.k-mauve { --k: var(--key-mauve); }
+.k-slate { --k: var(--key-slate); }
+.k-rose { --k: var(--key-rose); }
+.k-claude { --k: var(--claude); }
+
+.pc-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.pc-note { margin-left: auto; color: var(--pc-soft); font-size: 0.75rem; }
+
+.pc-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--k) 12%, var(--panel));
+  color: var(--k);
+
+  .glyph { font-size: 1rem; }
+}
+.pc-name { font-family: var(--font-ui); font-size: 0.875rem; line-height: 1.4; color: var(--ink); }
+.pc-sub { font-family: var(--font-ui); font-size: 0.75rem; line-height: 1.45; color: var(--muted); }
+.pc-text { font-size: 0.9375rem; line-height: 1.55; color: var(--pc-soft); }
+.pc-card .pc-text { font-size: 0.875rem; }
+.pc-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--k) 12%, transparent);
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  color: color-mix(in oklab, var(--k) 80%, var(--ink));
+  white-space: nowrap;
+}
+
+// A table: rows of a thing (its mark, name and gray line) beside its words.
+.pc-cols, .pc-row {
+  display: grid;
+  grid-template-columns: var(--pc-cols, minmax(0, 2fr) minmax(0, 3fr));
+}
+.pc-cols {
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--pc-soft);
+
+  > * { padding: 0.5rem 1rem; }
+  > * + * { border-left: 1px solid var(--border); }
+}
+.pc-row {
+  transition: background 160ms var(--ease);
+
+  & + & { border-top: 1px solid var(--border); }
+  > * { padding: 0.8rem 1rem; min-width: 0; }
+  > * + * { border-left: 1px solid var(--border); }
+  > :first-child { display: flex; align-items: center; gap: 0.7rem; }
+  &:hover { background: color-mix(in oklab, var(--ink) 2.5%, transparent); }
+  p { margin: 0; }
+}
+.pc-row > :first-child > div { min-width: 0; }
+
+// Cards in a grid, each a hairline on the panel; the frame's head over them.
+.pc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--pc-card, 9.5rem)), 1fr));
+  gap: 0.75rem;
+  padding: 1rem;
+}
+.pc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.9rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  transition: border-color 160ms var(--ease);
+
+  .pc-mark { margin-bottom: 0.25rem; }
+  &:hover { border-color: var(--border-2); }
+  p { margin: 0; }
+}
+a.pc-card { color: inherit; text-decoration: none; }
+a.pc-card:hover { border-color: var(--k); }
+.pc-section {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem 0;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: var(--pc-soft);
+
+  & + .pc-grid { padding-top: 0.6rem; }
+  .glyph { color: var(--k); }
+}
+.pc-grid + .pc-section { border-top: 1px solid var(--border); padding-top: 0.85rem; }
+
+// Cards in a line, an arrow between each two.
+.pc-flow {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+  padding: 1rem;
+
+  > .pc-card { flex: 1 1 0; min-width: 0; }
+}
+.pc-arrow { display: grid; place-items: center; flex: none; color: var(--border-2); .glyph { font-size: 1rem; } }
+
+@container (width < 600px) {
+  .pc-cols { display: none; }
+  .pc-row {
+    grid-template-columns: minmax(0, 1fr);
+
+    > * + * { border-left: 0; padding-top: 0; }
   }
+  .pc-flow { flex-direction: column; }
+  .pc-arrow .glyph { rotate: 90deg; }
+}
 
-  .step-tip     { background: #1a2e22; border-color: #2a4a36; color: #95d5b2; }
-  .step-tip svg { color: #6fcf97; }
-  .step-warn    { background: #2e1f17; border-color: #4a3324; color: #f5b478; }
-  .step-warn svg{ color: #f59849; }
+// The shapes only some components need: pictures and brand marks in tiles, tags in a line, a card that is the current one, column names with marks, a cell that names its column when narrow, small trees, groups side by side, pictures in a row, four cards, a logo in a mark's place, a picture as a card, a footer line, a timeline, a file tree and a screenshot.
+
+// A picture or a brand's mark in a mark's tile: the picture fills the tile; a drawn mark takes the key's color.
+.pc-mark {
+  a { display: contents; }
+  img { width: 100%; height: 100%; margin: 0; border-radius: inherit; }
+  svg { width: 1rem; height: 1rem; fill: currentColor; }
+}
+// A brand's mark in a tag, before its name.
+.pc-tag svg { width: 1.1em; height: 1.1em; margin-right: 0.35em; fill: currentColor; }
+// A tag with no key: the ink at a low strength (a state that is not the current one).
+.pc-tag.pc-quiet { background: color-mix(in oklab, var(--ink) 6%, transparent); color: var(--pc-soft); }
+// A bit of code in a card stays whole (the site breaks inline code anywhere, with !important).
+.pc-card code { word-break: normal !important; }
+// Tags in a line that wraps.
+.pc-tags { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 0.4rem; }
+.pc-text .pc-tags { margin-top: 0.4rem; }
+
+// The card that is the current one, in a flow: its hairline in its key.
+.pc-card.pc-now { border-color: color-mix(in oklab, var(--k) 45%, var(--border)); }
+.pc-card.pc-now:hover { border-color: color-mix(in oklab, var(--k) 70%, var(--border)); }
+
+// Column names with a mark beside each.
+.pc-cols > :has(.pc-mark) { display: flex; align-items: center; gap: 0.5rem; }
+.pc-cols .pc-mark { width: 1.375rem; height: 1.375rem; border-radius: 4px; .glyph { font-size: 0.8125rem; } }
+// A row's cell that names its column when the column names are hidden (`data-label`).
+.pc-row > .pc-cell::before {
+  content: attr(data-label);
+  display: none;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--pc-soft);
+}
+
+// A small tree under a name (its branches in the gray of `.pc-sub`); `.pc-flat` the same in one line, for a narrow frame.
+.pc-subtree { display: flex; flex-direction: column; margin-top: 0.3rem; white-space: nowrap; }
+.pc-flat { display: none; margin-top: 0.15rem; }
+.pc-row > :first-child:has(.pc-subtree) { align-items: flex-start; }
+
+// Two groups side by side, a hairline between, each a `.pc-section` over its rows.
+.pc-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  & + & { border-top: 1px solid var(--border); }
+  > * + * { border-left: 1px solid var(--border); }
+  .pc-section:has(+ .pc-row) { padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
+}
+
+// Pictures in a row, each a hairline square.
+.pc-pics {
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.5rem 0;
+
+  img {
+    flex: 1 1 0;
+    min-width: 0;
+    aspect-ratio: 1;
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    object-fit: cover;
+  }
+}
+
+@container (width < 600px) {
+  .pc-row > .pc-cell::before { display: block; }
+  .pc-subtree { display: none; }
+  .pc-flat { display: block; }
+  .pc-split {
+    grid-template-columns: minmax(0, 1fr);
+
+    > * + * { border-left: 0; border-top: 1px solid var(--border); }
+  }
+  .pc-pics img { flex-basis: 100%; }
+}
+
+// Four cards: four across, two across when narrow, so a row is never left with one.
+.pc-grid.pc-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+// A picture that stands for the thing (an app's icon) in the place of a mark.
+.pc-icon { display: block; width: 1.75rem; height: 1.75rem; margin-bottom: 0.25rem; border-radius: 6px; }
+
+// A picture as a card's whole content, at the middle of the card.
+.pc-pic { display: block; width: 100%; max-width: 8.75rem; height: auto; margin: 0 auto; border-radius: 6px; }
+
+// A card in a row's first cell fills the cell.
+.pc-row > :first-child > .pc-card { flex: 1; }
+
+// A line of words under the frame's body (a note, a link to read on).
+.pc-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--pc-soft);
+
+  > .glyph { flex: none; color: var(--k); }
+}
+
+// A timeline: its stops side by side, each stop's mark joined to the next by a hairline; a column when narrow.
+.pc-time {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1rem;
+
+  > div { position: relative; display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+  > div:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 0.875rem;
+    left: 2.25rem;
+    right: calc(-1.25rem + 0.5rem);
+    border-top: 1px solid var(--border-2);
+  }
+  .pc-mark { margin-bottom: 0.25rem; }
+  p { margin: 0; }
+}
+
+// A tree of folders and files, its branches drawn in characters.
+.pc-tree {
+  padding: 0.8rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 2;
+  color: var(--ink);
+
+  > div { display: flex; align-items: center; gap: 0.5rem; }
+  .glyph { flex: none; color: var(--pc-soft); }
+  .pc-dir .glyph { color: var(--k); }
+}
+.pc-branch { color: var(--border-2); white-space: pre; }
+
+// A screenshot in a hairline.
+.pc-shot {
+  margin: 1.5rem 0;
+
+  img { display: block; width: 100%; border: 1px solid var(--border); border-radius: 10px; }
+  figcaption { margin-top: 0.65rem; }
+}
+
+@container (width < 600px) {
+  .pc-grid.pc-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pc-time {
+    grid-auto-flow: row;
+    gap: 1rem;
+
+    > div {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: 0.75rem;
+      row-gap: 0.2rem;
+      align-content: start;
+
+      > * { grid-column: 2; }
+    }
+    > div:not(:last-child)::after { top: 2.25rem; bottom: calc(-1rem + 0.5rem); left: 0.875rem; right: auto; border-top: 0; border-left: 1px solid var(--border-2); }
+    .pc-mark { grid-column: 1; grid-row: 1 / span 3; margin: 0; }
+  }
+}
+
+// ---- Post Components: more for tables ----
+// A table's group of rows under a line of its own words, a key's dot beside a row's name, a value set in the code's face, a line of tags under rows, and a small table at its own width, centered.
+//
+//   .pc-group     a label line over a group of rows
+//   .pc-dot       a dot in its key's color, before a row's name
+//   .pc-code      a value in the code's face (a path, a column's value)
+//   .pc-legend    a line of `.pc-tag`s, its first words a label
+//   .pc-fit       the frame at the width of its columns, centered (set `--pc-cols` in fixed widths)
+
+.pc-group {
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.pc-row + .pc-group, .pc-legend + .pc-group { border-top: 1px solid var(--border); }
+.pc-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--k); }
+.pc-code { font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; }
+.pc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--pc-soft);
+
+  > :first-child { margin-right: 0.2rem; }
+}
+// A frame as wide as its columns has no inline size of its own to query, so it is no container; its rows keep their columns at every width.
+.pc-fit { width: fit-content; max-width: 100%; margin-inline: auto; container-type: normal; }
+
+// ---- URL Anatomy ----
+// A URL taken apart, in a `.pc` frame under its head: the URL as text, then its parts in a line, each a chip in its key's color (the accent for the base, `k-slate` for a parameter, `k-sage` for a status) with its name under it, and the separators between them in gray. Where the parts do not fit the line, the frame is stacked (`.url-stacked`, set by the script after the frame, which measures the line): the URL is shown as chips, and the parts as rows of a name beside its chip. A `.pc-legend` may close it.
+//
+//   .url-bar / .url-bar-chips   the URL as text; as chips and separators when stacked
+//   .url-parts / .url-part      the parts in a line; a chip with its `.url-lbl` under it
+//   .url-chip / .url-sep        a part in its key's color; a separator
+//   .url-rows / .url-row        the parts as rows of a name and its chip, when stacked
+
+.url-bar {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ink);
+  word-break: break-all;
+}
+.url-bar-chips {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.2rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+// The script reads this line's scrollWidth, so it never clips what overflows it.
+.url-parts {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 0.3rem;
+  padding: 1rem;
+}
+.url-part { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; flex-shrink: 0; }
+.url-chip {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 5px;
+  background: color-mix(in oklab, var(--k) 12%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: color-mix(in oklab, var(--k) 80%, var(--ink));
+  white-space: nowrap;
+}
+.url-bar-chips .url-chip, .url-rows .url-chip { white-space: normal; word-break: break-all; }
+.url-sep { flex-shrink: 0; padding: 0.15rem 0.1rem 0; font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.55; color: var(--muted); }
+.url-bar-chips .url-sep { padding: 0; }
+.url-lbl { font-family: var(--font-ui); font-size: 0.75rem; line-height: 1.4; color: var(--pc-soft); white-space: nowrap; }
+.url-rows { display: none; }
+.url-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+
+  & + & { border-top: 1px solid var(--border); }
+  > * { display: flex; align-items: center; min-width: 0; padding: 0.6rem 1rem; }
+  > * + * { border-left: 1px solid var(--border); }
+  > :first-child { font-family: var(--font-ui); font-size: 0.8125rem; line-height: 1.4; color: var(--ink); }
+}
+.url-stacked {
+  .url-bar, .url-parts { display: none; }
+  .url-bar-chips { display: flex; }
+  .url-rows { display: block; }
+}
+
+// A screenshot set straight in a post's words, in the site's hairline (its width cap, where it has one, stays inline as `max-width`); a frame round an embedded deck or video; one line in a frame, centered (a link spelled out whole), in its key's wash.
+.pc-img { display: block; width: 100%; height: auto; margin: 1rem auto; border: 1px solid var(--border); border-radius: 10px; }
+.pc-frame { display: block; width: 100%; margin: 1rem 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+iframe.pc-frame { height: 500px; }
+.pc-frame .quarto-video { margin: 0; }
+.pc-line {
+  padding: 0.65rem 1rem;
+  background: color-mix(in oklab, var(--k) 8%, var(--panel));
+  border-color: color-mix(in oklab, var(--k) 26%, var(--border));
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  text-align: center;
+  overflow-wrap: anywhere;
 }

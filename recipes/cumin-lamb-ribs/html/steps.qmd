@@ -7,14 +7,14 @@
    <div class="step-head">
     <span class="step-num">01</span>
     <span class="step-title">处理羊排</span>
-    <span class="step-time"><i data-lucide="clock"></i>30 分钟</span>
+    <span class="step-time"><span class="glyph glyph-clock"></span>30 分钟</span>
    </div>
    <ol class="step-list">
     <li>选羊肋排，让肉店斩成单根带骨的羊排段，每段约 6–8 cm 长，保留完整的弧形肋骨</li>
     <li>冷水浸泡 30 分钟，中途换 1 次水</li>
     <li>沥干备用</li>
    </ol>
-   <div class="step-tip"><i data-lucide="lightbulb"></i><span>浸泡是去膻的第一步。换水换得勤，最后的汤汁几乎没有膻味。整根带骨的羊排比剁碎更易出味、卖相也更好。</span></div>
+   <div class="step-tip"><span class="glyph glyph-bulb"></span><span>浸泡是去膻的第一步。换水换得勤，最后的汤汁几乎没有膻味。整根带骨的羊排比剁碎更易出味、卖相也更好。</span></div>
   </div>
  </article>
 
@@ -24,7 +24,7 @@
    <div class="step-head">
     <span class="step-num">02</span>
     <span class="step-title">焯水</span>
-    <span class="step-time"><i data-lucide="clock"></i>10 分钟</span>
+    <span class="step-time"><span class="glyph glyph-clock"></span>10 分钟</span>
    </div>
    <ol class="step-list">
     <li>冷水下锅，水没过羊排 2 cm</li>
@@ -32,7 +32,7 @@
     <li>中火煮沸，撇净浮沫，续煮 3–5 分钟</li>
     <li>捞出，温水冲净表面，沥干</li>
    </ol>
-   <div class="step-warn"><i data-lucide="triangle-alert"></i><span>必须冷水下锅、温水冲洗。开水让肉柴，冷水让肉缩。冷水下锅 + 料酒、姜片，是去膻的关键。孜然留到慢煨时再放，香味才不会在焯水里跑光。</span></div>
+   <div class="step-warn"><span class="glyph glyph-alert-triangle"></span><span>必须冷水下锅、温水冲洗。开水让肉柴，冷水让肉缩。冷水下锅 + 料酒、姜片，是去膻的关键。孜然留到慢煨时再放，香味才不会在焯水里跑光。</span></div>
   </div>
  </article>
 
@@ -42,14 +42,14 @@
    <div class="step-head">
     <span class="step-num">03</span>
     <span class="step-title">准备配料</span>
-    <span class="step-time"><i data-lucide="clock"></i>3 分钟</span>
+    <span class="step-time"><span class="glyph glyph-clock"></span>3 分钟</span>
    </div>
    <ol class="step-list">
     <li>姜切厚片</li>
     <li>葱白切 3 cm 段，葱绿切花备用</li>
     <li>蒜拍碎去皮</li>
    </ol>
-   <div class="step-tip"><i data-lucide="lightbulb"></i><span>孜然羊排不放八角桂皮香叶等大料，去膻交给姜和料酒，提香全靠孜然——香料越简单，孜然的焦香越突出。</span></div>
+   <div class="step-tip"><span class="glyph glyph-bulb"></span><span>孜然羊排不放八角桂皮香叶等大料，去膻交给姜和料酒，提香全靠孜然——香料越简单，孜然的焦香越突出。</span></div>
   </div>
  </article>
 
@@ -59,7 +59,7 @@
    <div class="step-head">
     <span class="step-num">04</span>
     <span class="step-title">码锅入味</span>
-    <span class="step-time"><i data-lucide="clock"></i>5 分钟</span>
+    <span class="step-time"><span class="glyph glyph-clock"></span>5 分钟</span>
    </div>
    <ol class="step-list">
     <li>取一只<strong>宽口平底锅</strong>（铸铁锅或厚底炒锅都行，<strong>不要用炒锅</strong>，肉要平铺不堆叠）</li>
@@ -68,7 +68,7 @@
     <li>沿锅边淋 2 汤匙生抽</li>
     <li>加冷水<strong>刚刚没过羊排</strong>即可，不要加太多</li>
    </ol>
-   <div class="step-tip"><i data-lucide="lightbulb"></i><span>平铺是关键。堆叠会让底下的羊排被压烂，上面的不入味。孜然粒和羊排同煨，香味才能慢慢渗进肉里；水量少一些，最后才有"汁浓"的效果。</span></div>
+   <div class="step-tip"><span class="glyph glyph-bulb"></span><span>平铺是关键。堆叠会让底下的羊排被压烂，上面的不入味。孜然粒和羊排同煨，香味才能慢慢渗进肉里；水量少一些，最后才有"汁浓"的效果。</span></div>
   </div>
  </article>
 
@@ -78,7 +78,7 @@
    <div class="step-head">
     <span class="step-num">05</span>
     <span class="step-title">小火慢煨</span>
-    <span class="step-time"><i data-lucide="clock"></i>30 分钟</span>
+    <span class="step-time"><span class="glyph glyph-clock"></span>30 分钟</span>
    </div>
    <ol class="step-list">
     <li>大火烧开后，转<strong>最小火</strong>，盖盖慢煨</li>
@@ -86,8 +86,8 @@
     <li>煨 30 分钟，筷子能轻松插入瘦肉部分即熟</li>
     <li>中途不要频繁开盖</li>
    </ol>
-   <div class="step-warn"><i data-lucide="triangle-alert"></i><span>中途绝对不加冷水。要加只能加热水或开水。</span></div>
-   <div class="step-tip"><i data-lucide="lightbulb"></i><span>慢煨过程中羊排会出汁，孜然的香气也一点点煨进肉里，汤色逐渐变得浓厚。汁是肉自己出来的，再裹上孜然香，比另起锅爆炒更入味。</span></div>
+   <div class="step-warn"><span class="glyph glyph-alert-triangle"></span><span>中途绝对不加冷水。要加只能加热水或开水。</span></div>
+   <div class="step-tip"><span class="glyph glyph-bulb"></span><span>慢煨过程中羊排会出汁，孜然的香气也一点点煨进肉里，汤色逐渐变得浓厚。汁是肉自己出来的，再裹上孜然香，比另起锅爆炒更入味。</span></div>
   </div>
  </article>
 
@@ -97,7 +97,7 @@
    <div class="step-head">
     <span class="step-num">06</span>
     <span class="step-title">收汁装盘</span>
-    <span class="step-time"><i data-lucide="clock"></i>10 分钟</span>
+    <span class="step-time"><span class="glyph glyph-clock"></span>10 分钟</span>
    </div>
    <ol class="step-list">
     <li>开盖转中火收汁，汤汁浓稠挂勺即可</li>
@@ -107,7 +107,7 @@
     <li>把锅里剩下的浓汁均匀淋在羊排上</li>
     <li>趁热撒 1 茶匙孜然粉提香，撒葱花上桌</li>
    </ol>
-   <div class="step-tip"><i data-lucide="lightbulb"></i><span>装盘时把羊排横着码齐、骨头朝同一方向，是这道菜的招牌摆法——既漂亮又方便夹取。</span></div>
+   <div class="step-tip"><span class="glyph glyph-bulb"></span><span>装盘时把羊排横着码齐、骨头朝同一方向，是这道菜的招牌摆法——既漂亮又方便夹取。</span></div>
   </div>
  </article>
 

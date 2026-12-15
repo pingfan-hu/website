@@ -5,8 +5,8 @@
 Hu, P., Tarroja, B., Dean, M., Forrest, K., Hittinger, E., Jenn, A., & Helveston, J. P. (2024). *Measuring consumer willingness to enroll in battery electric vehicle smart charging programs*. 2024 IEEE Vehicle Power and Propulsion Conference (VPPC), 1–17. https://doi.org/10.1109/VPPC63154.2024.10755299
 
 ::: {.d-flex .justify-content-end}
-[<i class="bi bi-journal-bookmark-fill"></i> IEEE Webpage](https://ieeexplore.ieee.org/document/10755299){.btn .btn-outline-primary .mx-1}
-[<i class="bi bi-file-earmark-pdf"></i> PDF](/resources/files/2024-ieee-smart-charging.pdf){.btn .btn-outline-primary .mx-1}
+[<span class="glyph glyph-notebook"></span> IEEE Webpage](https://ieeexplore.ieee.org/document/10755299){.btn .btn-outline-primary .mx-1}
+[<span class="glyph glyph-file-type-pdf"></span> PDF](/resources/files/2024-ieee-smart-charging.pdf){.btn .btn-outline-primary .mx-1}
 :::
 :::
 ::::

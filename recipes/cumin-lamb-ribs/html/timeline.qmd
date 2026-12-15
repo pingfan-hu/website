@@ -2,7 +2,7 @@
 <div class="timeline-outer">
  <div class="timeline-header">
   <div class="timeline-header-left">
-   <div class="timeline-header-icon"><i data-lucide="list-ordered"></i></div>
+   <div class="timeline-header-icon"><span class="glyph glyph-list-numbers"></span></div>
    <span class="timeline-header-text">流程</span>
   </div>
   <span class="timeline-total">总计 约 1.5 小时</span>

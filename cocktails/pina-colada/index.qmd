@@ -7,10 +7,6 @@ categories: [朗姆, 热带]
 description: "白朗姆、椰浆与菠萝汁打成的冰沙长饮，绵密香甜、椰香扑鼻。一杯下肚就像把整个加勒比海滩端到了面前。"
 ---
 
-```{=html}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.2.5/index.min.css">
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-```
 
 {{< include html/hero.qmd >}}
 
@@ -38,8 +34,4 @@ description: "白朗姆、椰浆与菠萝汁打成的冰沙长饮，绵密香甜
 
 {{< include html/faq.qmd >}}
 
-```{=html}
-<script>
-  if (typeof lucide !== 'undefined') lucide.createIcons();
-</script>
-```
+

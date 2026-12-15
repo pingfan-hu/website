@@ -225,7 +225,7 @@ Positron is my favorite IDE which supports both {{< var rnolink >}} and Python. 
 My Positron layout is shown below. It has primary side bar located on the left side, main panel in the middle, and secondary side bar on the right. I don't use bottom panel.
 
 <center>
-<img src="images/positron-layout.png" style="max-width: 700px; width: 100%; border: 1px solid #5654A2;">
+<img src="images/positron-layout.png" class="pc-img" style="max-width: 700px">
 <p><em>My Positron Layout</em></p>
 </center>
 <br>
@@ -233,13 +233,13 @@ My Positron layout is shown below. It has primary side bar located on the left s
 The secondary side bar has both Console and Terminal:
 
 <center>
-<img src="images/positron-console.png" style="max-width: 700px; width: 100%; border: 1px solid #5654A2;">
+<img src="images/positron-console.png" class="pc-img" style="max-width: 700px">
 <p><em>Console for Python and/or {{< var rnolink >}} Language Processing</em></p>
 </center>
 <br>
 
 <center>
-<img src="images/positron-terminal-shell.png" style="max-width: 700px; width: 100%; border: 1px solid #5654A2;">
+<img src="images/positron-terminal-shell.png" class="pc-img" style="max-width: 700px">
 <p><em>Terminal of Shell Commands</em></p>
 </center>
 <br>
@@ -251,7 +251,7 @@ I mainly use Claude Code but I have heard Codex and Gemini are also good options
 Simply call `claude` in a Terminal session within your IDE to start a conversation:
 
 <center>
-<img src="images/positron-terminal-claude.png" style="max-width: 700px; width: 100%; border: 1px solid #5654A2;">
+<img src="images/positron-terminal-claude.png" class="pc-img" style="max-width: 700px">
 <p><em>Terminal of Claude Code - Essential for Vibe Coding</em></p>
 </center>
 <br>
@@ -289,7 +289,7 @@ These are less important but they improve your overall experience. Here are the 
 3. Icons (as extension): [Catppuccin Icons for VSCode](https://open-vsx.org/extension/Catppuccin/catppuccin-vsc-icons)
 
 <center>
-<img src="images/catppuccin-icons.png" style="max-width: 250px; width: 100%; border: 1px solid #5654A2;">
+<img src="images/catppuccin-icons.png" class="pc-img" style="max-width: 250px">
 <p><em>Explorer with Catppuccin Icons</em></p>
 </center>
 <br>

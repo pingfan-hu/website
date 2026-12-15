@@ -7,14 +7,14 @@
    <div class="step-head">
     <span class="step-num">01</span>
     <span class="step-title">处理牛腩</span>
-    <span class="step-time"><i data-lucide="clock"></i>30 分钟</span>
+    <span class="step-time"><span class="glyph glyph-clock"></span>30 分钟</span>
    </div>
    <ol class="step-list">
     <li>切成 2–3 cm 方块</li>
     <li>冷水浸泡 30 分钟，中途换 1 次水</li>
     <li>沥干备用</li>
    </ol>
-   <div class="step-tip"><i data-lucide="lightbulb"></i><span>浸泡能彻底去血水，比直接焯水更去腥。</span></div>
+   <div class="step-tip"><span class="glyph glyph-bulb"></span><span>浸泡能彻底去血水，比直接焯水更去腥。</span></div>
   </div>
  </article>
 
@@ -24,7 +24,7 @@
    <div class="step-head">
     <span class="step-num">02</span>
     <span class="step-title">焯水</span>
-    <span class="step-time"><i data-lucide="clock"></i>10 分钟</span>
+    <span class="step-time"><span class="glyph glyph-clock"></span>10 分钟</span>
    </div>
    <ol class="step-list">
     <li>冷水下锅，水没过牛腩 2 cm</li>
@@ -32,7 +32,7 @@
     <li>中火煮沸，撇浮沫，续煮 2–3 分钟</li>
     <li>捞出，用温水冲净，沥干</li>
    </ol>
-   <div class="step-warn"><i data-lucide="triangle-alert"></i><span>必须冷水下锅、温水冲洗。开水让肉柴，冷水让肉缩。</span></div>
+   <div class="step-warn"><span class="glyph glyph-alert-triangle"></span><span>必须冷水下锅、温水冲洗。开水让肉柴，冷水让肉缩。</span></div>
   </div>
  </article>
 
@@ -42,7 +42,7 @@
    <div class="step-head">
     <span class="step-num">03</span>
     <span class="step-title">处理西红柿</span>
-    <span class="step-time"><i data-lucide="clock"></i>5 分钟</span>
+    <span class="step-time"><span class="glyph glyph-clock"></span>5 分钟</span>
    </div>
    <ol class="step-list">
     <li>顶部划十字花刀</li>
@@ -58,7 +58,7 @@
    <div class="step-head">
     <span class="step-num">04</span>
     <span class="step-title">准备配料</span>
-    <span class="step-time"><i data-lucide="clock"></i>2 分钟</span>
+    <span class="step-time"><span class="glyph glyph-clock"></span>2 分钟</span>
    </div>
    <ol class="step-list">
     <li>姜切片</li>
@@ -74,7 +74,7 @@
    <div class="step-head">
     <span class="step-num">05</span>
     <span class="step-title">炒糖煸炒</span>
-    <span class="step-time"><i data-lucide="clock"></i>10 分钟</span>
+    <span class="step-time"><span class="glyph glyph-clock"></span>10 分钟</span>
    </div>
    <ol class="step-list">
     <li>中小火 2 汤匙油 + 冰糖，慢炒至琥珀色</li>
@@ -84,7 +84,7 @@
     <li>加生抽、老抽、番茄酱，翻匀上色</li>
     <li>倒切丁西红柿，炒 3–5 分钟出沙</li>
    </ol>
-   <div class="step-tip"><i data-lucide="lightbulb"></i><span>不想炒糖色？跳过步骤 1，老抽多加 1 茶匙补色即可。</span></div>
+   <div class="step-tip"><span class="glyph glyph-bulb"></span><span>不想炒糖色？跳过步骤 1，老抽多加 1 茶匙补色即可。</span></div>
   </div>
  </article>
 
@@ -94,7 +94,7 @@
    <div class="step-head">
     <span class="step-num">06</span>
     <span class="step-title">慢炖</span>
-    <span class="step-time"><i data-lucide="clock"></i>90–120 分钟</span>
+    <span class="step-time"><span class="glyph glyph-clock"></span>90–120 分钟</span>
    </div>
    <ol class="step-list">
     <li>加 <strong>热水</strong>没过牛腩 2 cm，大火烧开</li>
@@ -102,8 +102,8 @@
     <li>1 小时左右尝咸淡，加盐调味</li>
     <li>筷子能轻松插入即熟</li>
    </ol>
-   <div class="step-warn"><i data-lucide="triangle-alert"></i><span>中途绝对不加冷水。要加只能加热水或开水。</span></div>
-   <div class="step-tip"><i data-lucide="lightbulb"></i><span>高压锅可上汽后压 30–40 分钟，水量减半。</span></div>
+   <div class="step-warn"><span class="glyph glyph-alert-triangle"></span><span>中途绝对不加冷水。要加只能加热水或开水。</span></div>
+   <div class="step-tip"><span class="glyph glyph-bulb"></span><span>高压锅可上汽后压 30–40 分钟，水量减半。</span></div>
   </div>
  </article>
 
@@ -113,7 +113,7 @@
    <div class="step-head">
     <span class="step-num">07</span>
     <span class="step-title">收尾装盘</span>
-    <span class="step-time"><i data-lucide="clock"></i>15 分钟</span>
+    <span class="step-time"><span class="glyph glyph-clock"></span>15 分钟</span>
    </div>
    <ol class="step-list">
     <li>加切瓣西红柿，再炖 10–15 分钟</li>

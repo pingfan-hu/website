@@ -76,7 +76,7 @@ data_malthus <- data.frame(Time = x, Population = N_t_malthus)
 
 # Plotting
 ggplot(data_malthus, aes(x = Time, y = Population)) +
-  geom_line(color = "#5654A2") +
+  geom_line(color = "#5061B3") +
   labs(title = "Malthusian Growth Model",
        subtitle = expression(
          paste("Parameters: ", K, "=10000, ", N[0], "=100, ", r, "=1")
@@ -116,7 +116,7 @@ data_logit <- data.frame(Time = x, Population = N_t_logit)
 
 # Plotting the Logistic Growth Model
 ggplot(data_logit, aes(x = Time, y = Population)) +
-  geom_line(color = "#5654A2") +
+  geom_line(color = "#5061B3") +
   labs(title = "Logistic Growth Model",
        subtitle = expression(
          paste("Parameters: ", K, "=10000, ", N[0], "=100, ", r, "=1")
@@ -251,8 +251,8 @@ data_logit %>%
 #| out-width: 90%
 # Plot P vs Odds
 ggplot(data_logit, aes(x = P, y = Odds)) +
-  geom_point(color = "#5654A2") +
-  geom_line(color = "#5654A2") +
+  geom_point(color = "#5061B3") +
+  geom_line(color = "#5061B3") +
   labs(title = "Probability vs Odds",
        x = "Probability (P)",
        y = "Odds") +
@@ -265,8 +265,8 @@ ggplot(data_logit, aes(x = P, y = Odds)) +
 #| out-width: 90%
 # Plot P vs Logit
 ggplot(data_logit, aes(x = P, y = Logit)) +
-  geom_point(color = "#5654A2") +
-  geom_line(color = "#5654A2") +
+  geom_point(color = "#5061B3") +
+  geom_line(color = "#5061B3") +
   labs(title = "Probability vs Logit",
        x = "Probability (P)",
        y = "Logit") +

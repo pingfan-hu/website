@@ -17,9 +17,9 @@ execute:
 
 [Obsidian](https://obsidian.md/) is a note-taking app that stores everything as `.md` files with real-time rendering. A free account is sufficient enough to sync your vaults to iCloud. I pair it with Claude Code using a `cd-obsidian` quick command. It works for almost anything: knowledge base, quick notes, plans, drafts.
 
-<figure style="margin: 1rem 0;">
-  <img src="resources/obsidian-workflow.png" style="width: 100%; border: 1.5px solid #5654A2; border-radius: 14px;" />
-  <figcaption style="text-align: center; color: #6c757d; font-size: 0.875em; margin-top: 0.5rem;">Obsidian (left) with Claude Code in Kaku terminal (right)</figcaption>
+<figure class="pc-shot">
+  <img src="resources/obsidian-workflow.png" />
+  <figcaption>Obsidian (left) with Claude Code in Kaku terminal (right)</figcaption>
 </figure>
 
 I use `cd-obsidian` to jump into my vault and work with Claude Code directly: reading files, drafting new content, or restructuring what's already there. Plain `.md` files are the easiest format for Claude to read and edit. Since everything stays local with no MCPs involved, it uses fewer tokens and keeps your notes private.
@@ -32,9 +32,9 @@ I use `cd-obsidian` to jump into my vault and work with Claude Code directly: re
 
 [Positron](https://positron.posit.co) is an IDE from [Posit](https://posit.co), built for data science but comfortable for general development. I'm writing this post in it. It runs on [VS Code](https://code.visualstudio.com)'s foundation, so extensions, shortcuts, and file management all work the same way. What I value most is having the editor, terminal, console, and data viewer open at the same time without switching windows.
 
-<figure style="margin: 1rem 0;">
-  <img src="resources/positron-layout.png" style="width: 100%; border: 1.5px solid #5654A2; border-radius: 14px;" />
-  <figcaption style="text-align: center; color: #6c757d; font-size: 0.875em; margin-top: 0.5rem;">Positron layout: editor and file panel (left) with Claude Code terminal (right)</figcaption>
+<figure class="pc-shot">
+  <img src="resources/positron-layout.png" />
+  <figcaption>Positron layout: editor and file panel (left) with Claude Code terminal (right)</figcaption>
 </figure>
 
 The file panel and editor sit on the left; Claude Code runs in the terminal on the right. Having both visible at once cuts a lot of context switching.
@@ -43,23 +43,23 @@ The file panel and editor sit on the left; Claude Code runs in the terminal on t
 
 [Kaku](https://github.com/tw93/Kaku) is an open-source terminal for macOS with built-in tools and customizable shortcuts. You can open multiple tabs and split any tab into panels. Once you learn the shortcuts, most actions take two or three keystrokes.
 
-<figure style="margin: 1rem 0;">
-  <img src="resources/kaku-settings.png" style="width: 100%; border: 1.5px solid #5654A2; border-radius: 14px;" />
-  <figcaption style="text-align: center; color: #6c757d; font-size: 0.875em; margin-top: 0.5rem;">Kaku settings</figcaption>
+<figure class="pc-shot">
+  <img src="resources/kaku-settings.png" />
+  <figcaption>Kaku settings</figcaption>
 </figure>
 
 Kaku's settings are accessible via `kaku config`, and you can ask Claude Code to edit configuration files like `starship.toml` and `yazi.toml` directly.
 
-<figure style="margin: 1rem 0;">
-  <img src="resources/kaku-yazi.png" style="width: 100%; border: 1.5px solid #5654A2; border-radius: 14px;" />
-  <figcaption style="text-align: center; color: #6c757d; font-size: 0.875em; margin-top: 0.5rem;">Kaku Yazi plugin for file management</figcaption>
+<figure class="pc-shot">
+  <img src="resources/kaku-yazi.png" />
+  <figcaption>Kaku Yazi plugin for file management</figcaption>
 </figure>
 
 Kaku includes [Yazi](https://yazi-rs.github.io), a terminal file manager triggered with the `y` command. Out of the box, Yazi only previews files and directories. I wrote a custom command `yy` that changes to the selected directory upon quitting. Claude Code set it up in a few seconds.
 
-<figure style="margin: 1rem 0;">
-  <img src="resources/kaku-tabs-and-panels.png" style="width: 100%; border: 1.5px solid #5654A2; border-radius: 14px;" />
-  <figcaption style="text-align: center; color: #6c757d; font-size: 0.875em; margin-top: 0.5rem;">Kaku with multiple tabs and split panels</figcaption>
+<figure class="pc-shot">
+  <img src="resources/kaku-tabs-and-panels.png" />
+  <figcaption>Kaku with multiple tabs and split panels</figcaption>
 </figure>
 
 The screenshot above shows two tabs, Obsidian and GitHub, with three panels open inside the Obsidian tab.

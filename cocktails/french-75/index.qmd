@@ -7,10 +7,6 @@ categories: [金酒, 气泡]
 description: "金酒、柠檬汁与糖浆摇匀后注入香槟的经典气泡鸡尾酒。清冽爽利、气泡绵密，名字来自一战的 75 毫米速射炮——后劲也确实够猛。"
 ---
 
-```{=html}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.2.5/index.min.css">
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-```
 
 {{< include html/hero.qmd >}}
 
@@ -38,8 +34,4 @@ description: "金酒、柠檬汁与糖浆摇匀后注入香槟的经典气泡鸡
 
 {{< include html/faq.qmd >}}
 
-```{=html}
-<script>
-  if (typeof lucide !== 'undefined') lucide.createIcons();
-</script>
-```
+

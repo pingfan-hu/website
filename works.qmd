@@ -75,7 +75,7 @@ cite_btn <- function(reference) {
     class = "work-btn work-cite",
     type = "button",
     `data-cite` = gsub("*", "", reference, fixed = TRUE),
-    tags$i(class = "bi bi-quote"),
+    tags$span(class = "glyph glyph-quote"),
     tags$span("Cite")
   )
 }

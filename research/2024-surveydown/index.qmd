@@ -16,10 +16,10 @@ description: "An open-source survey platform using {{< var rnolink >}}, Quarto, 
 <a href='https://surveydown.org'><img src='resources/surveydown.png' align="right" style="height:139px;"/></a>
 
 <div class="intro-links">
-  <a href="https://surveydown.org" class="intro-btn" target="_blank"><i class="bi bi-browser-safari"></i> Website</a>
-  <a href="https://github.com/surveydown-dev/surveydown" class="intro-btn" target="_blank"><i class="bi bi-github"></i> GitHub</a>
-  <a href="https://ospo.gwu.edu/2024-student-open-source-award-winners" class="intro-btn" target="_blank"><i class="bi bi-award"></i> Award</a>
-  <a href="https://engineering.gwu.edu/building-platform-make-survey-research-more-reproducible" class="intro-btn" target="_blank"><i class="bi bi-newspaper"></i> Spotlight</a>
+  <a href="https://surveydown.org" class="intro-btn" target="_blank"><span class="glyph glyph-browser"></span> Website</a>
+  <a href="https://github.com/surveydown-dev/surveydown" class="intro-btn" target="_blank"><span class="glyph glyph-github"></span> GitHub</a>
+  <a href="https://ospo.gwu.edu/2024-student-open-source-award-winners" class="intro-btn" target="_blank"><span class="glyph glyph-award"></span> Award</a>
+  <a href="https://engineering.gwu.edu/building-platform-make-survey-research-more-reproducible" class="intro-btn" target="_blank"><span class="glyph glyph-news"></span> Spotlight</a>
   <a href="https://surveydown-dev.r-universe.dev/surveydown" class="intro-btn" target="_blank"><span class="glyph glyph-r" role="img" aria-label="R"></span> R-univ</a>
 </div>
 
@@ -31,13 +31,13 @@ description: "An open-source survey platform using {{< var rnolink >}}, Quarto, 
 
 Presentation of `surveydown` in [Quant UX Con 2025](https://www.quantuxa.org/quant-ux-con/quant-ux-con-2025):
 
-<iframe src="https://pingfan-hu.github.io/2025-quant-ux-con-surveydown" width="100%" height="500px" style="border:2px solid #5654A2;"></iframe>
+<iframe src="https://pingfan-hu.github.io/2025-quant-ux-con-surveydown" width="100%" height="500px" class="pc-frame"></iframe>
 
 ## Video
 
 Intro video of `surveydown` by my advisor, professor [John Helveston](https://www.jhelvy.com), in [posit::conf 2025](https://posit.co/conference/):
 
-::: {style="width:100%; text-align:center; border:2px solid #5654A2;"}
+::: {.pc-frame}
 {{< video https://www.youtube.com/watch?v=VwoeFKNvN5k >}}
 :::
 

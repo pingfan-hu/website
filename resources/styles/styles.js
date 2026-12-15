@@ -337,18 +337,18 @@
     }
 
     btns.forEach(function (btn) {
-      var label = btn.querySelector('span');
-      var icon = btn.querySelector('i');
+      var label = btn.querySelector('span:not(.glyph)');
+      var icon = btn.querySelector('.glyph');
       btn.addEventListener('click', function () {
         var text = btn.getAttribute('data-cite');
         var confirm = function () {
           btn.classList.add('is-copied');
           if (label) label.textContent = 'Copied';
-          if (icon) icon.className = 'bi bi-check-lg';
+          if (icon) icon.className = 'glyph glyph-check';
           setTimeout(function () {
             btn.classList.remove('is-copied');
             if (label) label.textContent = 'Cite';
-            if (icon) icon.className = 'bi bi-quote';
+            if (icon) icon.className = 'glyph glyph-quote';
           }, 1600);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -691,17 +691,12 @@ var ASC_SECTIONS = /^\/(recipes|cocktails)\//;
     return isSeconds ? value : value * 60;
   }
 
-  // Inline lucide-style icons (the page's lucide.createIcons() has already run
-  // by the time this panel is built, so injected <i data-lucide> wouldn't render).
-  function svgIcon(inner) {
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" ' +
-      'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
-      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
-  }
-  var ICON_PLAY = svgIcon('<polygon points="6 3 20 12 6 21 6 3"></polygon>');
-  var ICON_PAUSE = svgIcon('<rect x="14" y="3" width="4" height="18" rx="1"></rect><rect x="6" y="3" width="4" height="18" rx="1"></rect>');
-  var ICON_RESET = svgIcon('<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path>');
-  var ICON_TIMER = svgIcon('<line x1="10" x2="14" y1="2" y2="2"></line><line x1="12" x2="15" y1="14" y2="11"></line><circle cx="12" cy="14" r="8"></circle>');
+  // The timer's icons are the site's glyphs (Tabler, in the $glyphs map).
+  function glyph(name) { return '<span class="glyph glyph-' + name + '" aria-hidden="true"></span>'; }
+  var ICON_PLAY = glyph('player-play');
+  var ICON_PAUSE = glyph('player-pause');
+  var ICON_RESET = glyph('refresh');
+  var ICON_TIMER = glyph('stopwatch');
 
   function format(totalSeconds) {
     var s = Math.max(0, Math.round(totalSeconds));
