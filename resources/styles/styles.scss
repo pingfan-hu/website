@@ -29,6 +29,13 @@ $border-radius-sm: 5px !default;
 // wash, the frame, the light shade on the frame) are all drawn from it. A
 // colour that is not a token is a mistake.
 
+// The numbers a motion runs on: a fade, a shift or a turn moves its number, which opacity or transform reads, so a state restyles that one element and the browser makes no layer for it. A state sets the number, never the property.
+@property --fade { syntax: "<number>"; inherits: false; initial-value: 1; }
+// A press is a small scale read from this number (`scale: var(--press)`), so it draws the control again and lifts nothing into a layer.
+@property --press { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --shift { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
 :root {
   --page: #F8F7F0;
   --ink: #2A2920;
@@ -664,7 +671,8 @@ body.quarto-dark pre > code.sourceCode > span::before {
   line-height: 1.3;
   text-decoration: none;
   transition: background 160ms var(--ease), border-color 160ms var(--ease),
-              color 160ms var(--ease), transform 120ms var(--ease);
+              color 160ms var(--ease), --press 120ms var(--ease);
+  scale: var(--press);
 
   &:hover, &:focus-visible {
     background: var(--wash);
@@ -672,7 +680,7 @@ body.quarto-dark pre > code.sourceCode > span::before {
     color: var(--accent);
     text-decoration: none;
   }
-  &:active { transform: scale(0.96); background: var(--panel-2); }
+  &:active { --press: 0.96; background: var(--panel-2); }
 
   i, .bi { font-size: 1em; line-height: 1; flex-shrink: 0; font-style: normal; }
   // A glyph takes a text line's height, so a pill holding only a glyph
@@ -759,16 +767,17 @@ body.quarto-dark pre > code.sourceCode > span::before {
   font-family: var(--font-ui);
   font-size: 0.85em;
   text-decoration: none;
-  transition: border-color 160ms var(--ease), transform 120ms var(--ease);
+  transition: border-color 160ms var(--ease), --press 120ms var(--ease);
+  scale: var(--press);
 
   &:hover {
     color: var(--accent);
     text-decoration: none;
     border-color: var(--accent);
 
-    .featured-ribbon-arrow { transform: translate(3px, -0.051em); }
+    .featured-ribbon-arrow { --shift: 3px; }
   }
-  &:active { transform: scale(0.992); }
+  &:active { --press: 0.992; }
 }
 
 // The body mixes fonts and sizes, so no shared baseline looks right:
@@ -834,8 +843,8 @@ body.quarto-dark pre > code.sourceCode > span::before {
 .featured-ribbon-arrow {
   flex-shrink: 0;
   line-height: 1;
-  transform: translateY(-0.051em);
-  transition: transform 160ms var(--ease);
+  transform: translate(var(--shift), -0.051em);
+  transition: --shift 160ms var(--ease);
 }
 
 @media (max-width: 520px) {
@@ -1139,7 +1148,8 @@ body.quarto-dark {
   text-decoration: none;
   color: var(--page);
   background: linear-gradient(90deg, var(--frame) 0%, var(--accent-active) 60%, var(--accent) 100%);
-  transition: border-color 160ms var(--ease), transform 120ms var(--ease);
+  transition: border-color 160ms var(--ease), --press 120ms var(--ease);
+  scale: var(--press);
 
   // The rim brightens to the accent's light shade under the pointer; a press
   // is a small scale. No lift, no glow.
@@ -1150,7 +1160,7 @@ body.quarto-dark {
   }
   &:active {
     border-color: var(--accent-on-frame);
-    transform: scale(0.992);
+    --press: 0.992;
   }
   &:hover .pantry-feature-cta { gap: 12px; background: rgba(248, 247, 240, 0.28); }
 }
@@ -1593,11 +1603,15 @@ body.quarto-dark {
 // `.step-time` pills become clickable to launch a floating countdown.
 // JS (styles.js) adds `.timer-enabled` only when a duration can be parsed.
 
+// The back-to-timer button's size and the bar's share left run on numbers too, beside --fade and --shift.
+@property --grow { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --progress { syntax: "<number>"; inherits: false; initial-value: 1; }
+
 .step-time.timer-enabled {
   cursor: pointer;
   border: 1px solid var(--border);
   transition: background 160ms var(--ease), color 160ms var(--ease),
-    border-color 160ms var(--ease), transform 120ms var(--ease);
+    border-color 160ms var(--ease);
 
   &:hover,
   &:focus-visible {
@@ -1606,7 +1620,8 @@ body.quarto-dark {
     border-color: var(--accent);
   }
   &:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  &:active { transform: scale(0.97); }
+  // A press is a color.
+  &:active { background: var(--accent-active); border-color: var(--accent-active); }
 }
 
 .step-time.is-timing { background: var(--accent); color: var(--on-accent); }
@@ -1715,25 +1730,27 @@ body.quarto-dark {
   box-shadow: var(--shadow-float); // it floats, so it is the one thing with a shadow
   cursor: pointer;
 
-  // Hidden by default; fades + lifts in when active. `visibility` is delayed off
-  // so the fade-out can play before the button stops catching pointer events.
-  opacity: 0;
+  // Hidden by default; fades, lifts and grows in when active, on its numbers. `visibility` is delayed off so the fade-out can play before the button stops catching pointer events.
+  --fade: 0;
+  --shift: 8px;
+  --grow: 0.9;
+  opacity: var(--fade);
   visibility: hidden;
-  transform: translateY(8px) scale(0.9);
-  transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease,
-    border-color 0.2s ease, visibility 0s linear 0.25s;
+  transform: translateY(var(--shift)) scale(var(--grow));
+  transition: --fade 0.25s ease, --shift 0.25s ease, --grow 0.25s ease,
+    background 0.2s ease, border-color 0.2s ease, visibility 0s linear 0.25s;
 
   &:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-  &:active { transform: translateY(0) scale(0.96); }
+  &:active { background: var(--accent-active); border-color: var(--accent-active); }
 
   svg { width: 22px; height: 22px; }
 }
 .recipe-timer-jump.is-visible {
-  opacity: 1;
+  --fade: 1;
+  --shift: 0px;
+  --grow: 1;
   visibility: visible;
-  transform: translateY(0) scale(1);
-  transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease,
-    border-color 0.2s ease;
+  transition-delay: 0s;
 }
 @media (prefers-reduced-motion: reduce) {
   .recipe-timer-jump { transition: background 0.2s ease, border-color 0.2s ease; }
@@ -1778,12 +1795,13 @@ body.quarto-dark {
   font-variant-numeric: tabular-nums;
 }
 
+// Done: the digits turn red and blink by their color a few times while the beep sounds, then stay red.
 .recipe-timer.is-done .recipe-timer-display {
   color: #c0392b;
-  animation: rt-flash 0.8s steps(1) infinite;
+  animation: rt-flash 0.8s steps(1) 4;
 }
 
-@keyframes rt-flash { 50% { opacity: 0.25; } }
+@keyframes rt-flash { 50% { color: color-mix(in srgb, #c0392b 25%, var(--panel)); } }
 
 .recipe-timer-controls {
   display: flex;
@@ -1828,17 +1846,41 @@ body.quarto-dark {
   &:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 
+// The fill and the thumb are one group that dims as one (`.recipe-timer-progress`). Both are the track's full width and slide left by the share of time used: JS writes `--progress` (1 full, 0 done) on each at a tick, and the slide runs on that number, so a tick moves two small boxes and lays out nothing. The fill sits in a clip (`.recipe-timer-bar`) so its slid-out part is hidden; the thumb stays outside it, since it stands past the track's edges.
+.recipe-timer-progress {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: var(--fade);
+  transition: --fade 0.2s ease;
+}
+
+.recipe-timer-bar {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.recipe-timer-fill,
+.recipe-timer-thumb {
+  transform: translateX(calc((var(--progress) - 1) * 100%));
+  transition: --progress 0.25s linear;
+}
+
 .recipe-timer-fill {
-  position: relative;
   width: 100%;
   height: 100%;
   border-radius: inherit;
   background: var(--accent);
-  transition: width 0.25s linear, opacity 0.2s ease;
 }
 
 // Draggable thumb at the leading edge of the fill.
-.recipe-timer-fill::after {
+.recipe-timer-thumb {
+  position: absolute;
+  inset: 0;
+}
+.recipe-timer-thumb::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -1852,13 +1894,11 @@ body.quarto-dark {
 }
 
 // Paused (and not yet started): bar freezes and dims to read as inactive.
-.recipe-timer:not(.is-running) .recipe-timer-fill { opacity: 0.35; }
+.recipe-timer:not(.is-running) .recipe-timer-progress { --fade: 0.35; }
 
 // While scrubbing: snap to the pointer instantly and stay fully visible.
-.recipe-timer.is-scrubbing .recipe-timer-fill {
-  opacity: 1;
-  transition: opacity 0.2s ease;
-}
+.recipe-timer.is-scrubbing .recipe-timer-progress { --fade: 1; }
+.recipe-timer.is-scrubbing :is(.recipe-timer-fill, .recipe-timer-thumb) { transition: none; }
 
 // While a drag is in progress, suppress text selection across the whole page so
 // dragging past the panel edge doesn't highlight the recipe content underneath.
@@ -1999,7 +2039,6 @@ html.rt-scrubbing * {
   font-family: 'Maple Mono', monospace;
   font-size: 1.15em;
   color: var(--muted);
-  transition: transform 0.2s ease;
 }
 
 .recipe-faq details[open] summary::after {
@@ -2033,10 +2072,11 @@ html.rt-scrubbing * {
   padding: 1.25rem 1.5rem;
   margin-bottom: 1rem;
   background: var(--panel);
-  transition: border-color 160ms var(--ease), transform 120ms var(--ease);
+  transition: border-color 160ms var(--ease), --press 120ms var(--ease);
+  scale: var(--press);
 
   &:hover { border-color: var(--card-key, var(--accent)) !important; }
-  &:active { border-color: var(--card-key, var(--accent-active)) !important; transform: scale(0.992); }
+  &:active { border-color: var(--card-key, var(--accent-active)) !important; --press: 0.992; }
 
   .listing-title { font-size: 1.125rem; font-weight: 600; }
   .listing-title a { color: var(--ink); text-decoration: none; }
@@ -2270,10 +2310,11 @@ body.quarto-dark .emaki-banner {
 // The grid card of a listing (research, recipes, cocktails) is a link: the
 // same hover and press as a blog card.
 .quarto-grid-item {
-  transition: border-color 160ms var(--ease), transform 120ms var(--ease);
+  transition: border-color 160ms var(--ease), --press 120ms var(--ease);
+  scale: var(--press);
 
   &:hover { border-color: var(--card-key, var(--accent)) !important; }
-  &:active { border-color: var(--card-key, var(--accent-active)) !important; transform: scale(0.992); }
+  &:active { border-color: var(--card-key, var(--accent-active)) !important; --press: 0.992; }
 
   // The body's padding alone sets the title off the banner; the heading's
   // own top margin would double it.
@@ -2402,12 +2443,13 @@ $pres-filter-gap: 0px;
   position: relative;
   z-index: 1; // content rides above the glider
   transition: background 0.14s ease, border-color 0.14s ease,
-              color 0.14s ease, transform 0.08s ease;
+              color 0.14s ease, --press 0.08s ease;
+  scale: var(--press);
 
   i { font-size: 1rem; color: var(--pa); flex-shrink: 0; }
 
   &:hover { background: var(--pa-bg); color: var(--pa); text-decoration: none; }
-  &:active { transform: scale(0.97); }
+  &:active { --press: 0.97; }
   &:focus-visible { outline: 2px solid var(--pa); outline-offset: 2px; }
 
   // The glider (below) supplies the active highlight surface — the button
@@ -2650,10 +2692,11 @@ $pres-filter-gap: 0px;
   border: 1px solid color-mix(in srgb, var(--pa-bd) 40%, var(--border));
   border-radius: 12px;
   background: color-mix(in srgb, var(--pa-bg) 35%, var(--panel));
-  transition: border-color 160ms var(--ease), transform 120ms var(--ease);
+  transition: border-color 160ms var(--ease), --press 120ms var(--ease);
+  scale: var(--press);
 
   &:hover { border-color: var(--pa); }
-  &:active { transform: scale(0.992); }
+  &:active { --press: 0.992; }
   &:has(.work-link:focus-visible) { outline: 2px solid var(--pa); outline-offset: 2px; }
 }
 
@@ -3047,7 +3090,7 @@ $profile-glyph: 20px;  // a profile's mark, in the capsule and on the homepage
   background: var(--w-bg) !important;
   border: 1px solid var(--w-border) !important;
   border-radius: 8px !important;
-  opacity: 1;
+  --fade: 1;  // full, through the number the frame links fade by
   transition: background 160ms var(--ease), border-color 160ms var(--ease);
   &:hover, &:focus-visible { background: var(--w-bg-hover) !important; border-color: var(--w-border-hover) !important; }
 }
@@ -3113,11 +3156,12 @@ $navbar-h: 56px;
 .quarto-navbar-tools > .quarto-color-scheme-toggle {
   text-decoration: none;
   border-radius: 6px;
-  opacity: 0.78;
-  transition: opacity 160ms var(--ease), background-color 160ms var(--ease);
+  --fade: 0.78;
+  opacity: var(--fade);
+  transition: --fade 160ms var(--ease), background-color 160ms var(--ease);
 
-  &:hover, &:focus-visible { opacity: 1; text-decoration: none; }
-  &.active { opacity: 1; }
+  &:hover, &:focus-visible { --fade: 1; text-decoration: none; }
+  &.active { --fade: 1; }
   &:active { background-color: var(--w-bg); }
 }
 
@@ -3194,16 +3238,18 @@ $tool-glyphs: (
   // @starting-style entry state below. Browsers without support just get the
   // old instant toggle. Navbar dropdowns are statically positioned (no Popper
   // inline transform), so animating transform here is safe.
-  opacity: 0;
-  transform: translate(var(--menu-x), -6px);
+  --fade: 0;
+  --shift: -6px;
+  opacity: var(--fade);
+  transform: translate(var(--menu-x), var(--shift));
   transition:
-    opacity 240ms var(--ease),
-    transform 240ms var(--ease),
+    --fade 240ms var(--ease),
+    --shift 240ms var(--ease),
     display 240ms allow-discrete;
 
   &.show {
-    opacity: 1;
-    transform: translate(var(--menu-x), 0);
+    --fade: 1;
+    --shift: 0px;
   }
 }
 
@@ -3217,14 +3263,14 @@ $tool-glyphs: (
 
 @starting-style {
   .navbar ul.dropdown-menu.show {
-    opacity: 0;
-    transform: translate(var(--menu-x), -6px);
+    --fade: 0;
+    --shift: -6px;
   }
 }
 
 // Roll the toggle's caret while the menu is open, matching the menu timing.
-.navbar .dropdown-toggle::after { transition: transform 240ms var(--ease); }
-.navbar .dropdown-toggle[aria-expanded="true"]::after { transform: rotate(180deg); }
+.navbar .dropdown-toggle::after { transform: rotate(var(--turn)); transition: --turn 240ms var(--ease); }
+.navbar .dropdown-toggle[aria-expanded="true"]::after { --turn: 180deg; }
 
 @media (prefers-reduced-motion: reduce) {
   .navbar ul.dropdown-menu,
@@ -3325,7 +3371,7 @@ $tool-glyphs: (
       position: relative;
       width: 32px;
       margin: 0;
-      opacity: 1;
+      --fade: 1;
       border-radius: 0;
       background: var(--w-bg);
       border-block: 1px solid var(--w-border);
@@ -3333,22 +3379,23 @@ $tool-glyphs: (
       &:first-child { padding-left: 2px !important; width: 34px; border-left: 1px solid var(--w-border); border-radius: 8px 0 0 8px; }
       &:nth-child(5) { padding-right: 2px !important; width: 34px; border-right: 1px solid var(--w-border); border-radius: 0 8px 8px 0; }
 
-      .bi { opacity: 0.78; transition: opacity 160ms var(--ease); }
+      .bi { --fade: 0.78; opacity: var(--fade); transition: --fade 160ms var(--ease); }
       &::after {
         content: "";
         position: absolute;
         inset: 2px;
         border-radius: 6px;
         background: var(--w-bg-hover);
-        opacity: 0;
-        transition: opacity 160ms var(--ease);
+        --fade: 0;
+        opacity: var(--fade);
+        transition: --fade 160ms var(--ease);
       }
       &:first-child::after { left: 4px; }
       &:nth-child(5)::after { right: 4px; }
       &:hover, &:focus-visible, &:active {
         background: var(--w-bg);
-        .bi { opacity: 1; }
-        &::after { opacity: 1; }
+        .bi { --fade: 1; }
+        &::after { --fade: 1; }
       }
     }
   }
@@ -3844,10 +3891,11 @@ $masthead-h: 720;
   border-radius: u(8);
   color: var(--muted);
   font-size: u(24);
-  transition: color 160ms var(--ease), background 160ms var(--ease), transform 120ms var(--ease);
+  transition: color 160ms var(--ease), background 160ms var(--ease), --press 120ms var(--ease);
+  scale: var(--press);
 
   &:hover, &:focus-visible { color: var(--accent); background: var(--wash); }
-  &:active { transform: scale(0.96); }
+  &:active { --press: 0.96; }
 }
 
 .masthead-photo {
@@ -3880,10 +3928,11 @@ $masthead-h: 720;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: $border-radius-lg;
-  transition: border-color 160ms var(--ease), transform 120ms var(--ease);
+  transition: border-color 160ms var(--ease), --press 120ms var(--ease);
+  scale: var(--press);
 
   &:hover, &:has(.masthead-title:focus-visible) { border-color: var(--accent); }
-  &:active { border-color: var(--accent-active); transform: scale(0.992); }
+  &:active { border-color: var(--accent-active); --press: 0.992; }
 }
 
 .masthead-kind { color: var(--accent); }
@@ -3926,9 +3975,10 @@ $masthead-h: 720;
   display: flex;
   flex-direction: column;
   container-type: inline-size;
-  transition: transform 120ms var(--ease);
+  transition: --press 120ms var(--ease);
+  scale: var(--press);
 
-  &:active { transform: scale(0.992); }
+  &:active { --press: 0.992; }
 
   .masthead-item {
     flex: 1;
@@ -4138,8 +4188,8 @@ $masthead-h: 720;
     // the pill is the row's only item, so the row is exactly its height
     p { margin: 0; display: flex; }
     a { @include pill; }
-    a::after { @include glyph(1em); transition: transform 160ms var(--ease); }
-    a:hover::after { transform: translateX(2px); }
+    a::after { @include glyph(1em); transform: translateX(var(--shift)); transition: --shift 160ms var(--ease); }
+    a:hover::after { --shift: 2px; }
   }
   .about-more a { --icon: #{glyph-url("arrow-right")}; }
 
@@ -4344,11 +4394,12 @@ $masthead-h: 720;
 // A press is the pills' small scale, gone when the press is.
 .emk-logo {
   display: block;
-  transition: transform 120ms var(--ease);
+  transition: --press 120ms var(--ease);
+  scale: var(--press);
 
   img { display: block; width: 7.5rem; height: 7.5rem; transition: filter 160ms var(--ease); }
   &:hover img, &:focus-visible img { filter: brightness(0.93) saturate(1.08); }
-  &:active { transform: scale(0.96); }
+  &:active { --press: 0.96; }
 }
 @media (max-width: 767.98px) {
   #title-block-header .quarto-title:has(> .emk-logo) {
@@ -4454,8 +4505,9 @@ $masthead-h: 720;
 @mixin dl-chevron {
   @include glyph(0.9rem);
   --icon: #{glyph-url("chevron-right")};
-  transform: rotate(90deg);
-  transition: transform 240ms var(--ease);
+  --turn: 90deg;
+  transform: rotate(var(--turn));
+  transition: --turn 240ms var(--ease);
 }
 .dl-more {
   display: inline-flex;
@@ -4474,13 +4526,13 @@ $masthead-h: 720;
 
   &::before { @include dl-chevron; }
   &:hover { background: var(--accent); }
-  .dl-open &::before { transform: rotate(-90deg); }
+  .dl-open &::before { --turn: -90deg; }
 }
 // On Linux the pill is the menu: one round pill, its chevron after the word.
 .dl-ask {
   .dl-more { display: none; }
   .dl-main::after { @include dl-chevron; margin-left: auto; }
-  &.dl-open .dl-main::after { transform: rotate(-90deg); }
+  &.dl-open .dl-main::after { --turn: -90deg; }
 }
 .dl-menu {
   position: absolute;
@@ -4492,14 +4544,16 @@ $masthead-h: 720;
   border: 1px solid var(--pop-border);
   border-radius: 12px;
   box-shadow: var(--shadow-float);
-  opacity: 0;
+  --fade: 0;
+  --shift: -6px;
+  opacity: var(--fade);
   visibility: hidden;
-  transform: translateY(-6px);
-  transition: opacity 240ms var(--ease), transform 240ms var(--ease), visibility 0s linear 240ms;
+  transform: translateY(var(--shift));
+  transition: --fade 240ms var(--ease), --shift 240ms var(--ease), visibility 0s linear 240ms;
   z-index: 1000;
   text-align: left;
 
-  .dl-open & { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .dl-open & { --fade: 1; visibility: visible; --shift: 0px; transition-delay: 0s; }
 
   a {
     display: grid;
@@ -4672,7 +4726,7 @@ $emk-pairs: (files: var(--sk-ochre), git: var(--sk-mauve), view: var(--accent), 
   cursor: default;
   outline-offset: 4px;
 
-  svg { width: 100%; max-width: 7.5rem; transition: transform 240ms var(--ease); }
+  svg { width: 100%; max-width: 7.5rem; transform: translateY(var(--shift)); transition: --shift 240ms var(--ease); }
 }
 .emk-swap-lines {
   width: 100%;
@@ -4714,7 +4768,7 @@ $emk-pairs: (files: var(--sk-ochre), git: var(--sk-mauve), view: var(--accent), 
     [data-k]:not([data-k="#{$k}"]) { --k: var(--border-2); }
     .emk-swap-parts [data-k]:not([data-k="#{$k}"]) { color: var(--muted); }
     [data-k="#{$k}"] .wash { fill: color-mix(in oklab, var(--k) 20%, var(--panel)); }
-    .emk-swap-app[data-k="#{$k}"] svg { transform: translateY(-4px); }
+    .emk-swap-app[data-k="#{$k}"] svg { --shift: -4px; }
     .emk-swap-lines [data-k="#{$k}"] { stroke: var(--k); stroke-dasharray: none; }
   }
 }
@@ -5089,6 +5143,161 @@ body.quarto-dark .emk-type img[src$="latex.svg"] { filter: invert(0.85); }
   }
   .sdr-three .sdr-frame { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 0.4rem; padding: 0.6rem; }
   .sdr-ver { font-size: 0.6875rem; padding: 0.05rem 0.35rem; }
+}
+
+// ---- Agentic Skills Post ----
+// The two link cards of blog/2026-06-24-agentic-skills: the site's pages (`bnp-`) and the workshop slides (`wsl-`). A card's hover is its ground, edge and glow; its press is a ground a step darker.
+
+.bnp-outer,
+.wsl-outer {
+  width: 100%;
+  container-type: inline-size;
+  margin: 1em 0;
+  border: 1.5px solid #5654A2;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.bnp-header,
+.wsl-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #5654A2;
+  padding: 10px 16px;
+}
+.bnp-header { gap: 10px; }
+
+.bnp-header-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: rgba(248, 247, 240, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg { width: 14px; height: 14px; color: #F8F7F0; stroke-width: 1.8; }
+}
+
+.bnp-header-text,
+.wsl-header-cell {
+  font-family: 'Maple Mono', monospace;
+  font-size: 0.85em;
+  font-weight: bold;
+  color: #F8F7F0;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.wsl-header-cell { text-align: center; }
+
+.bnp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 12px;
+  background: #F8F7F0;
+  border-top: 1px solid #D4D3EE;
+}
+
+.wsl-row {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  align-items: stretch;
+  border-top: 1px solid #D4D3EE;
+  background: #F8F7F0;
+}
+
+.wsl-card-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  border-right: 1px solid #D4D3EE;
+  background: #EEEDF8;
+}
+
+.bnp-card,
+.wsl-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 14px;
+  text-align: center;
+  background: #FBFAF6;
+  border: 1px solid #E5E4DC;
+  border-radius: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    background: #F0EFF8;
+    border-color: #C4C3E8;
+    box-shadow: 0 2px 12px rgba(86, 84, 162, 0.16);
+    text-decoration: none;
+  }
+  &:active {
+    background: #E6E5F4;
+    box-shadow: 0 1px 5px rgba(86, 84, 162, 0.14);
+  }
+  &:focus-visible { outline: 2px solid #5654A2; outline-offset: 2px; }
+}
+.wsl-card { width: 100%; padding: 16px 14px; }
+
+.bnp-card-icon,
+.wsl-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #EEEDF8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+
+  svg { width: 20px; height: 20px; color: #5654A2; stroke-width: 1.8; }
+}
+.bnp-card:hover .bnp-card-icon,
+.wsl-card:hover .wsl-card-icon { background: #F8F7F0; }
+
+.bnp-label,
+.wsl-label {
+  font-family: 'Maple Mono', monospace;
+  font-size: 0.85em;
+  font-weight: bold;
+  color: #5654A2;
+  line-height: 1.4;
+}
+.wsl-label { text-align: center; }
+
+.bnp-foot {
+  padding: 11px 16px;
+  border-top: 1px solid #D4D3EE;
+  background: #F8F7F0;
+  text-align: center;
+  font-size: 0.8em;
+  color: #6c757d;
+  line-height: 1.5;
+}
+
+.wsl-desc {
+  display: flex;
+  align-items: center;
+  padding: 14px 20px;
+
+  > div { font-size: 0.95em; color: #564232; line-height: 1.55; }
+  code { white-space: nowrap; }
+}
+
+@container (width < 600px) {
+  .bnp-grid { grid-template-columns: 1fr; }
+  .wsl-row { grid-template-columns: 1fr; }
+  .wsl-card-cell { border-right: none; border-bottom: 1px solid #D4D3EE; }
+  .wsl-desc { padding: 12px 16px; }
 }
 
 // ---- Scroll Animations ----

@@ -788,13 +788,16 @@ var ASC_SECTIONS = /^\/(recipes|cocktails)\//;
           '<button class="recipe-timer-btn rt-reset" type="button" aria-label="重置">' + ICON_RESET + '</button>' +
         '</div>' +
         '<div class="recipe-timer-track" role="slider" tabindex="0" aria-label="调整剩余时间" ' +
-          'aria-valuemin="0" aria-valuenow="0"><div class="recipe-timer-fill"></div></div>' +
+          'aria-valuemin="0" aria-valuenow="0"><div class="recipe-timer-progress">' +
+          '<div class="recipe-timer-bar"><div class="recipe-timer-fill"></div></div>' +
+          '<div class="recipe-timer-thumb"></div></div></div>' +
       '</div></div>';
     document.body.appendChild(panel);
 
     var stepEl = panel.querySelector('.recipe-timer-step');
     var displayEl = panel.querySelector('.recipe-timer-display');
     var fillEl = panel.querySelector('.recipe-timer-fill');
+    var thumbEl = panel.querySelector('.recipe-timer-thumb');
     var trackEl = panel.querySelector('.recipe-timer-track');
     var toggleBtn = panel.querySelector('.rt-toggle');
     var resetBtn = panel.querySelector('.rt-reset');
@@ -838,11 +841,20 @@ var ASC_SECTIONS = /^\/(recipes|cocktails)\//;
       if (nextCard) nextCard.classList.add('is-timing-card');
     }
 
+    // What was last written, so a tick writes only what changed: the digits change once a second, the bar's share a little at each tick.
+    var shown = { text: null, progress: null, now: null };
     function render(seconds) {
-      displayEl.textContent = format(seconds);
-      var pct = state.total > 0 ? Math.max(0, Math.min(100, (seconds / state.total) * 100)) : 0;
-      fillEl.style.width = pct + '%';
-      trackEl.setAttribute('aria-valuenow', Math.round(seconds));
+      var text = format(seconds);
+      if (text !== shown.text) { displayEl.textContent = text; shown.text = text; }
+      var progress = state.total > 0 ? Math.max(0, Math.min(1, seconds / state.total)) : 0;
+      progress = Math.round(progress * 10000) / 10000;
+      if (progress !== shown.progress) {
+        fillEl.style.setProperty('--progress', progress);
+        thumbEl.style.setProperty('--progress', progress);
+        shown.progress = progress;
+      }
+      var now = Math.round(seconds);
+      if (now !== shown.now) { trackEl.setAttribute('aria-valuenow', now); shown.now = now; }
     }
 
     function finish() {
@@ -857,10 +869,11 @@ var ASC_SECTIONS = /^\/(recipes|cocktails)\//;
       beep(3);
     }
 
+    // The tick keeps time while the drawer is off screen, to beep at zero, and draws only while it can be seen.
     function loop() {
       var left = (state.endTime - Date.now()) / 1000;
       if (left <= 0) { finish(); return; }
-      render(left);
+      if (panelVisible) render(left);
     }
 
     function start(seconds) {
@@ -1098,7 +1111,9 @@ var ASC_SECTIONS = /^\/(recipes|cocktails)\//;
     // element itself, so this keeps working across cards.
     if (window.IntersectionObserver) {
       var jumpObs = new IntersectionObserver(function (entries) {
+        var was = panelVisible;
         panelVisible = entries[entries.length - 1].isIntersecting;
+        if (panelVisible && !was && state.running) render(liveRemaining());
         updateJumpBtn();
       }, { threshold: 0 });
       jumpObs.observe(panel);

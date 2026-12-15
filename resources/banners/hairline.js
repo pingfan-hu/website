@@ -129,11 +129,11 @@
     // What moves by itself while the pointer is over the image (`.on`): a
     // caret blinks, a voice's bars rise and fall, a session's steps come one
     // by one, a mark turns, bars grow, cards come out, sparks twinkle.
-    "@keyframes hl-blink{50%{opacity:0}}@keyframes hl-wave{from{transform:scaleY(.3)}to{transform:scaleY(1)}}",
-    "@keyframes hl-ring{0%{opacity:0;transform:scale(.82)}35%{opacity:1}100%{opacity:0;transform:scale(1.2)}}",
-    "@keyframes hl-turn{to{transform:rotate(360deg)}}@keyframes hl-step{0%{opacity:0}7%,90%{opacity:1}100%{opacity:0}}",
-    "@keyframes hl-grow{from{transform:scaleY(.15)}}@keyframes hl-pop{from{opacity:0;transform:translateX(-22px)}}",
-    "@keyframes hl-twinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.08)}}",
+    "@keyframes hl-blink{50%{--hl-o:0}}@keyframes hl-wave{from{--hl-sy:.3}to{--hl-sy:1}}",
+    "@keyframes hl-ring{0%{--hl-o:0;--hl-sx:.82;--hl-sy:.82}35%{--hl-o:1}100%{--hl-o:0;--hl-sx:1.2;--hl-sy:1.2}}",
+    "@keyframes hl-turn{to{--hl-r:360deg}}@keyframes hl-step{0%{--hl-o:0}7%,90%{--hl-o:1}100%{--hl-o:0}}",
+    "@keyframes hl-grow{from{--hl-sy:.15}}@keyframes hl-pop{from{--hl-o:0;--hl-tx:-22px}}",
+    "@keyframes hl-twinkle{from{--hl-o:.25;--hl-sx:.7;--hl-sy:.7}to{--hl-o:1;--hl-sx:1.08;--hl-sy:1.08}}",
     // A flagged cell or a row being written fades in and out; a survey's
     // answer moves from choice to choice and its progress bar advances;
     // a link that carries something (`flow`) runs toward its end.
@@ -143,22 +143,27 @@
     // A cable carries its current to the car (`flow rev`), a charger's bolt
     // and a night's stars flicker, and the hour moves along a day's load
     // (`run`).
-    "@keyframes hl-draw{from{stroke-dashoffset:1}}@keyframes hl-appear{from{opacity:0}}@keyframes hl-flow-r{to{stroke-dashoffset:24}}@keyframes hl-run{from{offset-distance:0%}to{offset-distance:100%}}",
+    "@keyframes hl-draw{from{stroke-dashoffset:1}}@keyframes hl-appear{from{--hl-o:0}}@keyframes hl-flow-r{to{stroke-dashoffset:24}}@keyframes hl-run{from{--hl-d:0%}to{--hl-d:100%}}",
     ".hl.on .flow.rev{animation-name:hl-flow-r}.hl .run{opacity:0;offset-rotate:0deg}.hl.on .run{opacity:1;animation:hl-run 5s linear infinite}",
     ".hl.on .dr{stroke-dasharray:1;animation:hl-draw 1s cubic-bezier(.45,0,.2,1) backwards}.hl.on .ap{animation:hl-appear .2s ease-out backwards}",
-    "@keyframes hl-fade{from{opacity:.2}}@keyframes hl-pick{0%,30%{opacity:1}36%,100%{opacity:0}}@keyframes hl-pick2{0%,46%{opacity:1}52%,100%{opacity:0}}@keyframes hl-flow{to{stroke-dashoffset:-24}}@keyframes hl-adv{to{transform:scaleX(1.8)}}",
+    "@keyframes hl-fade{from{--hl-o:.2}}@keyframes hl-pick{0%,30%{--hl-o:1}36%,100%{--hl-o:0}}@keyframes hl-pick2{0%,46%{--hl-o:1}52%,100%{--hl-o:0}}@keyframes hl-flow{to{stroke-dashoffset:-24}}@keyframes hl-adv{to{--hl-sx:1.8}}",
     ".hl.on .fl{animation:hl-fade .8s ease-in-out infinite alternate}.hl .pk{opacity:0}.hl .pk.now{opacity:1}.hl.on .pk{animation:hl-pick 3.6s infinite}",
     ".hl.on .flow{stroke-dasharray:12 12;animation:hl-flow .7s linear infinite}.hl .adv{transform-box:fill-box;transform-origin:left center}.hl.on .adv{animation:hl-adv 3.6s ease-in-out infinite alternate}",
     ".hl.lg .t-btn{font-size:" + MIN + "px}.hl .t-set{" + WORDS + "font-size:58px;fill:var(--ink);letter-spacing:-.5px}",
     ".hl .in-pane{stroke:color-mix(in oklab,var(--k) 9%,var(--panel))}.hl .in-sil{stroke:var(--panel)}",
     ".hl .wv,.hl .ring,.hl .turn,.hl .gr,.hl .grx,.hl .tw{transform-box:fill-box;transform-origin:center}.hl .gr{transform-origin:center bottom}.hl .grx{transform-origin:left center}.hl .ring{opacity:0}",
-    "@keyframes hl-growx{from{transform:scaleX(.15)}}.hl.on .grx{animation:hl-growx .7s cubic-bezier(.2,.8,.2,1) backwards}",
+    "@keyframes hl-growx{from{--hl-sx:.15}}.hl.on .grx{animation:hl-growx .7s cubic-bezier(.2,.8,.2,1) backwards}",
     ".hl.on .caret{animation:hl-blink 1s steps(1) infinite}.hl.on .wv{animation:hl-wave .7s ease-in-out infinite alternate}",
     ".hl.on .ring{animation:hl-ring 1.5s ease-out infinite}.hl.on .turn{animation:hl-turn 1.8s linear infinite}",
     ".hl.on .st{animation:hl-step 3.6s ease-in-out infinite backwards}.hl.on .gr{animation:hl-grow .7s cubic-bezier(.2,.8,.2,1) backwards}",
-    "@keyframes hl-nudge{to{transform:translateX(10px)}}.hl.on .nd{animation:hl-nudge .7s ease-in-out infinite alternate}" +
-    "@keyframes hl-wink{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}.hl .wk{transform-box:fill-box;transform-origin:center}.hl.on .wk{animation:hl-wink 2.8s infinite}" +
-    ".hl.on .pop{animation:hl-pop .5s cubic-bezier(.2,.8,.2,1) backwards}.hl.on .tw{animation:hl-twinkle .9s ease-in-out infinite alternate}"
+    "@keyframes hl-nudge{to{--hl-tx:10px}}.hl.on .nd{animation:hl-nudge .7s ease-in-out infinite alternate}" +
+    "@keyframes hl-wink{0%,90%,100%{--hl-sy:1}95%{--hl-sy:.1}}.hl .wk{transform-box:fill-box;transform-origin:center}.hl.on .wk{animation:hl-wink 2.8s infinite}" +
+    ".hl.on .pop{animation:hl-pop .5s cubic-bezier(.2,.8,.2,1) backwards}.hl.on .tw{animation:hl-twinkle .9s ease-in-out infinite alternate}",
+    // The keyframes move these numbers, and a shape's opacity, transform or place on its path reads them. A keyframe of `opacity` or `transform` itself has the browser lift the whole image into layers while the pointer is over it (up to 60 for one card of a listing) and drop them when it leaves; a number draws again only the shape that reads it. Each number rests at what the shape shows without it.
+    "@property --hl-o{syntax:'<number>';inherits:false;initial-value:1}@property --hl-sx{syntax:'<number>';inherits:false;initial-value:1}@property --hl-sy{syntax:'<number>';inherits:false;initial-value:1}",
+    "@property --hl-r{syntax:'<angle>';inherits:false;initial-value:0deg}@property --hl-tx{syntax:'<length>';inherits:false;initial-value:0px}@property --hl-d{syntax:'<length-percentage>';inherits:false;initial-value:0%}",
+    ".hl.on :is(.caret,.ring,.st,.pop,.tw,.ap,.fl,.pk){opacity:var(--hl-o)}.hl.on :is(.pk,.ring){--hl-o:0}.hl.on .pk.now{--hl-o:1}",
+    ".hl.on :is(.wv,.ring,.turn,.gr,.grx,.pop,.tw,.adv,.nd,.wk){transform:translateX(var(--hl-tx)) rotate(var(--hl-r)) scale(var(--hl-sx),var(--hl-sy))}.hl.on .run{offset-distance:var(--hl-d)}"
   ].join("");
 
   function injectStyle() {
@@ -2044,39 +2049,44 @@
     // `wind` and `lift` are where the pointer is over the image (-1 to 1),
     // `open` how far the image has opened to it (0 to 1), and `swing` the
     // angle, in degrees, of what hangs from a peg.
+    // A write of the value already there still costs the browser a style pass and a repaint, so each frame writes only what differs from the last.
+    var put = function (el, k, v) {
+      var was = el.__hl || (el.__hl = {});
+      if (was[k] !== v) { was[k] = v; el.setAttribute(k, v); }
+    };
     function draw(wind, lift, open, swing) {
       open = open || 0; swing = swing || 0;
       parts.forEach(function (q, i) {
         q.dx = -wind * 32 * q.z; q.dy = -lift * 16 * q.z;
         var g = groups[q.p.id || ""];
-        if (g) g.setAttribute("transform", "translate(" + n1(q.b.x + q.dx) + " " + n1(q.b.y + q.dy) + ")" + (q.p.peg ? " rotate(" + n1(swing * (0.75 + 0.5 * ((i * 0.618) % 1))) + " " + n1(q.b.w / 2) + " -26)" : ""));
+        if (g) put(g, "transform", "translate(" + n1(q.b.x + q.dx) + " " + n1(q.b.y + q.dy) + ")" + (q.p.peg ? " rotate(" + n1(swing * (0.75 + 0.5 * ((i * 0.618) % 1))) + " " + n1(q.b.w / 2) + " -26)" : ""));
       });
       opens.forEach(function (o) {
-        o.el.setAttribute("transform", o.base + (o.r ? " rotate(" + n1(o.r[0] * open) + " " + o.r[1] + " " + o.r[2] + ")" : "") + " translate(" + n1(o.t[0] * open) + " " + n1(o.t[1] * open) + ")");
+        put(o.el, "transform", o.base + (o.r ? " rotate(" + n1(o.r[0] * open) + " " + o.r[1] + " " + o.r[2] + ")" : "") + " translate(" + n1(o.t[0] * open) + " " + n1(o.t[1] * open) + ")");
       });
       links.forEach(function (l) {
         var A = moved(l.a), B = moved(l.b);
         if (l.drop) {
           var pa = layerPoint(l.drop[0], l.drop[1]);
-          l.el.setAttribute("d", "M" + n1(A.x + pa.x) + " " + n1(A.y + pa.y + 10) + "L" + n1(B.x + pa.x) + " " + n1(B.y + pa.y - 10));
+          put(l.el, "d", "M" + n1(A.x + pa.x) + " " + n1(A.y + pa.y + 10) + "L" + n1(B.x + pa.x) + " " + n1(B.y + pa.y - 10));
         } else if (l.cable) {
           // A cable hangs between two figures' ports.
           var u = l.a.anchors.port, v = l.b.anchors.port, x1 = A.x + u[0], y1 = A.y + u[1], x2 = B.x + v[0], y2 = B.y + v[1], sag = 46 + Math.abs(x2 - x1) * 0.25;
-          l.el.setAttribute("d", "M" + n1(x1) + " " + n1(y1) + "C" + n1(x1 + (x2 - x1) * 0.2) + " " + n1(y1 + sag) + " " + n1(x1 + (x2 - x1) * 0.75) + " " + n1(y2 + sag) + " " + n1(x2) + " " + n1(y2));
+          put(l.el, "d", "M" + n1(x1) + " " + n1(y1) + "C" + n1(x1 + (x2 - x1) * 0.2) + " " + n1(y1 + sag) + " " + n1(x1 + (x2 - x1) * 0.75) + " " + n1(y2 + sag) + " " + n1(x2) + " " + n1(y2));
         } else if (l.over) {
           // An arc over what lies between, from the top of one part to the
           // top of the other, `over` above the higher of the two (a page
           // skipped).
           var ox1 = A.x + A.w / 2, oy1 = A.y - 8, ox2 = B.x + B.w / 2, oy2 = B.y - 10, top = Math.min(A.y, B.y) - l.over * 4 / 3;
-          l.el.setAttribute("d", "M" + n1(ox1) + " " + n1(oy1) + "C" + n1(ox1) + " " + n1(top) + " " + n1(ox2) + " " + n1(top) + " " + n1(ox2) + " " + n1(oy2) + arrow(ox2, oy2, "D"));
+          put(l.el, "d", "M" + n1(ox1) + " " + n1(oy1) + "C" + n1(ox1) + " " + n1(top) + " " + n1(ox2) + " " + n1(top) + " " + n1(ox2) + " " + n1(oy2) + arrow(ox2, oy2, "D"));
         } else if (l.dots && l.b.anchors && l.b.anchors[l.to]) {
           // A callout's leader drops from it to the top of what it is about
           // (or to another of its anchors, named after "dots").
           var tp = l.b.anchors[l.to], tx = B.x + tp[0];
-          l.el.setAttribute("d", "M" + n1(Math.min(Math.max(tx, A.x + 24), A.x + A.w - 24)) + " " + n1(A.y + A.h + 4) + "L" + n1(tx) + " " + n1(B.y + tp[1] - 6));
-        } else l.el.setAttribute("d", link(A, B, l.head));
+          put(l.el, "d", "M" + n1(Math.min(Math.max(tx, A.x + 24), A.x + A.w - 24)) + " " + n1(A.y + A.h + 4) + "L" + n1(tx) + " " + n1(B.y + tp[1] - 6));
+        } else put(l.el, "d", link(A, B, l.head));
       });
-      spins.forEach(function (t) { t.el.setAttribute("transform", t.base + " rotate(" + n1(wind * t.k) + ")"); });
+      spins.forEach(function (t) { put(t.el, "transform", t.base + " rotate(" + n1(wind * t.k) + ")"); });
     }
     function moved(q) { return { x: q.b.x + (q.dx || 0), y: q.b.y + (q.dy || 0), w: q.b.w, h: q.b.h, foot: q.b.foot }; }
     draw(0, 0, 0, 0);
@@ -2276,15 +2286,16 @@
       toWind = over ? (e.clientX - b.left) / b.width * 2 - 1 : 0;
       toLift = over ? (e.clientY - b.top) / b.height * 2 - 1 : 0;
       toOpen = e ? 1 : 0;
-      bn.root.classList.toggle("on", !!e);
+      if (bn.root.classList.contains("on") !== !!e) bn.root.classList.toggle("on", !!e);
       if (frame === null) frame = requestAnimationFrame(step);
     }
     if (window.matchMedia("(hover: none), (pointer: coarse)").matches) {
-      var seen = false, ticking = false, started = null;
+      var seen = false, ticking = false, before = null, gone = 0;
       var drift = function (now) {
-        if (!seen) { ticking = false; started = null; return; }
-        if (started === null) started = now;
-        var t = (now - started) / 1000;
+        if (!seen) { ticking = false; before = null; return; }
+        if (before !== null) gone += Math.min(now - before, 100);
+        before = now;
+        var t = gone / 1000;
         bn.draw(0.6 * Math.sin(t / 26 * 2 * Math.PI), 0, 0.5 - 0.5 * Math.cos(t / 9 * 2 * Math.PI), 2.5 * Math.sin(t / 3.1 * 2 * Math.PI));
         requestAnimationFrame(drift);
       };
