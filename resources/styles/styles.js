@@ -1158,3 +1158,14 @@ document.addEventListener('show.bs.tooltip', function (e) {
 document.addEventListener('click', function (e) {
   if (e.target.closest('.code-copy-button')) e.target.closest('.code-copy-button').blur();
 });
+
+// ---- Back to top ----
+// Quarto puts the button in the page's words, fixed to the window; Safari lifts the whole page into a layer with what is fixed there, each time it shows. At the body's end it takes only its own few layers.
+(function () {
+  var button = document.getElementById('quarto-back-to-top');
+  if (!button) return;
+  if (button.parentNode !== document.body) document.body.appendChild(button);
+  // Its arrow is the site's glyph, as every icon on the page is.
+  var arrow = button.querySelector('.bi');
+  if (arrow) { var g = document.createElement('span'); g.className = 'glyph glyph-arrow-up'; arrow.replaceWith(g); }
+})();

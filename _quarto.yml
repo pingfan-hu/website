@@ -24,7 +24,7 @@ website:
   description: Pingfan Hu - Systems Engineering Ph.D. in data science, transportation systems, open-source software, and agentic AI workflows.
   site-url: https://pingfan.org
   repo-url: https://github.com/pingfan-hu/website
-  back-to-top-navigation: false
+  back-to-top-navigation: true
   twitter-card: true
   open-graph:
     locale: en_US
