@@ -3613,7 +3613,7 @@ body { padding-bottom: $footer-h; }
 footer.footer .nav-footer { padding: 0 !important; }
 
 // ---- Back to top ----
-// Quarto's button, shown while the reader scrolls up, as emaki.lol has it: a small pill on the page's own panel and hairline, in the muted ink, over the fixed footer. `styles.js` moves it to the body's end: inside the page's words, Safari lifted the whole page into a layer with it each time it showed.
+// Quarto's button, shown while the reader scrolls up or reaches the foot, as emaki.lol has it: a small pill on the page's own panel and hairline, in the muted ink, over the fixed footer. `styles.js` moves it to the body's end: inside the page's words, Safari lifted the whole page into a layer with it each time it showed. Its `display` is Quarto's alone (none in its sheet, then inline-block or none from its script as the page scrolls): a `display` set here showed it on a page just opened.
 #quarto-back-to-top {
   bottom: calc(#{$footer-h} + 1rem) !important;
   box-shadow: var(--shadow-float) !important;
@@ -3622,13 +3622,17 @@ footer.footer .nav-footer { padding: 0 !important; }
   color: var(--muted);
   background: var(--panel);
   border: 1px solid var(--border);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
   border-radius: 999px;
   transition: color 160ms var(--ease), border-color 160ms var(--ease);
 
+  .glyph { vertical-align: -0.125em; }
+
   &:hover { color: var(--ink); border-color: var(--muted); }
+}
+// Quarto centers it on the window; it is held to main's middle instead (anchor positioning), so on a page with a sidebar it stands under the words, as surveydown.org has it.
+@supports (anchor-name: --main) {
+  main.content { anchor-name: --main; }
+  #quarto-back-to-top { position-anchor: --main; left: anchor(center); }
 }
 
 // ---- Hide page descriptions (kept in metadata for SEO) ----
