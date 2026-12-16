@@ -5,6 +5,7 @@ open-graph:
   image: resources/banners/page-home.png
 toc: false
 page-layout: full
+back-to-top-navigation: false
 ---
 
 ```{=html}
