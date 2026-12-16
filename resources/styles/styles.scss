@@ -243,13 +243,14 @@ blockquote {
 }
 
 // The content comes in over a moment on each page.
+// The fill is `backwards` alone: a fade that fills forwards stays on the page once it ends, and Safari keeps the whole page a layer for it until the first hover drops it, which redraws the page and blinks its buttons.
 @keyframes page-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  #quarto-content { animation: page-in 400ms var(--ease) both; }
+  #quarto-content { animation: page-in 400ms var(--ease) backwards; }
 }
 
 // Everything that is a control or a label rather than a sentence is set in
@@ -3382,8 +3383,9 @@ $tool-glyphs: (
       background: var(--w-bg);
       border-block: 1px solid var(--w-border);
 
-      &:first-child { padding-left: 2px !important; width: 34px; border-left: 1px solid var(--w-border); border-radius: 8px 0 0 8px; }
-      &:nth-child(5) { padding-right: 2px !important; width: 34px; border-right: 1px solid var(--w-border); border-radius: 0 8px 8px 0; }
+      // The two ends are a segment and their hairline, so the wash under the pointer stands as far from the capsule's end as from its top and bottom.
+      &:first-child { width: 33px; border-left: 1px solid var(--w-border); border-radius: 8px 0 0 8px; }
+      &:nth-child(5) { width: 33px; border-right: 1px solid var(--w-border); border-radius: 0 8px 8px 0; }
 
       .bi { --fade: 0.78; opacity: var(--fade); transition: --fade 160ms var(--ease); }
       &::after {
@@ -3396,8 +3398,6 @@ $tool-glyphs: (
         opacity: var(--fade);
         transition: --fade 160ms var(--ease);
       }
-      &:first-child::after { left: 4px; }
-      &:nth-child(5)::after { right: 4px; }
       &:hover, &:focus-visible, &:active {
         background: var(--w-bg);
         .bi { --fade: 1; }
